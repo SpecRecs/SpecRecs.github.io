@@ -1,0 +1,7 @@
+[
+{"id":"msi-mag-a650bn","name":"MSI MAG A650BN 650W","manufacturer":"MSI","wattage_w":650,"form_factor":"ATX","efficiency":"bronze","modular":"none","connectors":{"pcie_8pin":2},"source":"curated: data/source/candidates (2026-11-29)"},
+{"id":"corsair-rm750e","name":"Corsair RM750e 750W","manufacturer":"Corsair","wattage_w":750,"form_factor":"ATX","efficiency":"gold","modular":"full","connectors":{"12v_2x6":1,"pcie_8pin":2},"source":"curated: data/source/candidates (2026-11-29)"},
+{"id":"corsair-rm850e","name":"Corsair RM850e 850W","manufacturer":"Corsair","wattage_w":850,"form_factor":"ATX","efficiency":"gold","modular":"full","connectors":{"12v_2x6":1,"pcie_8pin":3},"source":"curated: data/source/candidates (2026-11-29)"},
+{"id":"corsair-rm1000e","name":"Corsair RM1000e 1000W","manufacturer":"Corsair","wattage_w":1000,"form_factor":"ATX","efficiency":"gold","modular":"full","connectors":{"12v_2x6":1,"pcie_8pin":4},"source":"curated: data/source/candidates (2026-11-29)"},
+{"id":"corsair-sf750","name":"Corsair SF750 750W","manufacturer":"Corsair","wattage_w":750,"form_factor":"SFX","efficiency":"platinum","modular":"full","connectors":{"12v_2x6":1,"pcie_8pin":2},"source":"curated: data/source/candidates (2026-11-29)"}
+]

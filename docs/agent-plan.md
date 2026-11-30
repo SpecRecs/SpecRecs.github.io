@@ -187,6 +187,14 @@ Each module brief lists its ownership, inputs, outputs, rules, and definition of
   - Normalize performance to the reference part.
 - **First task:** Import the gaming score sheet and report which candidate parts have no score, and which sheet rows don't match a part in the lookup catalog.
 - **Done when:** All outputs validate. A coverage report lists which source each part came from. Normalization has unit tests.
+- **Status: candidate catalog in progress (2026-11-29).** Curated sheets in `data/source/candidates/` (format and verification status in its README), built by `npm run candidates` (`pipeline/specs/candidates.ts`, `sources.ts`) into `data/candidates/*.json` and `report.md`. Tests in `test/pipeline/`. What was decided:
+  - **Allowlist:** the overlap of late-2026 buying guides (15 buyable CPUs, 18 buyable GPU families with 23 variants, 9 boards, 8 kits, 5 each of PSU, case, cooler and storage), plus a DDR4 path because of the 2026 DDR5 shortage.
+  - **Comparison-only candidates:** every other GPU on the sheet (47 families) and 7 older CPUs (5600X, 5800X3D, 12400F, …) have scores but no variant or price, so a user's current part maps to them without the engine recommending them.
+  - **Scores:** GPU FPS and upscaler from `gpu-data.csv`, joined on sheet name + VRAM (every sheet row is used). CPU `multi` from Blender Open Data, normalized to the 5600X. CPU `single` and GPU `rt` are null (no source yet).
+  - **CPU `gaming_fps` (2026-11-29)** comes from GamersNexus CPU benchmark charts: 12 chart images in `data/cpu_game_perf/`, extracted to `gn_cpu_benchmarks.csv` by `pipeline/specs/gn_charts/` (macOS Vision OCR, checked against bar lengths and chart order; averages matched 136/136 hand-read values). `pipeline/specs/gn.ts` uses the 1080p FPS charts (8 games), stock CPUs only, and each CPU's FPS relative to the Ryzen 7 9800X3D in the same chart (geometric mean per game, then across games). **Scale:** the 9800X3D's cap is set to the GPU sheet's best 1080p result (RTX 5090, 240 FPS), assuming the sheet was measured on a 9800X3D-class test CPU; GN's own FPS run ~8% lower because its charts are CPU-bound. 16 of 22 CPUs are covered; the 5600, 7600X3D, 14400F, 7700X, 12400F and 13600K aren't on GN's charts and stay null (excluded from gaming estimates). A non-null `gaming_fps` in `cpus.json` overrides GN.
+  - **Output folder:** `data/candidates/` (committed, one record per line). M5 adds prices and publishes to `public/data/catalog/`.
+  - The lookup → candidate link stays the name match in `src/pages/results/current.ts`; the report lists candidates with no lookup record (9850X3D, 250K Plus).
+  - Specs were entered by hand and still need checking against product pages (README, "Verification status").
 
 ### M2: Compatibility Engine (TypeScript)
 
@@ -320,5 +328,5 @@ Phase D:               M6 switches to real snapshot; M3 once pricing is decided
 - **Live TechPowerUp calls on the My PC page.** Proposal: remove them and search offline data only. With TechPowerUp unreachable, the coverage queries still find all 54 GPUs and 53 CPUs (checked 2026-10-19). Scores drop slightly: 51 GPUs instead of 53, and 52 CPUs instead of 53. TechPowerUp could still enrich candidate parts once, through the pipeline. Until this is settled, the page breaks rule 4 in §8.
 - **Snapshot location.** It's committed to `public/data/` on `main` today (about 4 MB). Keep it there, or publish it separately once prices change often.
 - Which parts go on the curated allowlist for each category.
-- Where CPU `gaming_fps` caps come from. The GPU sheet only covers GPUs; M1 needs a CPU equivalent on the same game suite.
+- ~~Where CPU `gaming_fps` caps come from.~~ GamersNexus charts, scaled onto the GPU sheet (M1 status). Still open: whether the 9800X3D = sheet-best anchor holds, and values for the six CPUs GN doesn't chart.
 - Initial workload weights and upgrade thresholds (start from `plan.md` §16 and §19).

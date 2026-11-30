@@ -1,0 +1,7 @@
+[
+  { "id": "crucial-p3-plus-1tb", "name": "Crucial P3 Plus 1TB", "manufacturer": "Crucial", "interface": "NVMe", "form_factor": "M.2-2280", "capacity_gb": 1000, "pcie_gen": 4, "read_mb_s": 5000 },
+  { "id": "crucial-p3-plus-2tb", "name": "Crucial P3 Plus 2TB", "manufacturer": "Crucial", "interface": "NVMe", "form_factor": "M.2-2280", "capacity_gb": 2000, "pcie_gen": 4, "read_mb_s": 5000 },
+  { "id": "wd-black-sn850x-1tb", "name": "WD Black SN850X 1TB", "manufacturer": "Western Digital", "interface": "NVMe", "form_factor": "M.2-2280", "capacity_gb": 1000, "pcie_gen": 4, "read_mb_s": 7300 },
+  { "id": "wd-black-sn850x-2tb", "name": "WD Black SN850X 2TB", "manufacturer": "Western Digital", "interface": "NVMe", "form_factor": "M.2-2280", "capacity_gb": 2000, "pcie_gen": 4, "read_mb_s": 7300 },
+  { "id": "samsung-990-evo-plus-2tb", "name": "Samsung 990 EVO Plus 2TB", "manufacturer": "Samsung", "interface": "NVMe", "form_factor": "M.2-2280", "capacity_gb": 2000, "pcie_gen": 4, "read_mb_s": 7250 }
+]

@@ -1,0 +1,7 @@
+[
+  { "id": "thermalright-peerless-assassin-120-se", "name": "Thermalright Peerless Assassin 120 SE", "manufacturer": "Thermalright", "type": "air", "height_mm": 155, "supported_sockets": ["AM4", "AM5", "LGA1700", "LGA1851"], "rated_tdp_w": null },
+  { "id": "deepcool-ak620", "name": "DeepCool AK620", "manufacturer": "DeepCool", "type": "air", "height_mm": 160, "supported_sockets": ["AM4", "AM5", "LGA1700", "LGA1851"], "rated_tdp_w": 260 },
+  { "id": "noctua-nh-d15-g2", "name": "Noctua NH-D15 G2", "manufacturer": "Noctua", "type": "air", "height_mm": 168, "supported_sockets": ["AM4", "AM5", "LGA1700", "LGA1851"], "rated_tdp_w": null },
+  { "id": "arctic-liquid-freezer-iii-240", "name": "Arctic Liquid Freezer III 240", "manufacturer": "Arctic", "type": "aio", "radiator_mm": 240, "supported_sockets": ["AM4", "AM5", "LGA1700", "LGA1851"], "rated_tdp_w": null },
+  { "id": "arctic-liquid-freezer-iii-360", "name": "Arctic Liquid Freezer III 360", "manufacturer": "Arctic", "type": "aio", "radiator_mm": 360, "supported_sockets": ["AM4", "AM5", "LGA1700", "LGA1851"], "rated_tdp_w": null }
+]

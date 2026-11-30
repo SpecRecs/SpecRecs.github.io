@@ -28,6 +28,9 @@ npm test           # unit and scenario tests (node --test)
 | `src/build/` | "My PC" page: `sources.ts` (data sources and mappers), `search.ts` (search, no DOM), `main.ts` (UI) |
 | `public/data/` | Part datasets, served as `/data/*.json`. Rebuild with `npm run data` |
 | `scripts/build_data.mjs` | Downloads and cleans the datasets |
+| `data/source/candidates/` | Curated candidate sheets: the parts the engine may recommend. Edit these; see its README |
+| `pipeline/specs/`, `data/candidates/` | Candidate import (`npm run candidates`) and its output: validated candidate files plus `report.md` |
+| `data/cpu_game_perf/`, `pipeline/specs/gn_charts/` | GamersNexus CPU benchmark charts, their extracted numbers (`gn_cpu_benchmarks.csv`, the source of CPU `gaming_fps`) and the macOS-only extractor |
 | `test/types/`, `test/compatibility/`, `test/recommendation/`, `test/pages/` | Validator, fixture, compatibility, engine and results-page tests |
 | `test/scenarios/` | End-to-end recommendation scenarios |
 | `test/coverage.mjs` | Search coverage test (`npm run coverage -- <label>`); see `docs/coverage.md` |

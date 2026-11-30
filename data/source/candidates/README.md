@@ -1,0 +1,43 @@
+# Candidate sheets
+
+The curated allowlist the engine recommends from (docs/agent-plan.md §2, Catalog). One JSON file per
+candidate-catalog file. `npm run candidates` (pipeline/specs/candidates.ts) fills in scores and the
+`source` field, validates everything against src/types/, and writes the result to `data/candidates/`
+along with `report.md` (score gaps, unknown fields, parts the My PC page can't select).
+
+Edit these files, not `data/candidates/`.
+
+## Format
+
+Records match the types in src/types/parts.ts, except:
+
+| File | Differences |
+|---|---|
+| `cpus.json` | No `perf` or `source`. `blender_name` is the exact CPU name in public/data/bench.json (Blender Open Data); its score becomes `perf.multi`, normalized so the Ryzen 5 5600X = 100. `gaming_fps` is a manual override: when null, the import fills it from the GamersNexus charts (`pipeline/specs/gn.ts`; method in report.md). |
+| `gpu_families.json` | No `perf`, `upscaler` or `source`. `sheet` is the row name in data/source/gpu-data.csv; the row with that name and the family's `vram_gb` supplies FPS and upscaler. Rows that cover two cards ("RTX 3070 & Ti") are used by both. |
+| everything else | Exactly the type, with `source` optional (defaults to "curated: data/source/candidates (date)"). |
+
+Unknown values are `null`. The compatibility engine reports a null it needs as `unknown`, never as a pass.
+
+## What's in it (2026-11-29)
+
+The list is the overlap of late-2026 buying guides (RX 9070 XT / RTX 5070 for most gamers, RTX 5090 at
+the top, Arc B580 / RX 9060 XT on a budget, Ryzen 7 9800X3D / 7800X3D for gaming CPUs), plus a DDR4
+path (AM4, B760 DDR4) because DDR5 prices roughly quadrupled in 2026.
+
+- **Buyable** parts have specs here and will get prices from M3 / `prices_manual.csv`.
+- **Comparison-only** parts (older CPUs such as the 5600X, and every older GPU on the sheet) exist so a
+  user's current part maps to a candidate with scores. They have no GPU variant and will get no price,
+  so the engine never recommends them.
+
+## Verification status
+
+The specs were entered by hand from manufacturer listings as remembered, not checked against each
+product page. Before relying on them, verify in this order (highest impact on compatibility first):
+
+1. **PSU connector counts** (`psus.json`): decide whether a GPU's power rule passes.
+2. **GPU variant lengths and connectors** (`gpu_variants.json`). Several lengths are null on purpose.
+3. **Case limits** (`cases.json`): max GPU length, cooler height, radiator sizes.
+4. **Board M.2 counts and max memory** (`motherboards.json`).
+5. **Newer 2026 parts**: Core Ultra 5 250K Plus core count (18/18 here), Ryzen 7 9850X3D, RX 9070 GRE
+   US availability.

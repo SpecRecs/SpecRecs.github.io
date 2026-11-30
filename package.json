@@ -10,6 +10,7 @@
     "typecheck": "tsc && tsc -p tsconfig.node.json",
     "test": "node --test \"test/**/*.test.ts\"",
     "data": "node scripts/build_data.mjs",
+    "candidates": "node pipeline/specs/candidates.ts",
     "coverage": "node test/coverage.mjs"
   },
   "engines": {
