@@ -30,6 +30,7 @@ npm test           # unit and scenario tests (node --test)
 | `scripts/build_data.mjs` | Downloads and cleans the datasets |
 | `data/source/candidates/` | Curated candidate sheets: the parts the engine may recommend. Edit these; see its README |
 | `pipeline/specs/`, `data/candidates/` | Candidate import (`npm run candidates`) and its output: validated candidate files plus `report.md` |
+| `data/cpu_single/`, `pipeline/specs/passmark.ts` | PassMark single-thread marks for the catalog's CPUs (the source of CPU `single`). Refresh with `npm run passmark` |
 | `data/cpu_game_perf/`, `pipeline/specs/gn_charts/` | GamersNexus CPU benchmark charts, their extracted numbers (`gn_cpu_benchmarks.csv`, the source of CPU `gaming_fps`) and the macOS-only extractor |
 | `test/types/`, `test/compatibility/`, `test/recommendation/`, `test/pages/` | Validator, fixture, compatibility, engine and results-page tests |
 | `test/scenarios/` | End-to-end recommendation scenarios |

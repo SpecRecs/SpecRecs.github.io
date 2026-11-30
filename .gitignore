@@ -36,4 +36,7 @@ test/.venv/
 # Vite build output
 dist/
 
+# Raw source downloads, cached by the pipeline (docs/agent-plan.md §6, M1)
+data/raw/
+
 *.png

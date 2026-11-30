@@ -1,10 +1,11 @@
-// M1 candidate import: score normalization, the GPU sheet reader, and the real sheets in
+// M1 candidate import: score normalization, the GPU sheet and PassMark readers, and the real sheets in
 // data/source/candidates/ building into a valid catalog.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import { buildCandidates, PART_FILES, type Inputs } from "../../pipeline/specs/candidates.ts";
 import { gnCpuId, gnGamingFps, readGnCsv, type GnRow } from "../../pipeline/specs/gn.ts";
+import { readPassmarkCsv, readPassmarkPage, writePassmarkCsv } from "../../pipeline/specs/passmark.ts";
 import { normalizeIndex, parseCsv, readBlenderCpus, readGpuSheet } from "../../pipeline/specs/sources.ts";
 
 const read = (p: string) => readFileSync(new URL(`../../${p}`, import.meta.url), "utf8");
@@ -55,6 +56,7 @@ describe("buildCandidates", () => {
     gpuSheetCsv: read("data/source/gpu-data.csv"),
     bench: JSON.parse(read("public/data/bench.json")),
     gnCsv: read("data/cpu_game_perf/gn_cpu_benchmarks.csv"),
+    passmarkCsv: read("data/cpu_single/passmark_single_thread.csv"),
   };
 
   it("builds a valid catalog from the curated sheets", () => {
@@ -64,9 +66,12 @@ describe("buildCandidates", () => {
     assert.deepEqual(report.gpuWithoutFps, []);
   });
 
-  it("normalizes CPU multi to the Ryzen 5 5600X and takes GPU FPS from the matching row", () => {
-    const { catalog } = buildCandidates(real);
-    assert.equal(catalog.cpus.find((c) => c.id === "ryzen-5-5600x")?.perf.multi, 100);
+  it("normalizes CPU single and multi to the Ryzen 5 5600X and takes GPU FPS from the matching row", () => {
+    const { catalog, report } = buildCandidates(real);
+    const cpu = (id: string) => catalog.cpus.find((c) => c.id === id)!.perf;
+    assert.deepEqual([cpu("ryzen-5-5600x").single, cpu("ryzen-5-5600x").multi], [100, 100]);
+    assert.ok(cpu("core-ultra-7-265k").single! > cpu("ryzen-7-9800x3d").single! && cpu("ryzen-7-9800x3d").single! > 100);
+    assert.deepEqual(report.cpuWithoutSingle, []);
     const b580 = catalog.gpu_families.find((g) => g.id === "arc-b580")!;
     assert.deepEqual([b580.perf.r1080_fps, b580.perf.r1440_fps, b580.perf.r4k_fps, b580.upscaler], [76, 67, 35, "XeSS 3"]);
     const ti16 = catalog.gpu_families.find((g) => g.id === "rtx-5060-ti-16gb")!;
@@ -77,7 +82,7 @@ describe("buildCandidates", () => {
     const { catalog } = buildCandidates(real);
     for (const f of PART_FILES) for (const part of catalog[f] as unknown as Record<string, unknown>[]) {
       assert.ok(typeof part.source === "string" && part.source, `${f} ${part.id} has a source`);
-      assert.ok(!("sheet" in part) && !("blender_name" in part) && !("gaming_fps" in part), `${f} ${part.id} has no helper keys`);
+      assert.ok(!("sheet" in part) && !("blender_name" in part) && !("passmark_name" in part) && !("gaming_fps" in part), `${f} ${part.id} has no helper keys`);
     }
   });
 
@@ -86,6 +91,8 @@ describe("buildCandidates", () => {
     assert.throws(() => buildCandidates({ ...real, sheets: { ...real.sheets, gpu_families: families } }), /RTX 9999/);
     const cpus = [{ ...(real.sheets.cpus[0] as object), blender_name: "Nonexistent CPU" }];
     assert.throws(() => buildCandidates({ ...real, sheets: { ...real.sheets, cpus } }), /Nonexistent CPU/);
+    const notOnPassmark = [{ ...(real.sheets.cpus[0] as object), passmark_name: "Nonexistent CPU" }];
+    assert.throws(() => buildCandidates({ ...real, sheets: { ...real.sheets, cpus: notOnPassmark } }), /npm run passmark/);
   });
 
   it("fails validation on a bad record", () => {
@@ -149,5 +156,33 @@ describe("GamersNexus CPU charts", () => {
     const rows = readGnCsv(read("data/cpu_game_perf/gn_cpu_benchmarks.csv"));
     assert.ok(rows.length > 400);
     assert.ok(rows.every((r) => r.avg === null || Number.isFinite(r.avg)));
+  });
+});
+
+describe("PassMark single-thread chart", () => {
+  const li = (id: number, name: string, mark: string) =>
+    `<li id="rk${id}"><span class="more_details"></span><a href="/cpu.php?cpu=x&amp;id=${id}"><span class="prdname">${name}</span><div><span class="index blue" style="width: 50%">(50%)</span></div><span class="count">${mark}</span><span class="price-neww">$99</span></a></li>`;
+  const page = [
+    '<div class="chart_subtitle" style="font-size: small;">Updated 30th of November 2026</div>',
+    `<ul class="chartlist">${li(3859, "AMD Ryzen 5 5600X", "3,366")}${li(1, "Intel Core i7 &amp; more", "2,000")}${li(2, "No Score CPU", "NA")}</ul>`,
+    `<ul class="chartlist">${li(3859, "AMD Ryzen 5 5600X", "26.5")}</ul>`, // price/performance list: ignored
+  ].join("\n");
+
+  it("reads the CPU Mark list, its date, and skips CPUs without a mark", () => {
+    const p = readPassmarkPage(page);
+    assert.equal(p.updated, "2026-11-30");
+    assert.deepEqual(p.rows, [
+      { name: "AMD Ryzen 5 5600X", passmark_id: 3859, mark: 3366 },
+      { name: "Intel Core i7 & more", passmark_id: 1, mark: 2000 },
+    ]);
+  });
+
+  it("fails on a page without a chart", () => assert.throws(() => readPassmarkPage("<html></html>"), /chart list/));
+
+  it("round-trips the committed CSV format", () => {
+    const rows = readPassmarkPage(page).rows;
+    const back = readPassmarkCsv(writePassmarkCsv(rows, "2026-11-30"));
+    assert.equal(back.updated, "2026-11-30");
+    assert.deepEqual([...back.marks.values()], rows);
   });
 });

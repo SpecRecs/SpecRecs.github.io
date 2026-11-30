@@ -13,7 +13,7 @@ Records match the types in src/types/parts.ts, except:
 
 | File | Differences |
 |---|---|
-| `cpus.json` | No `perf` or `source`. `blender_name` is the exact CPU name in public/data/bench.json (Blender Open Data); its score becomes `perf.multi`, normalized so the Ryzen 5 5600X = 100. `gaming_fps` is a manual override: when null, the import fills it from the GamersNexus charts (`pipeline/specs/gn.ts`; method in report.md). |
+| `cpus.json` | No `perf` or `source`. `blender_name` is the exact CPU name in public/data/bench.json (Blender Open Data); its score becomes `perf.multi`, normalized so the Ryzen 5 5600X = 100. `passmark_name` is the exact CPU name on PassMark's single-thread chart; its mark becomes `perf.single`, also normalized to the 5600X (run `npm run passmark` after adding a CPU). `gaming_fps` is a manual override: when null, the import fills it from the GamersNexus charts (`pipeline/specs/gn.ts`; method in report.md). |
 | `gpu_families.json` | No `perf`, `upscaler` or `source`. `sheet` is the row name in data/source/gpu-data.csv; the row with that name and the family's `vram_gb` supplies FPS and upscaler. Rows that cover two cards ("RTX 3070 & Ti") are used by both. |
 | everything else | Exactly the type, with `source` optional (defaults to "curated: data/source/candidates (date)"). |
 

@@ -1,7 +1,7 @@
 // M1: builds the candidate catalog from the curated sheets in data/source/candidates/, filling scores
-// from data/source/gpu-data.csv (GPU FPS), GamersNexus CPU charts (CPU gaming_fps, see gn.ts) and
-// Blender Open Data (CPU multi-thread index). Validates
-// the result against src/types/ and writes data/candidates/*.json plus report.md.
+// from data/source/gpu-data.csv (GPU FPS), GamersNexus CPU charts (CPU gaming_fps, see gn.ts),
+// PassMark's single-thread chart (CPU single-thread index, see passmark.ts) and Blender Open Data (CPU
+// multi-thread index). Validates the result against src/types/ and writes data/candidates/*.json plus report.md.
 //
 //   npm run candidates
 //
@@ -15,6 +15,7 @@ import type { Catalog } from "../../src/types/catalog.ts";
 import type { Cpu, GpuFamily } from "../../src/types/parts.ts";
 import { validateCatalog } from "../../src/types/validators.ts";
 import { gnGamingFps, readGnCsv, type GnGaming } from "./gn.ts";
+import { PASSMARK_CSV, readPassmarkCsv } from "./passmark.ts";
 import { normalizeIndex, readBlenderCpus, readGpuSheet, type BlenderScore, type GpuSheetRow } from "./sources.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "../..");
@@ -36,9 +37,10 @@ const GPU_SHEET_ON = "2026-09-28";
 
 // Ryzen 5 5600X = 100 for CPU single and multi (agent-plan §5).
 const CPU_REFERENCE_BLENDER = "AMD Ryzen 5 5600X 6-Core Processor";
+const CPU_REFERENCE_PASSMARK = "AMD Ryzen 5 5600X";
 
 // Sheet rows carry helper keys the shared types don't have; everything else is copied as is.
-type CpuRow = Omit<Cpu, "perf" | "source"> & { gaming_fps: number | null; blender_name: string | null; source?: string };
+type CpuRow = Omit<Cpu, "perf" | "source"> & { gaming_fps: number | null; blender_name: string | null; passmark_name: string | null; source?: string };
 type GpuFamilyRow = Omit<GpuFamily, "perf" | "upscaler" | "source"> & { sheet: string | null; source?: string };
 type PartRow = { id: string; source?: string };
 
@@ -50,6 +52,7 @@ export interface Inputs {
   gpuSheetCsv: string;
   bench: unknown;
   gnCsv: string;
+  passmarkCsv: string;
   lookupNames?: { cpu: string[]; gpu: string[] }; // for the report's "selectable on My PC" check
 }
 
@@ -58,6 +61,7 @@ export interface Report {
   bySource: Record<string, number>;
   gpuWithoutFps: string[];
   cpuWithoutMulti: string[];
+  cpuWithoutSingle: string[];
   cpuWithoutGamingFps: string[];
   gn: { reference: string; referenceFps: number; anchorFps: number; anchorGpu: string; games: string[]; used: { id: string; fps: number; raw: number; games: number }[];
     tooFewGames: string[]; notInCatalog: string[]; skippedVariants: string[]; unknownLabels: string[] };
@@ -74,6 +78,9 @@ export function buildCandidates(inputs: Inputs): { catalog: Omit<Catalog, "price
   const blender = readBlenderCpus(inputs.bench);
   const reference = blender.scores.get(CPU_REFERENCE_BLENDER);
   if (!reference) throw new Error(`bench.json has no "${CPU_REFERENCE_BLENDER}" (the CPU reference part)`);
+  const passmark = readPassmarkCsv(inputs.passmarkCsv);
+  const passmarkRef = passmark.marks.get(CPU_REFERENCE_PASSMARK);
+  if (!passmarkRef) throw new Error(`${PASSMARK_CSV} has no "${CPU_REFERENCE_PASSMARK}" (the CPU reference part)`);
   const gn: GnGaming = gnGamingFps(readGnCsv(inputs.gnCsv), GN_REFERENCE);
   const anchor = sheet.reduce((best, r) => (r.r1080_fps !== null && r.r1080_fps > (best?.r1080_fps ?? -1) ? r : best), undefined as GpuSheetRow | undefined);
   if (!anchor?.r1080_fps) throw new Error(`${GPU_SHEET} has no 1080p FPS to anchor CPU gaming caps`);
@@ -96,22 +103,25 @@ export function buildCandidates(inputs: Inputs): { catalog: Omit<Catalog, "price
     };
   });
 
-  // CPUs: multi from Blender, normalized to the 5600X. gaming_fps from the sheet when it gives one
-  // (a manual override), otherwise from GamersNexus when the CPU appears in enough games.
-  const cpus: Cpu[] = (inputs.sheets.cpus as CpuRow[]).map(({ gaming_fps: sheetFps, blender_name, ...row }) => {
+  // CPUs: single from PassMark and multi from Blender, both normalized to the 5600X. gaming_fps from the
+  // sheet when it gives one (a manual override), otherwise from GamersNexus when the CPU appears in
+  // enough games.
+  const cpus: Cpu[] = (inputs.sheets.cpus as CpuRow[]).map(({ gaming_fps: sheetFps, blender_name, passmark_name, ...row }) => {
     const b: BlenderScore | undefined = blender_name ? blender.scores.get(blender_name) : undefined;
     if (blender_name && !b) throw new Error(`cpus ${row.id}: no "${blender_name}" in ${BENCH}`);
+    const pm = passmark_name ? passmark.marks.get(passmark_name) : undefined;
+    if (passmark_name && !pm) throw new Error(`cpus ${row.id}: no "${passmark_name}" in ${PASSMARK_CSV} (run npm run passmark)`);
     const g = gn.byId.get(row.id);
     const fromGn = sheetFps === null && g !== undefined && g.games >= GN_MIN_GAMES;
     const gaming_fps = sheetFps ?? (fromGn ? Math.round(g!.ratio * anchorFps) : null);
     const parts = [
       b ? `multi: Blender Open Data ${blender.version}, ${b.samples} runs, Ryzen 5 5600X = 100` : "multi: none",
       sheetFps !== null ? `gaming_fps: ${SOURCE_DIR}/cpus.json` : fromGn ? gnSource(g!.games) : "gaming_fps: none",
-      "single: none",
+      pm ? `single: PassMark single-thread chart (${passmark.updated}), Ryzen 5 5600X = 100` : "single: none",
     ];
     return {
       ...row,
-      perf: { gaming_fps, single: null, multi: b ? normalizeIndex(b.score, reference.score) : null, source: parts.join("; ") },
+      perf: { gaming_fps, single: pm ? normalizeIndex(pm.mark, passmarkRef.mark) : null, multi: b ? normalizeIndex(b.score, reference.score) : null, source: parts.join("; ") },
       source: curated(row),
     };
   });
@@ -165,6 +175,7 @@ function makeReport(catalog: Omit<Catalog, "prices">, sheet: GpuSheetRow[], used
     bySource,
     gpuWithoutFps: catalog.gpu_families.filter((g) => g.perf.r1080_fps === null).map((g) => g.id),
     cpuWithoutMulti: catalog.cpus.filter((c) => c.perf.multi === null).map((c) => c.id),
+    cpuWithoutSingle: catalog.cpus.filter((c) => c.perf.single === null).map((c) => c.id),
     cpuWithoutGamingFps: catalog.cpus.filter((c) => c.perf.gaming_fps === null).map((c) => c.id),
     unusedSheetRows: sheet.filter((r) => !used.has(r)).map((r) => `line ${r.line}: ${r.name} (${r.vram_gb} GB)`),
     nullFields,
@@ -201,7 +212,8 @@ export function reportMarkdown(r: Report): string {
     `- **GPU families without FPS** (not on the GPU sheet): ${list(r.gpuWithoutFps)}`,
     `- **CPUs without gaming_fps** (not in enough GamersNexus 1080p charts): ${list(r.cpuWithoutGamingFps)}`,
     `- **CPUs without a multi index** (not in Blender Open Data): ${list(r.cpuWithoutMulti)}`,
-    "- **Not sourced for any part yet:** CPU `single`, GPU `rt`.",
+    `- **CPUs without a single index** (not on PassMark's single-thread chart): ${list(r.cpuWithoutSingle)}`,
+    "- **Not sourced for any part yet:** GPU `rt`.",
     `- **GPU sheet rows no family uses:** ${r.unusedSheetRows.length ? r.unusedSheetRows.join("; ") : "none"}`,
     "",
     "## CPU gaming caps (GamersNexus)",
@@ -252,6 +264,7 @@ function main() {
     gpuSheetCsv: read(GPU_SHEET),
     bench: JSON.parse(read(BENCH)),
     gnCsv: read(GN_CSV),
+    passmarkCsv: read(PASSMARK_CSV),
     lookupNames: { cpu: names("public/data/cpu.json"), gpu: names("public/data/gpu.json") },
   });
   mkdirSync(join(ROOT, OUT_DIR), { recursive: true });
