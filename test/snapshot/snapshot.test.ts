@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import { fixtureCatalog } from "../../fixtures/catalog.ts";
-import { buildSnapshot, readPricesCsv, type Inputs } from "../../pipeline/snapshot/snapshot.ts";
+import { buildSnapshot, mergePrices, readPricesCsv, type Inputs } from "../../pipeline/snapshot/snapshot.ts";
 import { parseSnapshot } from "../../src/pages/results/catalog.ts";
 import { recommend } from "../../src/recommendation/index.ts";
 import { CATALOG_FILES, type Snapshot } from "../../src/types/catalog.ts";
@@ -109,7 +109,11 @@ describe("published snapshot (public/data/catalog/)", () => {
 
   it("matches the current candidate sheets and prices (rerun npm run snapshot if this fails)", () => {
     const parts = Object.fromEntries(CATALOG_FILES.filter((f) => f !== "prices").map((f) => [f, JSON.parse(read(`data/candidates/${f}.json`))]));
-    const rebuilt = buildSnapshot({ parts: parts as Inputs["parts"], ...readPricesCsv(read("data/source/prices_manual.csv")), previous: null, builtAt: "2026-11-30" });
+    const { overridden: _, ...prices } = mergePrices(
+      readPricesCsv(read("data/source/prices_pangoly.csv"), "data/source/prices_pangoly.csv"),
+      readPricesCsv(read("data/source/prices_manual.csv")),
+    );
+    const rebuilt = buildSnapshot({ parts: parts as Inputs["parts"], ...prices, previous: null, builtAt: "2026-11-30" });
     assert.equal(rebuilt.snapshot?.manifest.version, snapshot.manifest.version);
   });
 

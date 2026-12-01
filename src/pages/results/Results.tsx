@@ -94,7 +94,7 @@ function Picks({ snapshot, request, title, heading, actions }: {
     <section className="recs-page">
       <h2 ref={heading} tabIndex={-1}>{title}</h2>
       <p className="notice">
-        Prices were checked by hand at US retailers on {date(checked)} and may have changed. Check the store before buying.
+        Prices were checked at US retailers on {date(checked)} and may have changed. Check the store before buying.
       </p>
       {current && <CurrentParts matched={current.matched} unmatched={current.unmatched} />}
 

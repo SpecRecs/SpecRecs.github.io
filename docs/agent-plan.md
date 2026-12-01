@@ -37,7 +37,7 @@ This document splits SpecRecs into independently buildable modules for subagents
 | Lookup catalog sources | docyx/pc-part-dataset (CPU, RAM, motherboard, PSU, storage), GPU Ark (GPUs), Blender Open Data (render scores). Attribution goes in the README and UI footer; GPU Ark (CC BY 4.0) requires it. |
 | Candidate catalog | Curated allowlist with hand-entered specs and compatibility fields, in `data/source/` |
 | CPU/GPU performance | **For now:** Blender Open Data render scores (a multi-thread/render measure, not gaming). **Before M4:** gaming scores from the hand-maintained starter sheet `data/source/gpu-data.csv`. Gaming is stored as estimated FPS; other dimensions are normalized (§5). |
-| Pricing source | **TBA** (see §6, Module 3) |
+| Pricing source | Pangoly, scraped by `npm run prices`, plus hand overrides (see §6, Module 3) |
 | Gaming performance model | Estimated FPS ≈ `min(cpu.perf.gaming_fps, gpu_family.perf.r{res}_fps)`. Both are FPS on the same game suite, so they compare directly. Imbalance is explained, and no bottleneck percentage is shown. |
 | Part IDs | Model slugs that join specs, scores and prices: `ryzen-5-7600`, `rtx-4070` (GPU family), `rtx-4070--asus-dual` (variant). Conventions and helpers in `src/types/ids.ts`. |
 | Data freshness | Snapshot-based. **Pending (§9):** the My PC page still queries TechPowerUp live from the browser; the proposal is to search offline data only. |
@@ -214,9 +214,9 @@ Each module brief lists its ownership, inputs, outputs, rules, and definition of
   - `cpu_board_support` is skipped when the sockets differ (that's already a `socket` failure).
   - Soft notes: `psu_headroom_low` (within 10% of the requirement), `uses_power_adapter`, `cooler_tdp_low`, `no_wifi`.
 
-### M3: Pricing Adapter — **TBA**
+### M3: Pricing Adapter — Pangoly
 
-Source and collection method are undecided. Other modules must not depend on how prices are collected.
+Other modules must not depend on how prices are collected.
 
 **Fixed contract (so other modules can proceed):**
 
@@ -227,6 +227,13 @@ Source and collection method are undecided. Other modules must not depend on how
 - A manual `data/source/prices_manual.csv` is always a valid source.
 
 Until this is decided, M4 and M6 use fixture prices, and M5 accepts manual prices.
+
+- **Status: built (2026-12-01).** `npm run prices` (`pipeline/prices/pangoly.ts`) fetches each part's Pangoly page (2 s apart, saved to `data/raw/pangoly/`; `--cached` re-reads them) and writes `data/source/prices_pangoly.csv` in the same columns as the manual sheet. The part → page map is `data/source/pangoly_slugs.csv` (several rows for a part with more than one page, e.g. a second color). What was decided:
+  - **Which offer:** the cheapest in-stock offer from a regular store, else from a marketplace seller, else the cheapest listed offer marked `in_stock` = `no` (which the snapshot leaves out). Promo rows ("$50.00 off w/ promo code: BFF34, ends 12/5") become `regular_price_usd`, `promo_code` and `discount_ends`; a promo that has ended is priced at its regular price. A struck-through price with no end date is noted but not published as a discount.
+  - **Hand overrides:** `data/source/prices_manual.csv` now holds only what the scraper can't do: parts Pangoly doesn't list (the Corsair 16 GB DDR5 kit) and corrections (the Kingston kit, which Pangoly shows only as a stale out-of-stock listing). Its rows replace every scraped row for a part they name (`mergePrices` in `pipeline/snapshot/snapshot.ts`).
+  - **Failure:** a run that can't read every page writes nothing, so the previous prices stay. A Cloudflare challenge stops the run at once; the scraper never tries to get past one. Normal pages also load a Cloudflare script, so only the challenge page's own markers count.
+  - **Review:** the snapshot gate checks scraped prices like any other (record drops, price moves, expired discounts). The first live run (2026-12-01, 74 pages in under 3 minutes) matched the hand-collected price and store for 37 parts, found the same out-of-stock set, and passed the gate without `--force`.
+  - **Refresh workflow (manual only for now):** `.github/workflows/prices.yml` runs `npm run prices`, `npm run snapshot` and `npm test`, commits the new prices only if all three pass, and then starts the Pages deploy (a push made by a workflow doesn't trigger the deploy on its own). Any failure leaves the last good prices live. It was scheduled for 7:00 MST daily, but the first run on GitHub Actions (2026-12-01) got HTTP 403 from Cloudflare for every page: Pangoly refuses GitHub-hosted runners (Azure data-center addresses), while a home connection works. So the schedule is commented out and the workflow only runs from the Actions tab; prices are refreshed by running `npm run prices` and `npm run snapshot` locally and committing. To automate again: a self-hosted runner on an allowed network (`runs-on: self-hosted`, then uncomment the schedule), or Pangoly's permission or an API. Getting past the block from GitHub (proxies, a scripted browser) is ruled out. Pangoly's terms of use couldn't be read (the page is behind a challenge).
 
 ### M4: Recommendation Engine and Explanations (TypeScript)
 
@@ -334,7 +341,7 @@ Phase D:               M6 switches to real snapshot; M3 once pricing is decided
 
 ## 9. Open Decisions
 
-- **Pricing source and collection method** (M3).
+- ~~Pricing source and collection method (M3).~~ Pangoly, refreshed by hand (`npm run prices`); the scheduled refresh in `.github/workflows/prices.yml` is off because Pangoly blocks GitHub-hosted runners.
 - **Live TechPowerUp calls on the My PC page.** Proposal: remove them and search offline data only. With TechPowerUp unreachable, the coverage queries still find all 54 GPUs and 53 CPUs (checked 2026-10-19). Scores drop slightly: 51 GPUs instead of 53, and 52 CPUs instead of 53. TechPowerUp could still enrich candidate parts once, through the pipeline. Until this is settled, the page breaks rule 4 in §8.
 - **Snapshot location.** It's committed to `public/data/` on `main` today (about 4 MB). Keep it there, or publish it separately once prices change often.
 - Which parts go on the curated allowlist for each category.
