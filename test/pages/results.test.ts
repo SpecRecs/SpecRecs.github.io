@@ -3,10 +3,10 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { fixtureCatalog } from "../../fixtures/catalog.ts";
-import { upgrade5600x3060 } from "../../fixtures/requests.ts";
+import { newBuild1080p, upgrade5600x3060 } from "../../fixtures/requests.ts";
 import type { Build, Part } from "../../src/build/types.ts";
-import { matchCurrent } from "../../src/pages/results/current.ts";
-import { atLeast, catalogStats, discounts, emptyMessage, offerLinks, partNames, perGameFps, systemParts } from "../../src/pages/results/view.ts";
+import { hasPerformanceData, matchCurrent } from "../../src/pages/results/current.ts";
+import { answerChips, atLeast, catalogStats, cheapestBudget, presetHint, roundBudgetUp, discounts, emptyMessage, offerLinks, partNames, perGameFps, systemParts } from "../../src/pages/results/view.ts";
 import type { GameFps } from "../../src/types/catalog.ts";
 import { readFileSync } from "node:fs";
 import { validate } from "../../src/types/validate.ts";
@@ -203,5 +203,50 @@ describe("catalog stats", () => {
 describe("atLeast", () => {
   it("rounds down and marks it, never overstating", () => {
     assert.deepEqual([atLeast(961), atLeast(2445), atLeast(2400), atLeast(65), atLeast(24)], ["960+", "2,400+", "2,400", "65", "24"]);
+  });
+});
+
+describe("answers bar", () => {
+  it("lists the answers in survey order, leaving out 'no preference'", () => {
+    assert.deepEqual(answerChips({ mode: "new", purpose: "gaming", budget_max_usd: 2000, resolution: "1440p", size_pref: "none", style_pref: "rgb" }),
+      ["New build", "Gaming", "Up to $2,000", "1440p", "RGB"]);
+    assert.deepEqual(answerChips({ mode: "upgrade", purpose: "productivity", budget_max_usd: 800, budget_preferred_usd: 600 }),
+      ["Upgrade my PC", "Productivity", "Around $600, up to $800"], "no resolution for productivity");
+  });
+});
+
+describe("cheapest budget", () => {
+  it("finds the smallest budget with a build, to $10", () => {
+    const found = cheapestBudget({ ...newBuild1080p, budget_max_usd: 300 }, fixtureCatalog)!;
+    assert.ok(found);
+    assert.ok(recommend({ ...newBuild1080p, budget_max_usd: found.budget }, fixtureCatalog).length > 0);
+    assert.equal(recommend({ ...newBuild1080p, budget_max_usd: found.budget - 10 }, fixtureCatalog).length, 0);
+    assert.ok(found.total <= found.budget);
+    assert.ok(recommend({ ...newBuild1080p, budget_max_usd: roundBudgetUp(found.total) }, fixtureCatalog).length > 0, "the offered budget works");
+  });
+  it("gives up past the ceiling", () => {
+    assert.equal(cheapestBudget({ ...newBuild1080p, budget_max_usd: 100 }, { ...fixtureCatalog, prices: [] }), null);
+  });
+  it("rounds offered budgets up to $50", () => {
+    assert.deepEqual([roundBudgetUp(988), roundBudgetUp(1000), roundBudgetUp(1001)], [1000, 1000, 1050]);
+  });
+});
+
+describe("budget preset hints", () => {
+  it("names the best-fit GPU and FPS for gaming, the CPU otherwise, and null when nothing fits", () => {
+    assert.match(presetHint({ purpose: "gaming", resolution: "1080p" }, fixtureCatalog, 2000)!, /^.+ · about \d+ FPS at 1080p$/);
+    assert.match(presetHint({ purpose: "gaming" }, fixtureCatalog, 2000)!, /at 1440p$/, "1440p until resolution is answered");
+    assert.ok(!/FPS/.test(presetHint({ purpose: "productivity" }, fixtureCatalog, 2000)!));
+    assert.equal(presetHint({ purpose: "gaming" }, fixtureCatalog, 300), null);
+  });
+});
+
+describe("performance data on My PC", () => {
+  it("says whether a picked CPU or GPU can be compared", () => {
+    assert.equal(hasPerformanceData("cpu", part("AMD Ryzen 5 5600X"), fixtureCatalog), true);
+    assert.equal(hasPerformanceData("cpu", part("AMD Ryzen 7 2700"), fixtureCatalog), false);
+    assert.equal(hasPerformanceData("gpu", part("NVIDIA GeForce RTX 3060 12 GB"), fixtureCatalog), true);
+    assert.equal(hasPerformanceData("gpu", part("NVIDIA GeForce GTX 1080 Ti"), fixtureCatalog), false);
+    assert.equal(hasPerformanceData("motherboard", part("MSI MAG B550 TOMAHAWK"), fixtureCatalog), null);
   });
 });

@@ -1,5 +1,5 @@
 import { mountPage } from "../../ui/Layout.tsx";
-import { clearRequest, loadRequest } from "../questionnaire/store.ts";
+import { clearRequest, loadRequest, saveRequest } from "../questionnaire/store.ts";
 import { Results } from "./Results.tsx";
 import "./results.css";
 
@@ -11,6 +11,12 @@ mountPage("results", request.completed_at ? (
       request={request}
       onStartOver={() => { clearRequest(); window.location.href = "survey.html"; }}
       onEditAnswers={() => { window.location.href = "survey.html"; }}
+      onChangeBudget={(budget) => {
+        const next = { ...request, budget_max_usd: budget };
+        if (next.budget_preferred_usd !== undefined && next.budget_preferred_usd > budget) delete next.budget_preferred_usd;
+        saveRequest(next);
+        window.location.reload();
+      }}
     />
   </main>
 ) : (

@@ -1,5 +1,6 @@
 // Labels and lookups for the results page. Display only: every number shown comes from recommend().
-import type { EngineConfig } from "../../recommendation/index.ts";
+import { recommend, type EngineConfig } from "../../recommendation/index.ts";
+import { labelFor, visibleSteps } from "../questionnaire/flow.ts";
 import { CATALOG_FILES, type Catalog, type GameFps, type Price } from "../../types/catalog.ts";
 import type { PartCategory } from "../../types/common.ts";
 import type { Recommendation, RecommendationCategory } from "../../types/recommendation.ts";
@@ -140,3 +141,50 @@ export const atLeast = (n: number) => {
   const r = Math.floor(n / step) * step;
   return r === n ? r.toLocaleString("en-US") : `${r.toLocaleString("en-US")}+`;
 };
+
+// The user's answers as short labels for the results page's summary bar ("New build", "Gaming",
+// "Up to $2,000", "1440p"). "No preference" answers are left out.
+export function answerChips(request: UserRequest): string[] {
+  return visibleSteps(request)
+    .filter((s) => s.kind !== "review")
+    .filter((s) => !(s.kind === "choice" && request[s.field] === "none"))
+    .map((s) => labelFor(s, request))
+    .filter((l) => l && l !== "—");
+}
+
+// The smallest budget (to the nearest $10, up to `ceiling`) at which the engine finds any build for
+// these answers, and the cheapest build's total there. null when nothing fits even at the ceiling.
+// Each engine run takes milliseconds, so a binary search is cheap enough to run on the page.
+export function cheapestBudget(request: UserRequest, catalog: Catalog, ceiling = 15000): { budget: number; total: number } | null {
+  const totals = (budget: number) => recommend({ ...request, budget_max_usd: budget, budget_preferred_usd: undefined }, catalog).map((r) => r.total_cost_usd);
+  if (totals(ceiling).length === 0) return null;
+  let lo = 0, hi = ceiling; // nothing fits at lo; something fits at hi
+  while (hi - lo > 10) {
+    const mid = Math.round((lo + hi) / 2);
+    if (totals(mid).length) hi = mid; else lo = mid;
+  }
+  return { budget: hi, total: Math.min(...totals(hi)) };
+}
+
+// A round budget at or above a total, for the "Show builds at $X" button: the next $50.
+export const roundBudgetUp = (total: number) => Math.ceil(total / 50) * 50;
+
+// What a budget preset buys, for the survey's budget step: the top-performance build's GPU and FPS
+// (gaming), or its CPU: the most that budget gets. null when nothing fits that budget.
+export function presetHint(request: UserRequest, catalog: Catalog, budget: number): string | null {
+  const gaming = isGaming(request);
+  const resolution = request.resolution ?? "1440p";
+  const recs = recommend({ mode: "new", purpose: request.purpose ?? "gaming", resolution, budget_max_usd: budget }, catalog);
+  const best = recs.find((r) => r.categories.includes("performance")) ?? recs[0];
+  if (!best) return null;
+  const nameOf = partNames(catalog);
+  const part = (c: string) => best.parts.find((p) => p.component === c)?.part_id;
+  if (gaming && best.perf_estimate.gaming) {
+    const variant = part("gpu");
+    const family = variant ? catalog.gpu_variants.find((v) => v.id === variant)?.family_id : undefined;
+    const gpuName = family ? catalog.gpu_families.find((f) => f.id === family)?.name.replace(/^(NVIDIA GeForce|AMD Radeon|Intel Arc) /, "") : undefined;
+    return `${gpuName ?? "GPU"} · about ${best.perf_estimate.gaming.fps} FPS at ${RESOLUTION_LABEL[resolution]}`;
+  }
+  const cpu = part("cpu");
+  return cpu ? nameOf(cpu).replace(/^(AMD|Intel) /, "") : null;
+}

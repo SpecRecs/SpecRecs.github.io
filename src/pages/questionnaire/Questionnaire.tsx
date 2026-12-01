@@ -1,5 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import type { Snapshot } from "../../types/catalog.ts";
 import type { UserRequest } from "../../types/request.ts";
+import { loadSnapshot } from "../results/catalog.ts";
+import { presetHint } from "../results/view.ts";
 import { clean, labelFor, stepError, visibleSteps, type Step } from "./flow.ts";
 import { clearRequest, loadRequest, saveRequest } from "./store.ts";
 
@@ -111,6 +114,7 @@ function BudgetFields({ request, update }: { request: UserRequest; update: (p: P
   const toUsd = (s: string) => (s === "" ? undefined : Number(s));
   return (
     <div className="budget">
+      <BudgetPresets request={request} pick={(n) => update({ budget_max_usd: n })} />
       <label>
         Maximum budget (USD)
         <input
@@ -128,6 +132,33 @@ function BudgetFields({ request, update }: { request: UserRequest; update: (p: P
         />
         <span className="field-hint">Where you'd like to land. We'll never go over your maximum.</span>
       </label>
+    </div>
+  );
+}
+
+// Common budgets as one-click choices. For new builds, each shows what it buys at today's prices
+// (worked out by the engine from the published catalog), so people new to PC prices can pick sensibly.
+const PRESETS = [1000, 1500, 2000, 3000];
+
+function BudgetPresets({ request, pick }: { request: UserRequest; pick: (n: number) => void }) {
+  const [catalog, setCatalog] = useState<Snapshot | null>(null);
+  useEffect(() => { loadSnapshot().then(setCatalog, () => setCatalog(null)); }, []);
+  const newBuild = request.mode !== "upgrade";
+  // Hints depend on purpose (and resolution, once answered); resolution comes after budget, so 1440p
+  // stands in until then.
+  const hints = useMemo(
+    () => (catalog && newBuild ? PRESETS.map((b) => presetHint(request, catalog, b)) : []),
+    [catalog, newBuild, request.purpose, request.resolution],
+  );
+  return (
+    <div className="presets" role="group" aria-label="Common budgets">
+      {PRESETS.map((b, i) => (
+        <button key={b} type="button" className={`preset${request.budget_max_usd === b ? " selected" : ""}`}
+          aria-pressed={request.budget_max_usd === b} onClick={() => pick(b)}>
+          <span className="preset-amount">${b.toLocaleString("en-US")}</span>
+          {newBuild && <span className="preset-hint">{catalog ? (hints[i] ?? "Nothing fits yet") : "…"}</span>}
+        </button>
+      ))}
     </div>
   );
 }

@@ -1,4 +1,7 @@
 import "./build.css";
+import { loadSnapshot } from "../pages/results/catalog.ts";
+import { hasPerformanceData } from "../pages/results/current.ts";
+import type { Catalog } from "../types/catalog.ts";
 import { isAbort, isDatasetLoaded, runSearch } from "./search.ts";
 import { SOURCES } from "./sources.ts";
 import { loadBuild, saveBuild } from "./store.ts";
@@ -7,6 +10,9 @@ import type { Part, Perf, Source } from "./types.ts";
 // ---- state ----
 // build[category] = array of parts
 const build = loadBuild();
+// The recommendation catalog, once loaded: tells whether a picked CPU or GPU has performance data.
+let catalog: Catalog | null = null;
+const rerenders: (() => void)[] = [];
 
 // ---- DOM helpers ----
 type Child = Node | string | null | undefined | false;
@@ -60,11 +66,24 @@ function renderParts(key: string, container: HTMLElement) {
             renderParts(key, container);
             renderSummary();
           } }, "Remove")),
+        dataBadge(key, part),
         ...[part.perf, part.bench].filter((p): p is Perf => !!p).map(perfBar),
         el("dl", { class: "specs" }, ...rows.flatMap(([k, v]) => [el("dt", {}, k), el("dd", {}, String(v))])),
         credits.length > 0 && el("div", { class: "part-src" }, credits.join(" · ")));
     })
   );
+}
+
+// Whether upgrade recommendations can compare against this CPU or GPU (it matches a catalog part with
+// performance data), so users know before they reach the results.
+function dataBadge(key: string, part: Part) {
+  if (!catalog) return null;
+  const scored = hasPerformanceData(key, part, catalog);
+  if (scored === null) return null;
+  return scored
+    ? el("p", { class: "data-badge ok" }, "✓ Performance data: upgrades can be compared against it")
+    : el("p", { class: "data-badge none", title: "We can match its socket and specs, but have no benchmark data for it, so upgrade gains can't be estimated." },
+        "Recognized, but no performance data: upgrade gains can't be estimated");
 }
 
 function setPart(key: string, src: Source, part: Part, container: HTMLElement) {
@@ -139,6 +158,7 @@ function buildSearchCard(key: string, src: Source) {
   });
 
   renderParts(key, parts);
+  rerenders.push(() => renderParts(key, parts));
   return el("section", { class: "card" },
     el("h2", {}, src.label),
     el("div", { class: "search" }, input, results),
@@ -163,3 +183,9 @@ for (const [key, src] of Object.entries(SOURCES) as [string, Source][]) {
   main.append(src.kind === "manual" ? buildManualCard(key, src) : buildSearchCard(key, src));
 }
 renderSummary();
+
+// Once the catalog arrives, redraw the picked parts with their performance-data badges.
+loadSnapshot().then((s) => {
+  catalog = s;
+  for (const r of rerenders) r();
+}, () => { /* no badges without the catalog */ });

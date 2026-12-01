@@ -9,7 +9,8 @@ import type { Resolution, UserRequest } from "../../types/request.ts";
 import { loadGameFps, loadSnapshot } from "./catalog.ts";
 import { matchCurrent } from "./current.ts";
 import {
-  CATEGORY_LABEL, COMPONENT_LABEL, RESOLUTION_LABEL, discounts, emptyMessage, isGaming, offerLinks, partNames, perGameFps, systemParts, type Discount,
+  CATEGORY_LABEL, COMPONENT_LABEL, RESOLUTION_LABEL, answerChips, cheapestBudget, discounts, emptyMessage, isGaming, offerLinks, partNames, perGameFps,
+  roundBudgetUp, systemParts, type Discount,
 } from "./view.ts";
 
 const MY_PC_PAGE = "build.html";
@@ -18,9 +19,10 @@ interface Props {
   request: UserRequest;
   onEditAnswers: () => void;
   onStartOver: () => void;
+  onChangeBudget: (budget: number) => void;
 }
 
-export function Results({ request, onEditAnswers, onStartOver }: Props) {
+export function Results({ request, onEditAnswers, onStartOver, onChangeBudget }: Props) {
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => { heading.current?.focus(); }, []);
 
@@ -42,11 +44,17 @@ export function Results({ request, onEditAnswers, onStartOver }: Props) {
 
   const upgrade = request.mode === "upgrade";
   const title = upgrade ? "Your upgrade options" : "Your build options";
+  // The user's answers, with the ways to change them, at the top of the page.
   const actions = (
-    <div className="actions">
-      <button type="button" onClick={onStartOver}>Start over</button>
-      {upgrade && <a className="button" href={MY_PC_PAGE}>Edit current parts</a>}
-      <button type="button" onClick={onEditAnswers}>Edit answers</button>
+    <div className="answers-bar">
+      <ul className="answer-chips" aria-label="Your answers">
+        {answerChips(request).map((a) => <li key={a}>{a}</li>)}
+      </ul>
+      <div className="answers-actions">
+        <button type="button" onClick={onEditAnswers}>Edit answers</button>
+        {upgrade && <a className="button" href={MY_PC_PAGE}>Edit current parts</a>}
+        <button type="button" onClick={onStartOver}>Start over</button>
+      </div>
     </div>
   );
 
@@ -54,21 +62,22 @@ export function Results({ request, onEditAnswers, onStartOver }: Props) {
     return (
       <section className="recs-page">
         <h1 ref={heading} tabIndex={-1}>{title}</h1>
+        {actions}
         {error ? (
           <div className="panel lead" role="alert">
             <p>We couldn't load the parts catalog. Check your connection and try again.</p>
             <button type="button" onClick={() => setAttempt((n) => n + 1)}>Try again</button>
           </div>
         ) : <LoadingCards />}
-        {actions}
       </section>
     );
   }
-  return <Picks snapshot={snapshot} request={request} title={title} heading={heading} actions={actions} />;
+  return <Picks snapshot={snapshot} request={request} title={title} heading={heading} actions={actions} onChangeBudget={onChangeBudget} />;
 }
 
-function Picks({ snapshot, request, title, heading, actions }: {
+function Picks({ snapshot, request, title, heading, actions, onChangeBudget }: {
   snapshot: Snapshot; request: UserRequest; title: string; heading: RefObject<HTMLHeadingElement | null>; actions: ReactNode;
+  onChangeBudget: (budget: number) => void;
 }) {
   const upgrade = request.mode === "upgrade";
   const current = useMemo(() => (upgrade ? matchCurrent(loadBuild(), snapshot) : null), [upgrade, snapshot]);
@@ -95,13 +104,14 @@ function Picks({ snapshot, request, title, heading, actions }: {
   return (
     <section className="recs-page">
       <h1 ref={heading} tabIndex={-1}>{title}</h1>
+      {actions}
       <p className="notice">
         Prices were checked at US retailers on {date(checked)} and may have changed. Check the store before buying.
       </p>
       {current && <CurrentParts matched={current.matched} unmatched={current.unmatched} />}
 
       {recs.length === 0
-        ? <p className="panel lead">{emptyMessage(request, DEFAULT_ENGINE_CONFIG)}</p>
+        ? <NothingFits request={current ? { ...request, current_system: current.system } : request} catalog={snapshot} onChangeBudget={onChangeBudget} />
         : (
           <div className="recs">
             {recs.map((r) => (
@@ -111,7 +121,6 @@ function Picks({ snapshot, request, title, heading, actions }: {
           </div>
         )}
 
-      {actions}
     </section>
   );
 }
@@ -253,6 +262,28 @@ function CardActions({ rec, request, nameOf }: { rec: Recommendation; request: U
         : <button type="button" onClick={() => { addSaved(snapshot()); setSaved(true); }}>Save build</button>}
       <button type="button" onClick={() => void copy()}>Copy link</button>
       <span className="toast" role="status">{copied ? "Link copied" : ""}</span>
+    </div>
+  );
+}
+
+// When nothing fits: the smallest budget that does (from the engine itself), with a button to use it.
+function NothingFits({ request, catalog, onChangeBudget }: { request: UserRequest; catalog: Snapshot; onChangeBudget: (b: number) => void }) {
+  const found = useMemo(() => cheapestBudget(request, catalog), [request, catalog]);
+  const upgrade = request.mode === "upgrade";
+  const budget = request.budget_max_usd !== undefined ? usd(request.budget_max_usd) : "your budget";
+  if (!found) return <p className="panel lead">{emptyMessage(request, DEFAULT_ENGINE_CONFIG)}</p>;
+  const target = roundBudgetUp(found.total);
+  return (
+    <div className="panel nothing-fits">
+      <h2>{upgrade ? `No upgrade fits in ${budget}` : `No complete build fits in ${budget}`}</h2>
+      <p>
+        {upgrade
+          ? <>The smallest upgrade that's at least {DEFAULT_ENGINE_CONFIG.min_gain_pct}% faster than your current PC costs <strong>{usd(found.total)}</strong> at today's prices.</>
+          : <>The cheapest build we can make for your answers costs <strong>{usd(found.total)}</strong> at today's prices.</>}
+      </p>
+      <div className="actions">
+        <button type="button" className="primary" onClick={() => onChangeBudget(target)}>Show builds at {usd(target)}</button>
+      </div>
     </div>
   );
 }

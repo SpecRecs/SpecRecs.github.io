@@ -51,3 +51,8 @@ details.fallback summary:hover { color: var(--text); }
 details.fallback form { margin-top: 8px; }
 .next { text-align: center; padding: 8px 16px 0; }
 
+
+/* Whether recommendations can compare against a picked CPU or GPU */
+.data-badge { margin: 8px 0 0; font-size: 0.8rem; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--line); }
+.data-badge.ok { color: var(--sale); border-color: color-mix(in srgb, var(--sale) 50%, transparent); }
+.data-badge.none { color: var(--muted); }

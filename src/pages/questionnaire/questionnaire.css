@@ -30,3 +30,13 @@
 
 .error { color: var(--accent); font-size: 0.9rem; margin: 12px 0 0; }
 
+
+/* Budget presets */
+.presets { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 8px; }
+.preset {
+  display: grid; gap: 2px; justify-items: start; text-align: left;
+  padding: 10px 12px; border-radius: 8px; color: var(--text);
+}
+.preset.selected { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.preset-amount { font-weight: 700; font-size: 1rem; }
+.preset-hint { color: var(--muted); font-size: 0.78rem; line-height: 1.3; }

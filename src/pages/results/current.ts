@@ -69,3 +69,19 @@ export function matchCurrent(build: Build, catalog: Catalog): MatchedSystem {
   }
   return { system, matched, unmatched };
 }
+
+// For the My PC page: does a CPU or GPU the user picked have performance data we can compare against?
+// true: it matches a catalog part with scores; false: recognized by search, but no performance data;
+// null: not a CPU or GPU.
+export function hasPerformanceData(key: string, part: Part, catalog: Catalog): boolean | null {
+  if (key === "cpu") {
+    const c = find(part, catalog.cpus);
+    return !!c && (c.perf.gaming_fps !== null || c.perf.multi !== null || c.perf.single !== null);
+  }
+  if (key === "gpu") {
+    const familyId = find(part, catalog.gpu_families)?.id ?? find(part, catalog.gpu_variants)?.family_id;
+    const f = familyId ? catalog.gpu_families.find((x) => x.id === familyId) : undefined;
+    return !!f && (f.perf.r1080_fps !== null || f.perf.r1440_fps !== null || f.perf.r4k_fps !== null);
+  }
+  return null;
+}
