@@ -112,19 +112,20 @@ what if I mostly edited video instead?"
    | PSU | `RM750e` | **Corsair RM750e (2023)**, 750 W · 80+ Gold |
 
    Leave Storage empty. The chips at the top get a ✓ as each part is added. Point out the specs and
-   performance bar that appear for each part.
-9. Click **See recommendations** at the top of the page.
+   performance bar that appear for each part. For RAM, the 8 GB and 16 GB kits are listed first:
+   scroll the results list down to the 32 GB DDR4-3200 one.
+9. Click **See recommendations**, the orange button below the part cards.
 
 **What the results show:**
 
-- The line "Comparing against your AMD Ryzen 5 5600X, … Corsair RM750e (2023)" lists all five parts,
+- The line "Comparing against your Ryzen 5 5600X, … Corsair RM750e (2023)" lists all five parts,
   and there's no "Not in our catalog yet" line. If there is one, a part was picked wrong in step 8.
 - One card, **Best fit · Best value · Top performance**: **$519.99, +56.3%**, about 75 FPS at 1440p.
   - Its only part is **MSI GeForce RTX 5060 Ti 8G Ventus 2X OC**, $519.99 at Newegg, which **replaces
     your NVIDIA GeForce RTX 3060 12 GB**.
   - **Why this build:**
     - FPS rises from 48 to 75 (+56.3%).
-    - "Your AMD Ryzen 5 5600X stays: it isn't what's holding this system back."
+    - "Your Ryzen 5 5600X stays: it isn't what's holding this system back."
     - It's the most improvement per dollar.
   - **Check before buying:** we don't know your case's GPU clearance.
 
@@ -146,7 +147,7 @@ BFF32 · ends Dec 5, 2026".
 
 | Part | Price | Store | Replaces your |
 |---|---|---|---|
-| AMD Ryzen 9 9900X | $319.00 | Newegg | AMD Ryzen 5 5600X |
+| AMD Ryzen 9 9900X | $319.00 | Newegg | Ryzen 5 5600X |
 | ASUS PRIME B850-PLUS WiFi | $199.99 | ASUS | MSI MAG B550 TOMAHAWK |
 | Crucial Pro 32GB (2x16GB) DDR5-5600 CL46 | $553.44 | Best Buy | Corsair Vengeance LPX 32 GB |
 
