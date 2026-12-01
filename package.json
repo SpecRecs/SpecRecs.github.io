@@ -12,6 +12,7 @@
     "data": "node scripts/build_data.mjs",
     "candidates": "node pipeline/specs/candidates.ts",
     "passmark": "node pipeline/specs/passmark.ts",
+    "snapshot": "node pipeline/snapshot/snapshot.ts",
     "coverage": "node test/coverage.mjs"
   },
   "engines": {

@@ -1,0 +1,48 @@
+{
+  "version": "ed8ba39ab245",
+  "built_at": "2026-12-01",
+  "counts": {
+    "cpus": 22,
+    "gpu_families": 65,
+    "gpu_variants": 23,
+    "motherboards": 9,
+    "memory": 8,
+    "psus": 5,
+    "cases": 5,
+    "coolers": 5,
+    "storage": 5,
+    "prices": 75
+  },
+  "sources": [
+    {
+      "name": "SpecRecs curated candidate sheets",
+      "url": null,
+      "license": null
+    },
+    {
+      "name": "SpecRecs GPU gaming sheet (data/source/gpu-data.csv)",
+      "url": null,
+      "license": null
+    },
+    {
+      "name": "GamersNexus CPU benchmarks",
+      "url": "https://gamersnexus.net/",
+      "license": null
+    },
+    {
+      "name": "PassMark single-thread chart",
+      "url": "https://www.cpubenchmark.net/single-thread/",
+      "license": null
+    },
+    {
+      "name": "Blender Open Data",
+      "url": "https://opendata.blender.org/",
+      "license": "public domain"
+    },
+    {
+      "name": "Prices collected by hand via Pangoly and retailer listings",
+      "url": "https://pangoly.com/",
+      "license": null
+    }
+  ]
+}

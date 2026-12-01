@@ -1,13 +1,13 @@
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import { loadBuild } from "../../build/store.ts";
 import { date, pct, usd } from "../../explanations/index.ts";
 import { DEFAULT_ENGINE_CONFIG, explain, explainWarning, recommend } from "../../recommendation/index.ts";
+import type { Snapshot } from "../../types/catalog.ts";
 import type { Recommendation } from "../../types/recommendation.ts";
 import type { UserRequest } from "../../types/request.ts";
+import { loadSnapshot } from "./catalog.ts";
 import { matchCurrent } from "./current.ts";
-import {
-  CATALOG, CATALOG_IS_SAMPLE, CATEGORY_LABEL, COMPONENT_LABEL, RESOLUTION_LABEL, emptyMessage, isGaming, partNames,
-} from "./view.ts";
+import { CATEGORY_LABEL, COMPONENT_LABEL, RESOLUTION_LABEL, emptyMessage, isGaming, partNames } from "./view.ts";
 
 const MY_PC_PAGE = "build.html";
 
@@ -21,20 +21,67 @@ export function Results({ request, onEditAnswers, onStartOver }: Props) {
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => { heading.current?.focus(); }, []);
 
+  const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
+  const [error, setError] = useState("");
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    let live = true;
+    setError("");
+    loadSnapshot().then(
+      (s) => live && setSnapshot(s),
+      (e: unknown) => {
+        console.error(e);
+        if (live) setError(String(e instanceof Error ? e.message : e));
+      },
+    );
+    return () => { live = false; };
+  }, [attempt]);
+
   const upgrade = request.mode === "upgrade";
-  const current = useMemo(() => (upgrade ? matchCurrent(loadBuild(), CATALOG) : null), [upgrade]);
-  const recs = useMemo(
-    () => recommend(current ? { ...request, current_system: current.system } : request, CATALOG),
-    [request, current],
+  const title = upgrade ? "Your upgrade options" : "Your build options";
+  const actions = (
+    <div className="actions">
+      <button type="button" onClick={onStartOver}>Start over</button>
+      {upgrade && <a className="button" href={MY_PC_PAGE}>Edit current parts</a>}
+      <button type="button" onClick={onEditAnswers}>Edit answers</button>
+    </div>
   );
-  const nameOf = useMemo(() => partNames(CATALOG), []);
+
+  if (!snapshot) {
+    return (
+      <section className="recs-page">
+        <h2 ref={heading} tabIndex={-1}>{title}</h2>
+        {error ? (
+          <div className="panel lead" role="alert">
+            <p>We couldn't load the parts catalog. Check your connection and try again.</p>
+            <button type="button" onClick={() => setAttempt((n) => n + 1)}>Try again</button>
+          </div>
+        ) : <p className="panel lead" aria-live="polite">Finding builds…</p>}
+        {actions}
+      </section>
+    );
+  }
+  return <Picks snapshot={snapshot} request={request} title={title} heading={heading} actions={actions} />;
+}
+
+function Picks({ snapshot, request, title, heading, actions }: {
+  snapshot: Snapshot; request: UserRequest; title: string; heading: RefObject<HTMLHeadingElement | null>; actions: ReactNode;
+}) {
+  const upgrade = request.mode === "upgrade";
+  const current = useMemo(() => (upgrade ? matchCurrent(loadBuild(), snapshot) : null), [upgrade, snapshot]);
+  const recs = useMemo(
+    () => recommend(current ? { ...request, current_system: current.system } : request, snapshot),
+    [request, current, snapshot],
+  );
+  const nameOf = useMemo(() => partNames(snapshot), [snapshot]);
+  const checked = snapshot.prices.reduce((latest, p) => (p.last_checked > latest ? p.last_checked : latest), "");
 
   return (
     <section className="recs-page">
-      <h2 ref={heading} tabIndex={-1}>{upgrade ? "Your upgrade options" : "Your build options"}</h2>
-      {CATALOG_IS_SAMPLE && (
-        <p className="notice">Sample data: these parts and prices come from a small test catalog until the full catalog is published.</p>
-      )}
+      <h2 ref={heading} tabIndex={-1}>{title}</h2>
+      <p className="notice">
+        Prices were checked by hand at US retailers on {date(checked)} and may have changed. Check the store before buying.
+      </p>
       {current && <CurrentParts matched={current.matched} unmatched={current.unmatched} />}
 
       {recs.length === 0
@@ -45,11 +92,7 @@ export function Results({ request, onEditAnswers, onStartOver }: Props) {
           </div>
         )}
 
-      <div className="actions">
-        <button type="button" onClick={onStartOver}>Start over</button>
-        {upgrade && <a className="button" href={MY_PC_PAGE}>Edit current parts</a>}
-        <button type="button" onClick={onEditAnswers}>Edit answers</button>
-      </div>
+      {actions}
     </section>
   );
 }

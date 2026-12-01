@@ -1,0 +1,107 @@
+// M5 snapshot build: the gate (docs/agent-plan.md §6: "a bad input is blocked by the gate in a test")
+// and the snapshot published in public/data/catalog/, which the results page loads.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { describe, it } from "node:test";
+import { fixtureCatalog } from "../../fixtures/catalog.ts";
+import { buildSnapshot, readPricesCsv, type Inputs } from "../../pipeline/snapshot/snapshot.ts";
+import { parseSnapshot } from "../../src/pages/results/catalog.ts";
+import { recommend } from "../../src/recommendation/index.ts";
+import { CATALOG_FILES, type Snapshot } from "../../src/types/catalog.ts";
+
+const read = (p: string) => readFileSync(new URL(`../../${p}`, import.meta.url), "utf8");
+const { prices, ...parts } = structuredClone(fixtureCatalog);
+const base: Inputs = { parts, prices, previous: null, builtAt: "2026-11-30" };
+const published = (): Snapshot => buildSnapshot(base).snapshot!;
+
+describe("buildSnapshot gate", () => {
+  it("publishes good input with a manifest", () => {
+    const { snapshot, report } = buildSnapshot(base);
+    assert.ok(report.ok && snapshot);
+    assert.equal(snapshot.manifest.built_at, "2026-11-30");
+    assert.equal(snapshot.manifest.counts.prices, prices.length);
+    assert.match(snapshot.manifest.version, /^[0-9a-f]{12}$/);
+    assert.deepEqual(report.unpriced, ["rx-9070-xt--sapphire-pulse"]); // the fixture's missing_price edge case
+  });
+
+  it("refuses an empty price file", () => {
+    const { snapshot, report } = buildSnapshot({ ...base, prices: readPricesCsv("product_id,price_usd,retailer,condition,last_checked,url,source\n") });
+    assert.equal(snapshot, null);
+    assert.ok(report.problems.includes("prices is empty"));
+  });
+
+  it("refuses a price for a part that doesn't exist, even with --force", () => {
+    const bad = [...prices, { ...prices[0], product_id: "not-a-part" }];
+    const { snapshot, report } = buildSnapshot({ ...base, prices: bad, force: true });
+    assert.equal(snapshot, null);
+    assert.ok(report.problems.some((p) => p.includes("not-a-part")));
+  });
+
+  it("refuses a big drop in records, unless forced", () => {
+    const cases = parts.cases.slice(0, 2);
+    const dropped = new Set(parts.cases.slice(2).map((c) => c.id));
+    const fewer = { ...base, parts: { ...parts, cases }, prices: prices.filter((p) => !dropped.has(p.product_id)), previous: published() };
+    const refused = buildSnapshot(fewer);
+    assert.equal(refused.snapshot, null);
+    assert.ok(refused.report.problems.some((p) => p.startsWith("cases: 4 -> 2")));
+    const forced = buildSnapshot({ ...fewer, force: true });
+    assert.ok(forced.snapshot && forced.report.forced.length === 1);
+  });
+
+  it("refuses a price that moves past max_price_change, and reports smaller moves", () => {
+    const moved = prices.map((p) => (p.product_id === "ryzen-5-5600x" ? { ...p, price_usd: 400 } : p.product_id === "corsair-cx450" ? { ...p, price_usd: 59 } : p));
+    const { snapshot, report } = buildSnapshot({ ...base, prices: moved, previous: published() });
+    assert.equal(snapshot, null);
+    assert.ok(report.problems.some((p) => p.startsWith("ryzen-5-5600x: $129 -> $400")));
+    assert.deepEqual(report.moves.map((m) => m.product_id), ["ryzen-5-5600x", "corsair-cx450"]);
+  });
+
+  it("is stable: the same input gives the same version and no price moves", () => {
+    const again = buildSnapshot({ ...base, previous: published() });
+    assert.equal(again.snapshot!.manifest.version, published().manifest.version);
+    assert.deepEqual(again.report.moves, []);
+  });
+});
+
+describe("readPricesCsv", () => {
+  it("reads columns by name, drops extra columns, and maps an empty url to null", () => {
+    const csv = 'note,product_id,price_usd,retailer,condition,last_checked,url,source\n"a, b",ryzen-5-5600x,129.5,Amazon,new,2026-11-30,,manual\n';
+    assert.deepEqual(readPricesCsv(csv), [
+      { product_id: "ryzen-5-5600x", price_usd: 129.5, retailer: "Amazon", condition: "new", last_checked: "2026-11-30", url: null, source: "manual" },
+    ]);
+  });
+  it("fails when a column is missing", () => assert.throws(() => readPricesCsv("product_id,price_usd\nx,1"), /retailer/));
+});
+
+describe("published snapshot (public/data/catalog/)", () => {
+  const files = Object.fromEntries(["manifest", ...CATALOG_FILES].map((f) => [f, JSON.parse(read(`public/data/catalog/${f}.json`))]));
+  const snapshot = parseSnapshot(files);
+
+  it("is valid and matches its manifest", () => {
+    for (const f of CATALOG_FILES) assert.equal(snapshot[f].length, snapshot.manifest.counts[f], f);
+  });
+
+  it("matches the current candidate sheets and prices (rerun npm run snapshot if this fails)", () => {
+    const parts = Object.fromEntries(CATALOG_FILES.filter((f) => f !== "prices").map((f) => [f, JSON.parse(read(`data/candidates/${f}.json`))]));
+    const rebuilt = buildSnapshot({ parts: parts as Inputs["parts"], prices: readPricesCsv(read("data/source/prices_manual.csv")), previous: null, builtAt: "2026-11-30" });
+    assert.equal(rebuilt.snapshot?.manifest.version, snapshot.manifest.version);
+  });
+
+  it("gives recommendations for the demo walkthroughs", () => {
+    const cur = (candidate_id: string) => ({ name: candidate_id, lookup_id: null, candidate_id, specs: {} });
+    const upgrade = { cpu: cur("ryzen-5-5600x"), gpu: cur("rtx-3060-12gb"), motherboard: cur("msi-mag-b550-tomahawk"), memory: cur("corsair-vengeance-lpx-32gb-ddr4-3200-cl16"), psu: cur("corsair-rm750e") };
+    const demos = {
+      "new 1440p": { mode: "new", purpose: "gaming", budget_max_usd: 1500, resolution: "1440p" },
+      "new 4k": { mode: "new", purpose: "gaming", budget_max_usd: 2500, resolution: "4k" },
+      "new small": { mode: "new", purpose: "gaming", budget_max_usd: 1800, resolution: "1440p", size_pref: "small" },
+      "new general": { mode: "new", purpose: "general", budget_max_usd: 1200 },
+      "gpu upgrade": { mode: "upgrade", purpose: "gaming", budget_max_usd: 600, resolution: "1440p", current_system: upgrade },
+      "platform upgrade": { mode: "upgrade", purpose: "productivity", budget_max_usd: 900, current_system: upgrade },
+    } as const;
+    for (const [label, request] of Object.entries(demos)) {
+      const recs = recommend(structuredClone(request) as Parameters<typeof recommend>[0], snapshot);
+      assert.ok(recs.length > 0, `${label}: no recommendations`);
+      for (const r of recs) assert.ok(r.total_cost_usd <= request.budget_max_usd, `${label}: over budget`);
+    }
+  });
+});

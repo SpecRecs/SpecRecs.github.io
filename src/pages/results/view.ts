@@ -1,16 +1,10 @@
 // Labels and lookups for the results page. Display only: every number shown comes from recommend().
-import { fixtureCatalog } from "../../../fixtures/catalog.ts";
 import type { EngineConfig } from "../../recommendation/index.ts";
 import type { Catalog } from "../../types/catalog.ts";
 import type { PartCategory } from "../../types/common.ts";
 import type { RecommendationCategory } from "../../types/recommendation.ts";
 import type { Resolution, UserRequest } from "../../types/request.ts";
 import { usd } from "../../explanations/index.ts";
-
-// The catalog the page recommends from. Until M5 publishes a snapshot, it's the hand-written fixture
-// catalog, so every part and price shown is sample data and the page says so.
-export const CATALOG: Catalog = fixtureCatalog;
-export const CATALOG_IS_SAMPLE = true;
 
 export const CATEGORY_LABEL: Record<RecommendationCategory, string> = {
   best_fit: "Best fit", best_value: "Best value", performance: "Top performance",

@@ -1,0 +1,231 @@
+// M5: publishes the candidate catalog (data/candidates/, from M1) plus prices to public/data/catalog/,
+// where the results page loads it (docs/agent-plan.md §6). Until M3 exists, prices come from the
+// hand-collected data/source/prices_manual.csv.
+//
+//   npm run snapshot             # build, gate, publish
+//   npm run snapshot -- --force  # publish despite count/price gates (never despite invalid data)
+//
+// The gate refuses to publish when the data is invalid, a file is empty, a file's record count drops
+// by more than max_count_drop since the published snapshot, or a part's price moves by more than
+// max_price_change (config/snapshot.json). A refused build leaves the published snapshot untouched;
+// either way the run report goes to data/snapshot/report.md.
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import gateDefaults from "../../config/snapshot.json" with { type: "json" };
+import { CATALOG_FILES, type Catalog, type CatalogFile, type Manifest, type Price, type Snapshot } from "../../src/types/catalog.ts";
+import { assertValid, num, obj } from "../../src/types/validate.ts";
+import { validateCatalog } from "../../src/types/validators.ts";
+import { PART_FILES } from "../specs/candidates.ts";
+import { parseCsv } from "../specs/sources.ts";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "../..");
+const CANDIDATES = "data/candidates";
+const PRICES_CSV = "data/source/prices_manual.csv";
+const OUT = "public/data/catalog";
+const REPORT = "data/snapshot/report.md";
+
+export interface GateConfig {
+  max_count_drop: number; // fraction, e.g. 0.25 = refuse if a file loses more than a quarter of its records
+  max_price_change: number; // fraction of the published cheapest price, up or down
+}
+assertValid(obj<GateConfig>({ max_count_drop: num({ min: 0, max: 1 }), max_price_change: num({ min: 0 }) }), gateDefaults, "config/snapshot.json");
+export const DEFAULT_GATE: GateConfig = gateDefaults;
+
+// Credited in the manifest and shown in the site footer.
+export const SOURCES: Manifest["sources"] = [
+  { name: "SpecRecs curated candidate sheets", url: null, license: null },
+  { name: "SpecRecs GPU gaming sheet (data/source/gpu-data.csv)", url: null, license: null },
+  { name: "GamersNexus CPU benchmarks", url: "https://gamersnexus.net/", license: null },
+  { name: "PassMark single-thread chart", url: "https://www.cpubenchmark.net/single-thread/", license: null },
+  { name: "Blender Open Data", url: "https://opendata.blender.org/", license: "public domain" },
+  { name: "Prices collected by hand via Pangoly and retailer listings", url: "https://pangoly.com/", license: null },
+];
+
+// --- prices_manual.csv --------------------------------------------------------------------------
+
+// Columns are found by header; extra columns (in_stock, note) are for people and are dropped.
+export function readPricesCsv(csv: string): Price[] {
+  const [header = [], ...rows] = parseCsv(csv);
+  const col = (name: string) => {
+    const i = header.indexOf(name);
+    if (i < 0) throw new Error(`${PRICES_CSV}: no "${name}" column`);
+    return i;
+  };
+  const c = {
+    id: col("product_id"), price: col("price_usd"), retailer: col("retailer"), condition: col("condition"),
+    checked: col("last_checked"), url: col("url"), source: col("source"),
+  };
+  return rows.filter((r) => r.some((f) => f.trim() !== "")).map((r) => ({
+    product_id: r[c.id].trim(),
+    price_usd: Number(r[c.price]),
+    retailer: r[c.retailer].trim(),
+    condition: r[c.condition].trim() as Price["condition"],
+    last_checked: r[c.checked].trim(),
+    url: r[c.url].trim() || null,
+    source: r[c.source].trim(),
+  }));
+}
+
+// --- build and gate -----------------------------------------------------------------------------
+
+export interface Inputs {
+  parts: Omit<Catalog, "prices">;
+  prices: Price[];
+  previous: Snapshot | null; // the published snapshot, if any
+  builtAt: string; // ISO date
+  gate?: GateConfig;
+  force?: boolean;
+}
+
+export interface PriceMove { product_id: string; from: number; to: number; change: number }
+
+export interface Report {
+  ok: boolean;
+  problems: string[]; // why the gate refused; empty when ok
+  forced: string[]; // gate problems overridden by --force
+  counts: Record<CatalogFile, number>;
+  previousCounts: Record<CatalogFile, number> | null;
+  unpriced: string[]; // purchasable parts with no price (the engine never recommends them)
+  moves: PriceMove[]; // cheapest-price changes since the published snapshot, largest first
+  version: string;
+}
+
+const cheapest = (prices: Price[]) => {
+  const m = new Map<string, number>();
+  for (const p of prices) {
+    const best = m.get(p.product_id);
+    if (p.condition === "new" && (best === undefined || p.price_usd < best)) m.set(p.product_id, p.price_usd);
+  }
+  return m;
+};
+
+// One record per line, so diffs show which record changed.
+export const toJson = (rows: unknown[]) => `[\n${rows.map((r) => JSON.stringify(r)).join(",\n")}\n]\n`;
+
+export function buildSnapshot({ parts, prices, previous, builtAt, gate = DEFAULT_GATE, force = false }: Inputs): { snapshot: Snapshot | null; report: Report } {
+  const catalog: Catalog = { ...parts, prices };
+  const counts = Object.fromEntries(CATALOG_FILES.map((f) => [f, catalog[f]?.length ?? 0])) as Record<CatalogFile, number>;
+  const hard: string[] = []; // never overridable
+  const soft: string[] = []; // overridable with --force
+
+  for (const i of validateCatalog(catalog)) hard.push(`invalid: ${i.path}: ${i.message}`);
+  for (const f of CATALOG_FILES) if (counts[f] === 0) hard.push(`${f} is empty`);
+
+  const prevCounts = previous?.manifest.counts ?? null;
+  if (prevCounts) {
+    for (const f of CATALOG_FILES) {
+      const before = prevCounts[f], now = counts[f];
+      if (before > 0 && (before - now) / before > gate.max_count_drop) {
+        soft.push(`${f}: ${before} -> ${now} records (more than ${gate.max_count_drop * 100}% fewer)`);
+      }
+    }
+  }
+
+  const moves: PriceMove[] = [];
+  if (previous) {
+    const before = cheapest(previous.prices);
+    for (const [id, to] of cheapest(prices)) {
+      const from = before.get(id);
+      if (from === undefined || from === to) continue;
+      moves.push({ product_id: id, from, to, change: (to - from) / from });
+    }
+    moves.sort((a, b) => Math.abs(b.change) - Math.abs(a.change));
+    for (const m of moves.filter((m) => Math.abs(m.change) > gate.max_price_change)) {
+      soft.push(`${m.product_id}: $${m.from} -> $${m.to} (${m.change > 0 ? "+" : ""}${Math.round(m.change * 100)}%, limit ${gate.max_price_change * 100}%)`);
+    }
+  }
+
+  const families = new Set((parts.gpu_families ?? []).map((g) => g.id));
+  const priced = new Set(prices.map((p) => p.product_id));
+  // CPUs and GPU families without a price are comparison-only on purpose; list the rest.
+  const unpriced = PART_FILES.filter((f) => f !== "gpu_families" && f !== "cpus")
+    .flatMap((f) => (parts[f] ?? []) as { id: string }[])
+    .filter((p) => !families.has(p.id) && !priced.has(p.id))
+    .map((p) => p.id);
+
+  const version = createHash("sha256").update(CATALOG_FILES.map((f) => toJson(catalog[f] ?? [])).join("")).digest("hex").slice(0, 12);
+  const ok = hard.length === 0 && (soft.length === 0 || force);
+  const report: Report = {
+    ok, problems: ok ? [] : [...hard, ...soft], forced: ok && force ? soft : [], counts, previousCounts: prevCounts, unpriced, moves, version,
+  };
+  if (!ok) return { snapshot: null, report };
+  const manifest: Manifest = { version, built_at: builtAt, counts, sources: SOURCES };
+  return { snapshot: { ...catalog, manifest }, report };
+}
+
+export function reportMarkdown(r: Report, builtAt: string): string {
+  const list = (xs: string[]) => (xs.length ? xs.map((x) => `- ${x}`) : ["none"]);
+  return [
+    "# Snapshot report",
+    "",
+    `Generated by \`npm run snapshot\` (pipeline/snapshot/snapshot.ts) on ${builtAt}. Do not edit by hand.`,
+    "",
+    r.ok ? `**Published** version \`${r.version}\` to \`${OUT}/\`.` : `**Refused.** \`${OUT}/\` was left as it was.`,
+    "",
+    "## Gate",
+    "",
+    ...(r.ok ? (r.forced.length ? ["Passed with --force, overriding:", "", ...list(r.forced)] : ["Passed."]) : list(r.problems)),
+    "",
+    "## Counts",
+    "",
+    "| File | Records | Previous |",
+    "|---|---|---|",
+    ...CATALOG_FILES.map((f) => `| ${f} | ${r.counts[f]} | ${r.previousCounts?.[f] ?? "—"} |`),
+    "",
+    "## Purchasable parts without a price",
+    "",
+    "The engine never recommends these:",
+    "",
+    ...list(r.unpriced.map((id) => `\`${id}\``)),
+    "",
+    "## Price changes since the previous snapshot",
+    "",
+    ...(r.moves.length
+      ? ["| Part | From | To | Change |", "|---|---|---|---|", ...r.moves.map((m) => `| \`${m.product_id}\` | $${m.from} | $${m.to} | ${m.change > 0 ? "+" : ""}${Math.round(m.change * 100)}% |`)]
+      : ["none"]),
+    "",
+  ].join("\n");
+}
+
+// --- I/O ----------------------------------------------------------------------------------------
+
+function readPublished(dir: string): Snapshot | null {
+  if (!existsSync(join(dir, "manifest.json"))) return null;
+  const read = (f: string) => JSON.parse(readFileSync(join(dir, `${f}.json`), "utf8"));
+  return { ...(Object.fromEntries(CATALOG_FILES.map((f) => [f, read(f)])) as unknown as Catalog), manifest: read("manifest") };
+}
+
+function main() {
+  const force = process.argv.includes("--force");
+  const builtAt = new Date().toISOString().slice(0, 10);
+  const read = (p: string) => readFileSync(join(ROOT, p), "utf8");
+  const parts = Object.fromEntries(PART_FILES.map((f) => [f, JSON.parse(read(`${CANDIDATES}/${f}.json`))])) as Omit<Catalog, "prices">;
+  const out = join(ROOT, OUT);
+  const { snapshot, report } = buildSnapshot({ parts, prices: readPricesCsv(read(PRICES_CSV)), previous: readPublished(out), builtAt, force });
+
+  mkdirSync(join(ROOT, dirname(REPORT)), { recursive: true });
+  writeFileSync(join(ROOT, REPORT), reportMarkdown(report, builtAt));
+  if (!snapshot) {
+    console.error(`Snapshot refused (see ${REPORT}):\n${report.problems.map((p) => `  ${p}`).join("\n")}`);
+    process.exitCode = 1;
+    return;
+  }
+
+  // Write everything to a sibling folder, then swap it in, so a crash midway never leaves a mix.
+  const tmp = `${out}.tmp`, old = `${out}.old`;
+  rmSync(tmp, { recursive: true, force: true });
+  mkdirSync(tmp, { recursive: true });
+  for (const f of CATALOG_FILES) writeFileSync(join(tmp, `${f}.json`), toJson(snapshot[f]));
+  writeFileSync(join(tmp, "manifest.json"), `${JSON.stringify(snapshot.manifest, null, 2)}\n`);
+  rmSync(old, { recursive: true, force: true });
+  if (existsSync(out)) renameSync(out, old);
+  renameSync(tmp, out);
+  rmSync(old, { recursive: true, force: true });
+  console.log(`Published ${OUT}/ version ${report.version}: ${CATALOG_FILES.map((f) => `${report.counts[f]} ${f}`).join(", ")}`);
+  if (report.forced.length) console.log(`Forced past: ${report.forced.join("; ")}`);
+  if (report.unpriced.length) console.log(`Unpriced: ${report.unpriced.join(", ")}`);
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) main();

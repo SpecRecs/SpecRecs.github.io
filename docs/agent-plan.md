@@ -273,6 +273,12 @@ Until this is decided, M4 and M6 use fixture prices, and M5 accepts manual price
   - A failed build never overwrites the previous snapshot.
   - The snapshot is committed to `public/data/` and deployed with the site by `deploy.yml` (see §9).
 - **Done when:** A bad input (e.g., an empty price file) is blocked by the gate in a test. A good input produces a snapshot that the frontend loads.
+- **Status: done (2026-11-30).** `npm run snapshot` (`pipeline/snapshot/snapshot.ts`) reads `data/candidates/` and `data/source/prices_manual.csv` and publishes `public/data/catalog/*.json` plus `manifest.json`; the run report goes to `data/snapshot/report.md`. Tests in `test/snapshot/`. What was decided:
+  - **Prices:** `prices_manual.csv` was collected by hand on 2026-11-30 (75 prices, every purchasable part): the cheapest in-stock offer at a regular retailer via Pangoly, else the cheapest listed price, with hand overrides explained in its `note` column. Prices were re-checked to hold through end of day 2026-12-01: a sale with no end date, or one ending sooner, was replaced by the regular price; promo-code prices valid past 12/1 were kept and noted. `in_stock` and `note` are for people and aren't published. Until M3, refresh it by hand.
+  - **Gate** (`config/snapshot.json`): invalid data, an empty file, or a price for a part that doesn't exist always blocks. A file losing more than 25% of its records, or a part's cheapest price moving more than 60%, blocks unless run with `--force`; the 60% is loose on purpose because 2026 memory and SSD prices moved that much. A blocked run leaves the published snapshot untouched; a successful one is written to a sibling folder and swapped in.
+  - **Version** is a hash of the published content, so rebuilding unchanged input gives the same version; a test fails if the committed snapshot is out of date with the sheets.
+  - **Comparison-only** CPUs and GPU families have no price on purpose; the report lists any other unpriced part.
+  - **Deploy:** the snapshot is committed (about 70 KB) and Vite copies it into the site; `deploy.yml` is unchanged.
 
 ### M6: Frontend UI (TypeScript/React)
 
@@ -287,11 +293,11 @@ Until this is decided, M4 and M6 use fixture prices, and M5 accepts manual price
   - Credit every data source in the footer (see §2, Lookup catalog sources).
   - Works at phone width.
 - **Done when:** The full flow works against fixtures, then against a real snapshot, and each scenario in `test/scenarios/` can be reproduced through the UI.
-- **Status: works against fixtures (2026-11-26); switching to the real snapshot waits on M5.** Code in `src/pages/results/`, tests in `test/pages/`. What was built and decided:
+- **Status: works against the published snapshot (2026-11-30).** Code in `src/pages/results/`, tests in `test/pages/`. What was built and decided:
   - **Flow:** finishing the questionnaire shows the results. Upgraders finish, enter parts on the My PC page, then follow its "See recommendations" link back. A returning user who finished lands on the results.
   - **My PC stays plain TypeScript for now.** It's linked into the flow rather than ported to React; the port can come when the page changes. It has no case or cooler entry, so upgrades always assume those fit and warn.
   - **Current parts** are matched to candidates by name (`current.ts`, using the page's `modelKey`). Names must match exactly, except memory and PSUs, which may match a longer candidate name when the specs agree (memory type, capacity and speed; PSU wattage). Unmatched parts are listed on the page and treated as unknown.
-  - **Catalog:** `view.ts` exports `CATALOG` (the fixtures) and `CATALOG_IS_SAMPLE`, which shows a "sample data" notice. M5's snapshot replaces both.
+  - **Catalog:** `catalog.ts` fetches `data/catalog/` once per page load and validates it before the engine runs; a failed load shows a retry message. The page notes the date prices were checked. Fixtures are only used by tests.
   - **Results:** one card per distinct build with its category badges, total, gain (upgrades), estimated FPS (gaming) or CPU indexes, parts with retailer, price date and what each replaces, reasons (`explain`) and warnings (`explainWarning`, added to `src/explanations/`). An empty result says why, using `min_gain_pct` for upgrades.
   - The "performance goals" screen is the resolution question; there's no separate FPS target yet.
   - Every scenario can be entered through the UI. `test/pages/` checks that the 5600X + RTX 3060 upgrade, entered as the My PC page saves it, gets the same picks as the scenario.
