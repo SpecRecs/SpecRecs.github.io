@@ -5,7 +5,7 @@ A scripted walkthrough of an **upgrade** on the live site, <https://specrecs.git
 parts, the results (including what happens when the budget is too small), the per-game breakdown,
 saving, sharing, a new build, and a second purpose. About **12 minutes**; the optional parts add 3.
 
-Every number below was checked against the published catalog (version `18d552424d11`, prices checked
+Every number below was checked against the published catalog (version `a096356b5052`, prices checked
 **December 1, 2026**). If prices are refreshed (`npm run snapshot` after new rows in
 `prices_manual.csv`), re-run the walkthrough before presenting: totals and picks can change.
 
@@ -32,9 +32,10 @@ Then, in Act 7:
    | Part | Price on the site | Regular price | Discount | Ends |
    |---|---|---|---|---|
    | AMD Ryzen 5 9600X | $169.00 at Newegg | $219.00 | $50 off, code `BFF34` | Dec 5 |
+   | TeamGroup T-Force Delta RGB 32GB DDR4 (Act 7, card 2) | $209.99 at Newegg | $229.99 | $20 off, code `BFF428` | Dec 1 |
 
    The site shows a discount until prices are next refreshed, so an expired one can still appear until
-   then. Act 8 is the only act that uses one.
+   then. After a refresh past Dec 1, Act 7's card 2 costs $20 more.
 
 ---
 
@@ -196,14 +197,14 @@ Click **Saved** in the header.
 
 | | Card 1: Best fit · Top performance | Card 2: Best value |
 |---|---|---|
-| Total | **$3,737.91** | **$2,210.80** |
+| Total | **$3,737.91** | **$2,140.80** |
 | CPU | AMD Ryzen 7 7800X3D, $339 | AMD Ryzen 7 5800X3D, $369.99 |
 | GPU | Gigabyte GeForce RTX 5080 WINDFORCE OC SFF, $2,199.99 | ASRock Radeon RX 9070 XT Steel Legend, $999.99 |
-| Board and memory | ASUS PRIME B850-PLUS WiFi, Crucial Pro 32GB DDR5-5600 ($553.09) | ASUS TUF Gaming B550-PLUS WiFi II, Corsair Vengeance LPX 32GB DDR4-3200 ($279.99) |
+| Board and memory | ASUS PRIME B850-PLUS WiFi, Crucial Pro 32GB DDR5-5600 ($553.09) | ASUS TUF Gaming B550-PLUS WiFi II, TeamGroup T-Force Delta RGB 32GB DDR4-3200 ($209.99 with code `BFF428`) |
 | FPS at 1440p | About 148, limited by the GPU | About 128, limited by the GPU |
 
 Both cards also have a 2 TB drive, a cooler, a power supply and the **NZXT H5 Flow RGB (2024)** case
-($69.98).
+($69.98). Card 2 also says "Includes $20 in limited-time discounts" (the memory).
 
 **Talking points:**
 
@@ -211,7 +212,7 @@ Both cards also have a 2 TB drive, a cooler, a power supply and the **NZXT H5 Fl
    and it's also the top performance pick: nothing that fits in $5,000 is faster. **Say:** the budget is
    a limit, not a target.
 2. **Best value at a big budget is still a high-end PC.** It gets 86% of the frame rate (128 vs 148 FPS)
-   for 59% of the price, $1,527 less. It doesn't drop to the cheapest PC in the catalog: best value only
+   for 57% of the price, $1,597 less. It doesn't drop to the cheapest PC in the catalog: best value only
    looks at builds close to the fastest your budget allows.
 3. **The CPUs fit the graphics cards.** Both are X3D gaming CPUs with plenty of headroom (the 7800X3D can
    drive about 205 FPS, well above the card's 148). The site leaves room for CPU-heavy games and a future
@@ -219,7 +220,7 @@ Both cards also have a 2 TB drive, a cooler, a power supply and the **NZXT H5 Fl
 4. **Today's savings vs. tomorrow's upgrade.** One of card 1's reasons: "AM5 will get new CPUs, so you can
    upgrade the CPU later without a new motherboard or memory." Card 2's note: "No new CPUs are planned for
    AM4, so a future CPU upgrade would also need a new motherboard and memory." Part of the price gap is
-   memory: DDR5 costs $553.09 here, DDR4 $279.99. **Say:** the site doesn't hide the trade-off; it shows
+   memory: DDR5 costs $553.09 here, DDR4 $209.99. **Say:** the site doesn't hide the trade-off; it shows
    both sides and lets you choose.
 5. **Even the case is chosen on data.** Both cards' reasons include: "The NZXT H5 Flow RGB (2024) keeps
    parts cool: #20 of 61 cases in GamersNexus's thermal tests at the same noise level." The site buys the

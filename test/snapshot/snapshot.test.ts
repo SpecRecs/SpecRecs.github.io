@@ -174,6 +174,11 @@ describe("published snapshot (public/data/catalog/)", () => {
     assert.deepEqual(cases(5000, "showcase"), new Set(["be-quiet-light-base-600-lx"]));
     assert.deepEqual(cases(2500, "rgb"), new Set(["nzxt-h5-flow-rgb-2024"]), "lit fans, and cools well");
     assert.deepEqual(cases(2500, "none"), new Set(["nzxt-h5-flow-rgb-2024"]));
+    // A style holds for every build: no build swaps to a plain case to fit a faster GPU.
+    const tagged = (budget: number, style_pref: "rgb" | "showcase" | "minimal") =>
+      recommend({ mode: "new", purpose: "gaming", budget_max_usd: budget, resolution: "1440p", style_pref }, snapshot)
+        .every((r) => snapshot.cases.find((c) => c.id === r.parts.find((p) => p.component === "case")?.part_id)!.style_tags.includes(style_pref));
+    for (const style of ["rgb", "showcase", "minimal"] as const) for (const b of [1500, 2500, 5000]) assert.ok(tagged(b, style), `${style} $${b}`);
   });
 
   // The platform term is a small tilt: at 1440p and $2,000, AM5 would cost frame rate, so best fit stays AM4.

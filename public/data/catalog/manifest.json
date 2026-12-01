@@ -1,17 +1,17 @@
 {
-  "version": "18d552424d11",
+  "version": "a096356b5052",
   "built_at": "2026-12-01",
   "counts": {
     "cpus": 24,
     "gpu_families": 65,
     "gpu_variants": 43,
     "motherboards": 18,
-    "memory": 42,
+    "memory": 47,
     "psus": 5,
     "cases": 29,
     "coolers": 5,
     "storage": 29,
-    "prices": 135
+    "prices": 141
   },
   "sources": [
     {

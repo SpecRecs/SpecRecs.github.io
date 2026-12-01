@@ -310,29 +310,36 @@ export function candidates(ctx: Context): Candidate[] {
   // with them does the search try smaller sizes: storage first (a second drive is the easier part to
   // add later), then memory (see memoryCaps, storageCaps).
   const caps = memoryCaps(ctx).flatMap((m) => storageCaps(ctx).map((s) => [m, s] as const));
-  for (const [cap, storageCap] of caps) {
-    const out = new Map<string, Candidate>();
-    for (const cpu of cpuChoices) {
-      for (const { gpu, family } of gpuChoices) {
-        if (ctx.mode === "upgrade" && !cpu?.price && !gpu) continue; // nothing bought
-        if (cost(cpu) + cost(gpu) > ctx.budget) continue;
-        const primary = { cpu, gpu, gpuFamily: family };
-        const style = ctx.request.style_pref;
-        // A budget-scaled style tries its cases one by one (styleCaseOrder) before the usual filters.
-        const showcase: CaseFilter[] = styleCaseOrder(ctx).map((only) => ({ style: true, airflow: false, only }));
-        const filters = style && style !== "none" ? [...showcase, ...CASE_FILTERS] : CASE_FILTERS.filter((f) => !f.style);
-        // The RGB style wants RGB memory too; a pair that can't have it (no RGB kit of its memory type, or
-        // over budget with one) falls back to plain memory, and the card says so.
-        const memoryChoices = style === "rgb" ? [true, false] : [false];
-        let c: Candidate | null = null;
-        for (const rgb of memoryChoices) {
-          for (const f of filters) if ((c = solve(ctx, primary, f, cap, storageCap, rgb))) break;
-          if (c) break;
+  // A style preference holds for every build: only when no build at all fits the budget with a matching
+  // case does the search drop it (like the memory and storage targets), so a faster GPU can't squeeze in
+  // by swapping to a plain case. Within a pass, cases that cool well come first (CASE_FILTERS), and a
+  // budget-scaled style tries its cases one by one first (styleCaseOrder).
+  const style = ctx.request.style_pref && ctx.request.style_pref !== "none" ? ctx.request.style_pref : null;
+  const showcase: CaseFilter[] = styleCaseOrder(ctx).map((only) => ({ style: true, airflow: false, only }));
+  const passes: CaseFilter[][] = style
+    ? [[...showcase, ...CASE_FILTERS.filter((f) => f.style)], CASE_FILTERS.filter((f) => !f.style)]
+    : [CASE_FILTERS.filter((f) => !f.style)];
+  // The RGB style wants RGB memory too; a build that can't have it (no RGB kit of its memory type, or over
+  // budget with one) falls back to plain memory, and the card says so.
+  const memoryChoices = style === "rgb" ? [true, false] : [false];
+  for (const filters of passes) {
+    for (const [cap, storageCap] of caps) {
+      const out = new Map<string, Candidate>();
+      for (const cpu of cpuChoices) {
+        for (const { gpu, family } of gpuChoices) {
+          if (ctx.mode === "upgrade" && !cpu?.price && !gpu) continue; // nothing bought
+          if (cost(cpu) + cost(gpu) > ctx.budget) continue;
+          const primary = { cpu, gpu, gpuFamily: family };
+          let c: Candidate | null = null;
+          for (const rgb of memoryChoices) {
+            for (const f of filters) if ((c = solve(ctx, primary, f, cap, storageCap, rgb))) break;
+            if (c) break;
+          }
+          if (c && !out.has(c.key)) out.set(c.key, c);
         }
-        if (c && !out.has(c.key)) out.set(c.key, c);
       }
+      if (out.size) return [...out.values()];
     }
-    if (out.size) return [...out.values()];
   }
   return [];
 }
