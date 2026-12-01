@@ -1,5 +1,5 @@
 {
-  "version": "54b1946afbbe",
+  "version": "5a1c73c026c0",
   "built_at": "2026-12-01",
   "counts": {
     "cpus": 22,
@@ -26,6 +26,11 @@
     },
     {
       "name": "GamersNexus CPU benchmarks",
+      "url": "https://gamersnexus.net/",
+      "license": null
+    },
+    {
+      "name": "GamersNexus GPU benchmarks",
       "url": "https://gamersnexus.net/",
       "license": null
     },

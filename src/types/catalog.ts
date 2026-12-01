@@ -56,3 +56,25 @@ export interface Snapshot extends Catalog {
 // The link M1 adds to each lookup-catalog record, so a user's current part can be compared through
 // its candidate's scores. Absent when no candidate matches.
 export type WithCandidate<R> = R & { candidate_id?: Id };
+
+// public/data/catalog/game_fps.json: GamersNexus's measured FPS per game, for the results page's
+// per-game breakdown. Display only; recommend() never reads it. Written by M1 (npm run candidates) and
+// published by M5. Raw GN numbers (not on the GPU sheet's scale), so they differ from the headline FPS.
+export interface GameFpsEntry {
+  id: Id; // CPU ID or GPU family ID
+  fps: number;
+}
+export interface GameFpsChart {
+  settings: string; // e.g. "1440p/Ultra"
+  fps: GameFpsEntry[];
+}
+export interface GameFps {
+  source: string;
+  gpu_test_system: string; // the CPU every GPU chart was run with
+  cpu_test_system: string; // the GPU every CPU chart was run with
+  games: {
+    name: string;
+    gpu: Partial<Record<"1080p" | "1440p" | "4k", GameFpsChart>>; // GPU FPS at each resolution
+    cpu: GameFpsChart | null; // CPU-limited FPS (1080p, fastest GPU), or null when GN's CPU charts skip the game
+  }[];
+}

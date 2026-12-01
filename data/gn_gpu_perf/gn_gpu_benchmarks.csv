@@ -1,0 +1,1226 @@
+game,res_settings,metric,gpu_label,tested,avg,low1,low01,status,avg_bar
+Baldur's Gate 3,4K/Dx11/Ultra,fps,NVIDIA RTX 5090 FE,1H26,167.8,113.7,,ok,168.5
+Baldur's Gate 3,4K/Dx11/Ultra,fps,NVIDIA RTX 4090 Cybertank,1H26,159.9,91.9,,ok,160.3
+Baldur's Gate 3,4K/Dx11/Ultra,fps,Sapphire RX 7900 XTX Nitro,1H26,149.9,120.5,,ok,150.1
+Baldur's Gate 3,4K/Dx11/Ultra,fps,NVIDIA RTX 5080 FE,1H26,132.9,69.1,,ok,132.5
+Baldur's Gate 3,4K/Dx11/Ultra,fps,Sapphire RX 9070 XT Pulse,1H26,127.9,112.2,,ok,126.9
+Baldur's Gate 3,4K/Dx11/Ultra,fps,NVIDIA RTX 4080 FE,1H26,126.3,70.2,,ok,125.7
+Baldur's Gate 3,4K/Dx11/Ultra,fps,PowerColor RX 7900 XT Hellhound,1H26,122.7,110.8,,ok,122.0
+Baldur's Gate 3,4K/Dx11/Ultra,fps,ASUS RTX 5070 Ti Prime,1H26,119.2,62.3,,ok,118.7
+Baldur's Gate 3,4K/Dx11/Ultra,fps,Sapphire RX 9070 Pulse,1H26,114.3,100.9,,ok,113.5
+Baldur's Gate 3,4K/Dx11/Ultra,fps,ASUS RTX 4070 Ti Super TUF,1H26,112.0,61.2,,ok,111.3
+Baldur's Gate 3,4K/Dx11/Ultra,fps,EVGA RTX 3090 Ti FTW3 Ultra,1H26,106.9,59.1,,ok,105.9
+Baldur's Gate 3,4K/Dx11/Ultra,fps,Sapphire RX 6950 XT Nitro,1H26,104.9,93.8,,ok,103.6
+Baldur's Gate 3,4K/Dx11/Ultra,fps,ASUS RTX 4070 Ti TUF,1H26,100.4,54.5,,ok,99.2
+Baldur's Gate 3,4K/Dx11/Ultra,fps,AMD RX 6900 XT Ref,1H26,97.3,87.5,,ok,95.7
+Baldur's Gate 3,4K/Dx11/Ultra,fps,NVIDIA RTX 5070 FE,1H26,95.8,53.6,,ok,94.2
+Baldur's Gate 3,4K/Dx11/Ultra,fps,Gigabyte Aorus RTX 3090 Master,1H26,94.3,54.9,,ok,92.8
+Baldur's Gate 3,4K/Dx11/Ultra,fps,Sapphire RX 6800 XT Nitro,1H26,92.8,83.3,,ok,91.1
+Baldur's Gate 3,4K/Dx11/Ultra,fps,Yeston RX 9070 GRE,1H26,91.6,82.4,,ok,90.3
+Baldur's Gate 3,4K/Dx11/Ultra,fps,EVGA RTX 3080 FTW3 Ultra,1H26,89.6,54.1,,ok,87.9
+Baldur's Gate 3,4K/Dx11/Ultra,fps,AMD RX 7800 XT Ref,1H26,87.5,79.6,,ok,86.0
+Baldur's Gate 3,4K/Dx11/Ultra,fps,NVIDIA RTX 4070 FE,1H26,83.2,60.4,,ok,81.5
+Baldur's Gate 3,4K/Dx11/Ultra,fps,AMD RX 6800 Ref,1H26,75.7,67.7,,ok,73.5
+Baldur's Gate 3,4K/Dx11/Ultra,fps,XFX RX 7700 XT Black,1H26,75.5,69.3,,ok,73.6
+Baldur's Gate 3,4K/Dx11/Ultra,fps,PNY RTX 5060 Ti,1H26,70.8,56.7,,ok,68.8
+Baldur's Gate 3,4K/Dx11/Ultra,fps,NVIDIA RTX 3070 TI FE,1H26,68.9,56.3,,ok,66.4
+Baldur's Gate 3,4K/Dx11/Ultra,fps,Sapphire RX 9060 XT Pulse,1H26,68.6,61.9,,ok,66.1
+Baldur's Gate 3,4K/Dx11/Ultra,fps,EVGA RTX 2080 Ti XC Ultra,1H26,67.8,55.7,,ok,65.3
+Baldur's Gate 3,4K/Dx11/Ultra,fps,Colorful RTX 3070 BiliBili,1H26,64.1,54.6,,ok,61.7
+Baldur's Gate 3,4K/Dx11/Ultra,fps,Intel Arc Pro B70,1H26,63.0,,,lows: verified 0 of 1,60.5
+Baldur's Gate 3,4K/Dx11/Ultra,fps,XFX RX 6700 XT MERC Black,1H26,60.5,54.4,,ok,57.9
+Baldur's Gate 3,4K/Dx11/Ultra,fps,Gigabyte RTX 5060 Eagle OC,1H26,58.6,,,lows: verified 0 of 1,56.0
+Baldur's Gate 3,4K/Dx11/Ultra,fps,EVGA RTX 2080 XC Ultra,1H26,52.6,46.7,,ok,50.0
+Baldur's Gate 3,4K/Dx11/Ultra,fps,Sapphire RX 7600 XT Pulse,1H26,50.4,45.7,,ok,47.6
+Baldur's Gate 3,4K/Dx11/Ultra,fps,AMD RX 7600 Ref,1H26,48.5,,,manual: OCR value didn't match the bar; value read from the chart by eye (bar measures 45.4),45.4
+Baldur's Gate 3,4K/Dx11/Ultra,fps,ASUS RX 7650 GRE ATS,1H26,48.4,39.5,,ok,45.5
+Baldur's Gate 3,4K/Dx11/Ultra,fps,EVGA RTX 2070 Super XC Ultra,1H26,48.2,,,lows: verified 0 of 1,45.4
+Baldur's Gate 3,4K/Dx11/Ultra,fps,Acer Arc A770 BiFrost,1H26,48.0,,,lows: verified 0 of 1,45.1
+Baldur's Gate 3,4K/Dx11/Ultra,fps,Sapphire RX 5700 XT Nitro,1H26,47.2,38.9,,ok,44.3
+Baldur's Gate 3,4K/Dx11/Ultra,fps,Intel Arc B580 Ref,1H26,47.2,30.4,,ok,44.4
+Baldur's Gate 3,4K/Dx11/Ultra,fps,ASUS RTX 4060 Dual,1H26,46.1,,,lows: verified 0 of 1,43.2
+Baldur's Gate 3,4K/Dx11/Ultra,fps,Gigabyte RTX 5050 Gaming OC,1H26,44.1,,,manual: OCR value didn't match the bar; value read from the chart by eye (bar measures 40.4),40.4
+Baldur's Gate 3,4K/Dx11/Ultra,fps,EVGA RTX 3060 XC Black,1H26,43.5,,,lows: verified 0 of 1,40.6
+Baldur's Gate 3,4K/Dx11/Ultra,fps,EVGA RTX 2070 XC Ultra,1H26,42.9,38.0,,ok,40.0
+Baldur's Gate 3,4K/Dx11/Ultra,fps,Intel Arc A750 Ref,1H26,42.1,,,manual: OCR value didn't match the bar; value read from the chart by eye (bar measures 39.1),39.1
+Baldur's Gate 3,4K/Dx11/Ultra,fps,Sparkle Arc B570 Guardian,1H26,42.0,,,lows: verified 0 of 1,39.1
+Baldur's Gate 3,4K/Dx11/Ultra,fps,MSI RX 5700 Evoke GP OC,1H26,39.8,,,lows: verified 0 of 1,36.9
+Baldur's Gate 3,4K/Dx11/Ultra,fps,EVGA RTX 2060 KO,1H26,35.8,,,lows: verified 0 of 1,32.9
+Baldur's Gate 3,4K/Dx11/Ultra,fps,EVGA RTX 3050 XC Black,1H26,31.8,,,manual: OCR value didn't match the bar; value read from the chart by eye (bar measures 28.4),28.4
+Black Myth: Wukong Benchmark,1080p/High,fps,NVIDIA RTX 5090 FE,1H26,156.3,,,lows: verified 1 of 2,156.7
+Black Myth: Wukong Benchmark,1080p/High,fps,NVIDIA RTX 4090 Cybertank,1H26,132.7,,,lows: verified 1 of 2,133.1
+Black Myth: Wukong Benchmark,1080p/High,fps,NVIDIA RTX 5080 FE,1H26,122.4,,,lows: verified 1 of 2,122.7
+Black Myth: Wukong Benchmark,1080p/High,fps,NVIDIA RTX 4080 Super FE,1H26,117.6,,,lows: verified 1 of 2,117.8
+Black Myth: Wukong Benchmark,1080p/High,fps,NVIDIA RTX 4080 FE,1H26,117.4,,,lows: verified 1 of 2,117.5
+Black Myth: Wukong Benchmark,1080p/High,fps,Sapphire RX 7900 XTX Nitro,1H26,115.9,,,lows: verified 1 of 2,116.2
+Black Myth: Wukong Benchmark,1080p/High,fps,Sapphire RX 9070 XT Pulse,1H26,113.2,,,lows: verified 1 of 2,113.3
+Black Myth: Wukong Benchmark,1080p/High,fps,ASUS RTX 5070 Ti Prime,1H26,111.2,,,lows: verified 1 of 2,111.3
+Black Myth: Wukong Benchmark,1080p/High,fps,Sapphire RX 9070 Pulse,1H26,104.9,,,lows: verified 1 of 2,105.0
+Black Myth: Wukong Benchmark,1080p/High,fps,ASUS RTX 4070 Ti Super TUF,1H26,104.8,,,lows: verified 1 of 2,105.0
+Black Myth: Wukong Benchmark,1080p/High,fps,ASUS RTX 4070 Ti TUF,1H26,99.8,,,lows: verified 1 of 2,100.1
+Black Myth: Wukong Benchmark,1080p/High,fps,NVIDIA RTX 5070 FE,1H26,98.5,,,lows: verified 1 of 2,98.5
+Black Myth: Wukong Benchmark,1080p/High,fps,EVGA RTX 3090 Ti FTW3 Ultra,1H26,93.1,,,lows: verified 1 of 2,93.3
+Black Myth: Wukong Benchmark,1080p/High,fps,PowerColor RX 7900 XT Hellhound,1H26,91.8,,,lows: verified 0 of 2,92.0
+Black Myth: Wukong Benchmark,1080p/High,fps,Yeston RX 9070 GRE,1H26,91.3,,,lows: verified 1 of 2,91.5
+Black Myth: Wukong Benchmark,1080p/High,fps,Sapphire RX 6950 XT Nitro,1H26,85.2,,,lows: verified 1 of 2,85.3
+Black Myth: Wukong Benchmark,1080p/High,fps,Gigabyte Aorus RTX 3090 Master,1H26,84.4,,,lows: verified 1 of 2,84.5
+Black Myth: Wukong Benchmark,1080p/High,fps,NVIDIA RTX 4070 FE,1H26,82.1,,,lows: verified 1 of 2,82.2
+Black Myth: Wukong Benchmark,1080p/High,fps,EVGA RTX 3080 FTW3 Ultra,1H26,80.1,,,lows: verified 1 of 2,80.1
+Black Myth: Wukong Benchmark,1080p/High,fps,AMD RX 6900 XT Ref,1H26,79.2,,,lows: verified 1 of 2,79.3
+Black Myth: Wukong Benchmark,1080p/High,fps,AMD RX 7800 XT Ref,1H26,77.3,,,lows: verified 1 of 2,77.2
+Black Myth: Wukong Benchmark,1080p/High,fps,PNY RTX 5060 Ti,1H26,76.4,,,lows: verified 1 of 2,76.4
+Black Myth: Wukong Benchmark,1080p/High,fps,Sapphire RX 6800 XT Nitro,1H26,76.1,,,lows: verified 1 of 2,76.2
+Black Myth: Wukong Benchmark,1080p/High,fps,Sapphire RX 9060 XT Pulse,1H26,71.4,,,lows: verified 1 of 2,71.5
+Black Myth: Wukong Benchmark,1080p/High,fps,DIY Steam Machine 9060 XT,,69.8,,,lows: verified 1 of 2,69.7
+Black Myth: Wukong Benchmark,1080p/High,fps,NVIDIA RTX 3070 Ti FE,1H26,67.8,,,lows: verified 1 of 2,67.9
+Black Myth: Wukong Benchmark,1080p/High,fps,XFX RX 7700 XT Black,1H26,67.3,,,lows: verified 1 of 2,67.4
+Black Myth: Wukong Benchmark,1080p/High,fps,Gigabyte RTX 5060 Eagle OC,1H26,66.4,,,lows: verified 1 of 2,66.3
+Black Myth: Wukong Benchmark,1080p/High,fps,AMD RX 6800 Ref,1H26,65.5,,,lows: verified 1 of 2,65.5
+Black Myth: Wukong Benchmark,1080p/High,fps,Colorful RTX 3070 BiliBili,1H26,62.8,,,lows: verified 1 of 2,62.9
+Black Myth: Wukong Benchmark,1080p/High,fps,EVGA RTX 2080 Ti XC Ultra,1H26,62.1,,,lows: verified 1 of 2,62.2
+Black Myth: Wukong Benchmark,1080p/High,fps,Intel Arc Pro B70,1H26,57.9,,,lows: verified 1 of 2,57.7
+Black Myth: Wukong Benchmark,1080p/High,fps,ASUS RTX 4060 Dual,1H26,53.4,,,lows: verified 1 of 2,53.3
+Black Myth: Wukong Benchmark,1080p/High,fps,XFX RX 6700 XT MERC Black,1H26,52.3,,,lows: verified 1 of 2,52.3
+Black Myth: Wukong Benchmark,1080p/High,fps,Gigabyte RTX 5050 Gaming OC,1H26,51.7,,,lows: verified 1 of 2,51.8
+Black Myth: Wukong Benchmark,1080p/High,fps,EVGA RTX 2080 XC Ultra,1H26,50.9,,,lows: verified 1 of 2,51.0
+Black Myth: Wukong Benchmark,1080p/High,fps,Sapphire RX 7600 XT Pulse,1H26,48.6,,,lows: verified 1 of 2,48.4
+Black Myth: Wukong Benchmark,1080p/High,fps,DIY Steam Machine,1H26,48.0,,,lows: verified 1 of 2,47.9
+Black Myth: Wukong Benchmark,1080p/High,fps,AMD RX 7600 Ref,1H26,47.0,,,lows: verified 1 of 2,46.8
+Black Myth: Wukong Benchmark,1080p/High,fps,EVGA RTX 2070 Super XC Ultra,1H26,46.6,,,lows: verified 1 of 2,46.6
+Black Myth: Wukong Benchmark,1080p/High,fps,ASUS RX 7650 GRE ATS,1H26,45.2,,,lows: verified 1 of 2,45.0
+Black Myth: Wukong Benchmark,1080p/High,fps,Steam Machine 2x16GB RAM,1H26,44.9,,,lows: verified 1 of 2,44.7
+Black Myth: Wukong Benchmark,1080p/High,fps,Intel Arc B580 Ref,1H26,44.9,,,lows: verified 1 of 2,44.7
+Black Myth: Wukong Benchmark,1080p/High,fps,Sapphire RX 5700 XT Nitro,1H26,44.1,38.8,37.4,ok,44.0
+Black Myth: Wukong Benchmark,1080p/High,fps,Steam Machine,1H26,43.9,,,lows: verified 1 of 2,43.7
+Black Myth: Wukong Benchmark,1080p/High,fps,EVGA RTX 3060 XC Black,1H26,43.8,,,lows: verified 1 of 2,43.7
+Black Myth: Wukong Benchmark,1080p/High,fps,EVGA RTX 2070 XC Ultra,1H26,42.7,37.5,36.4,ok,42.7
+Black Myth: Wukong Benchmark,1080p/High,fps,Sparkle Arc B570 Guardian,1H26,39.4,,,lows: verified 1 of 2,39.3
+Black Myth: Wukong Benchmark,1080p/High,fps,Acer Arc A770 BiFrost,1H26,38.4,,,lows: verified 1 of 2,38.3
+Black Myth: Wukong Benchmark,1080p/High,fps,XFX RX 6600 Core,1H26,37.8,,,lows: verified 1 of 2,37.7
+Black Myth: Wukong Benchmark,1080p/High,fps,MSI RX 5700 Evoke GP OC,1H26,37.7,33.1,31.5,ok,37.5
+Black Myth: Wukong Benchmark,1080p/High,fps,Intel Arc A750 Ref,1H26,35.0,,,lows: verified 0 of 2,34.9
+Black Myth: Wukong Benchmark,1080p/High,fps,EVGA RTX 3050 XC Black,1H26,31.5,,,lows: verified 0 of 2,31.5
+Black Myth: Wukong Benchmark,1440p/High,fps,NVIDIA RTX 5090 FE,1H26,128.4,,,lows: verified 1 of 2,128.5
+Black Myth: Wukong Benchmark,1440p/High,fps,NVIDIA RTX 4090 Cybertank,1H26,104.6,,,lows: verified 1 of 2,104.6
+Black Myth: Wukong Benchmark,1440p/High,fps,NVIDIA RTX 5080 FE,1H26,94.4,,,lows: verified 1 of 2,94.4
+Black Myth: Wukong Benchmark,1440p/High,fps,NVIDIA RTX 4080 Super FE,1H26,89.1,,,manual: OCR value didn't match the bar; value read from the chart by eye (bar measures 88.9),88.9
+Black Myth: Wukong Benchmark,1440p/High,fps,NVIDIA RTX 4080 FE,1H26,88.1,,,lows: verified 1 of 2,87.9
+Black Myth: Wukong Benchmark,1440p/High,fps,Sapphire RX 7900 XTX Nitro,1H26,87.8,,,lows: verified 1 of 2,87.7
+Black Myth: Wukong Benchmark,1440p/High,fps,ASUS RTX 5070 Ti Prime,1H26,85.8,,,lows: verified 1 of 2,85.7
+Black Myth: Wukong Benchmark,1440p/High,fps,Sapphire RX 9070 XT Pulse,1H26,83.9,,,lows: verified 1 of 2,83.7
+Black Myth: Wukong Benchmark,1440p/High,fps,ASUS RTX 4070 Ti Super TUF,1H26,78.2,,,lows: verified 1 of 2,78.1
+Black Myth: Wukong Benchmark,1440p/High,fps,Sapphire RX 9070 Pulse,1H26,75.6,,,lows: verified 1 of 2,75.5
+Black Myth: Wukong Benchmark,1440p/High,fps,EVGA RTX 3090 Ti FTW3 Ultra,1H26,72.9,,,lows: verified 1 of 2,72.8
+Black Myth: Wukong Benchmark,1440p/High,fps,ASUS RTX 4070 Ti TUF,1H26,72.4,,,lows: verified 1 of 2,72.2
+Black Myth: Wukong Benchmark,1440p/High,fps,NVIDIA RTX 5070 FE,1H26,71.6,,,lows: verified 1 of 2,71.4
+Black Myth: Wukong Benchmark,1440p/High,fps,PowerColor RX 7900 XT Hellhound,1H26,68.1,,,lows: verified 1 of 2,67.9
+Black Myth: Wukong Benchmark,1440p/High,fps,Gigabyte Aorus RTX 3090 Master,1H26,64.8,,,lows: verified 1 of 2,64.6
+Black Myth: Wukong Benchmark,1440p/High,fps,Sapphire RX 6950 XT Nitro,1H26,63.6,,,lows: verified 1 of 2,63.5
+Black Myth: Wukong Benchmark,1440p/High,fps,Yeston RX 9070 GRE,1H26,63.6,,,lows: verified 1 of 2,63.4
+Black Myth: Wukong Benchmark,1440p/High,fps,EVGA RTX 3080 FTW3 Ultra,1H26,61.6,,,lows: verified 1 of 2,61.4
+Black Myth: Wukong Benchmark,1440p/High,fps,AMD RX 6900 XT Ref,1H26,59.0,,,lows: verified 1 of 2,58.8
+Black Myth: Wukong Benchmark,1440p/High,fps,NVIDIA RTX 4070 FE,1H26,58.5,,,lows: verified 1 of 2,58.3
+Black Myth: Wukong Benchmark,1440p/High,fps,Sapphire RX 6800 XT Nitro,1H26,57.0,,,lows: verified 1 of 2,56.8
+Black Myth: Wukong Benchmark,1440p/High,fps,AMD RX 7800 XT Ref,1H26,56.5,,,lows: verified 1 of 2,56.2
+Black Myth: Wukong Benchmark,1440p/High,fps,PNY RTX 5060 Ti,1H26,54.5,,,lows: verified 1 of 2,54.4
+Black Myth: Wukong Benchmark,1440p/High,fps,NVIDIA RTX 3070 TI FE,1H26,49.9,,,lows: verified 1 of 2,49.7
+Black Myth: Wukong Benchmark,1440p/High,fps,Sapphire RX 9060 XT Pulse,1H26,49.0,,,lows: verified 1 of 2,48.8
+Black Myth: Wukong Benchmark,1440p/High,fps,AMD RX 6800 Ref,1H26,48.9,,,avg: page OCR 48.9 preferred over crop [48.3]; lows: verified 1 of 2,48.6
+Black Myth: Wukong Benchmark,1440p/High,fps,XFX RX 7700 XT Black,1H26,48.0,,,lows: verified 1 of 2,47.8
+Black Myth: Wukong Benchmark,1440p/High,fps,Gigabyte RTX 5060 Eagle OC,1H26,46.2,,,lows: verified 1 of 2,45.9
+Black Myth: Wukong Benchmark,1440p/High,fps,Intel Arc Pro B70,1H26,45.6,,,lows: verified 1 of 2,45.3
+Black Myth: Wukong Benchmark,1440p/High,fps,Colorful RTX 3070 BiliBili,1H26,45.5,,,lows: verified 1 of 2,45.3
+Black Myth: Wukong Benchmark,1440p/High,fps,EVGA RTX 2080 TI XC Ultra,1H26,45.0,,,lows: verified 1 of 2,44.8
+Black Myth: Wukong Benchmark,1440p/High,fps,XFX RX 6700 XT MERC Black,1H26,37.9,,,lows: verified 0 of 2,37.6
+Black Myth: Wukong Benchmark,1440p/High,fps,ASUS RTX 4060 Dual,1H26,36.3,,,lows: verified 1 of 2,36.0
+Black Myth: Wukong Benchmark,1440p/High,fps,EVGA RTX 2080 XC Ultra,1H26,35.7,,,lows: verified 1 of 2,35.5
+Black Myth: Wukong Benchmark,1440p/High,fps,Gigabyte RTX 5050 Gaming OC,1H26,35.0,,,lows: verified 1 of 2,34.8
+Black Myth: Wukong Benchmark,1440p/High,fps,Intel Arc B580 Ref,1H26,34.7,29.3,28.8,ok,34.3
+Black Myth: Wukong Benchmark,1440p/High,fps,Sapphire RX 7600 XT Pulse,1H26,32.9,,,lows: verified 1 of 2,32.5
+Black Myth: Wukong Benchmark,1440p/High,fps,EVGA RTX 2070 Super XC Ultra,1H26,32.5,,,lows: verified 0 of 2,32.2
+Black Myth: Wukong Benchmark,1440p/High,fps,AMD RX 7600 Ref,1H26,31.9,,,lows: verified 1 of 2,31.6
+Black Myth: Wukong Benchmark,1440p/High,fps,Sapphire RX 5700 XT Nitro,1H26,31.5,28.3,27.0,ok,31.3
+Black Myth: Wukong Benchmark,1440p/High,fps,ASUS RX 7650 GRE ATS,1H26,30.7,,,lows: verified 1 of 2,30.5
+Black Myth: Wukong Benchmark,1440p/High,fps,EVGA RTX 3060 XC Black,1H26,30.6,27.2,26.6,ok,30.3
+Black Myth: Wukong Benchmark,1440p/High,fps,Sparkle Arc B570 Guardian,1H26,30.4,,,lows: verified 1 of 2,30.0
+Black Myth: Wukong Benchmark,1440p/High,fps,Acer Arc A770 BiFrost,1H26,29.7,,,lows: verified 1 of 2,29.4
+Black Myth: Wukong Benchmark,1440p/High,fps,EVGA RTX 2070 XC Ultra,1H26,29.7,,,lows: verified 1 of 2,29.4
+Black Myth: Wukong Benchmark,1440p/High,fps,Intel Arc A750 Ref,1H26,27.0,,,lows: verified 0 of 2,26.7
+Black Myth: Wukong Benchmark,1440p/High,fps,MSI RX 5700 Evoke GP OC,1H26,26.8,,,lows: verified 1 of 2,26.4
+Black Myth: Wukong Benchmark,1440p/High,fps,EVGA RTX 2060 KO,1H26,23.8,,,lows: verified 1 of 2,23.5
+Black Myth: Wukong Benchmark,1440p/High,fps,EVGA RTX 3050 XC Black,1H26,22.2,,,lows: verified 0 of 2,21.8
+Black Myth: Wukong Benchmark,4K/High,fps,NVIDIA RTX 5090 FE,1H26,84.9,,,lows: verified 1 of 2,84.6
+Black Myth: Wukong Benchmark,4K/High,fps,NVIDIA RTX 4090 Cybertank,1H26,66.0,,,lows: verified 1 of 2,65.6
+Black Myth: Wukong Benchmark,4K/High,fps,NVIDIA RTX 5080 FE,1H26,56.8,,,lows: verified 1 of 2,56.5
+Black Myth: Wukong Benchmark,4K/High,fps,NVIDIA RTX 4080 Super FE,1H26,51.3,,,lows: verified 1 of 2,51.0
+Black Myth: Wukong Benchmark,4K/High,fps,NVIDIA RTX 4080 FE,1H26,50.4,,,lows: verified 1 of 2,50.1
+Black Myth: Wukong Benchmark,4K/High,fps,ASUS RTX 5070 Ti Prime,1H26,50.1,,,lows: verified 1 of 2,49.8
+Black Myth: Wukong Benchmark,4K/High,fps,Sapphire RX 7900 XTX Nitro,1H26,50.1,,,lows: verified 1 of 2,49.7
+Black Myth: Wukong Benchmark,4K/High,fps,Sapphire RX 9070 XT Pulse,1H26,46.5,,,lows: verified 1 of 2,46.2
+Black Myth: Wukong Benchmark,4K/High,fps,EVGA RTX 3090 Ti FTW3 Ultra,1H26,44.7,,,lows: verified 1 of 2,44.3
+Black Myth: Wukong Benchmark,4K/High,fps,ASUS RTX 4070 Ti Super TUF,1H26,44.5,,,lows: verified 1 of 2,44.2
+Black Myth: Wukong Benchmark,4K/High,fps,Sapphire RX 9070 Pulse,1H26,41.8,,,lows: verified 1 of 2,41.5
+Black Myth: Wukong Benchmark,4K/High,fps,ASUS RTX 4070 Ti TUF,1H26,39.6,,,lows: verified 1 of 2,39.2
+Black Myth: Wukong Benchmark,4K/High,fps,NVIDIA RTX 5070 FE,1H26,39.4,,,lows: verified 0 of 2,39.0
+Black Myth: Wukong Benchmark,4K/High,fps,PowerColor RX 7900 XT Hellhound,1H26,38.7,,,lows: verified 1 of 2,38.3
+Black Myth: Wukong Benchmark,4K/High,fps,Gigabyte Aorus RTX 3090 Master,1H26,38.1,,,lows: verified 1 of 2,37.8
+Black Myth: Wukong Benchmark,4K/High,fps,EVGA RTX 3080 FTW3 Ultra,1H26,35.8,,,lows: verified 1 of 2,35.5
+Black Myth: Wukong Benchmark,4K/High,fps,Sapphire RX 6950 XT Nitro,1H26,35.2,,,lows: verified 1 of 2,34.8
+Black Myth: Wukong Benchmark,4K/High,fps,Yeston RX 9070 GRE,1H26,34.1,,,lows: verified 1 of 2,33.8
+Black Myth: Wukong Benchmark,4K/High,fps,AMD RX 6900 XT Ref,1H26,32.6,,,lows: verified 1 of 2,32.2
+Black Myth: Wukong Benchmark,4K/High,fps,NVIDIA RTX 4070 FE,1H26,31.4,,,lows: verified 0 of 2,31.1
+Black Myth: Wukong Benchmark,4K/High,fps,Sapphire RX 6800 XT Nitro,1H26,31.3,,,lows: verified 1 of 2,31.0
+Black Myth: Wukong Benchmark,4K/High,fps,AMD RX 7800 XT Ref,1H26,31.1,,,lows: verified 1 of 2,30.8
+Black Myth: Wukong Benchmark,4K/High,fps,PNY RTX 5060 Ti,1H26,29.3,,,lows: verified 1 of 2,28.9
+Black Myth: Wukong Benchmark,4K/High,fps,Intel Arc Pro B70,1H26,27.7,,,lows: verified 1 of 2,27.4
+Black Myth: Wukong Benchmark,4K/High,fps,AMD RX 6800 Ref,1H26,26.9,,,lows: verified 1 of 2,26.6
+Black Myth: Wukong Benchmark,4K/High,fps,XFX RX 7700 XT Black,1H26,25.8,,,lows: verified 0 of 2,25.5
+Black Myth: Wukong Benchmark,4K/High,fps,Sapphire RX 9060 XT Pulse,1H26,25.7,23.6,23.3,ok,25.3
+Black Myth: Wukong Benchmark,4K/High,fps,Gigabyte RTX 5060 Eagle OC,1H26,24.8,,,lows: verified 1 of 2,24.5
+Black Myth: Wukong Benchmark,4K/High,fps,EVGA RTX 2080 Ti XC Ultra,1H26,24.8,,,lows: verified 0 of 2,24.5
+Black Myth: Wukong Benchmark,4K/High,fps,Intel Arc B580 Ref,1H26,20.9,,,lows: verified 0 of 2,20.4
+Black Myth: Wukong Benchmark,4K/High,fps,XFX RX 6700 XT MERC Black,1H26,20.5,,,lows: verified 0 of 2,18.7
+Black Myth: Wukong Benchmark,4K/High,fps,EVGA RTX 2080 XC Ultra,1H26,19.1,,,lows: verified 0 of 2,18.7
+Black Myth: Wukong Benchmark,4K/High,fps,ASUS RTX 4060 Dual,1H26,18.8,,,lows: verified 0 of 2,16.9
+Black Myth: Wukong Benchmark,4K/High,fps,Gigabyte RTX 5050 Gaming OC,1H26,18.4,,,lows: verified 0 of 2,16.6
+Black Myth: Wukong Benchmark,4K/High,fps,Sparkle Arc B570 Guardian,1H26,17.9,,,lows: verified 0 of 2,17.6
+Black Myth: Wukong Benchmark,4K/High,fps,EVGA RTX 2070 Super XC Ultra,1H26,17.7,,,lows: verified 0 of 2,17.4
+Black Myth: Wukong Benchmark,4K/High,fps,Acer Arc A770 BiFrost,1H26,17.4,,,lows: verified 0 of 2,17.2
+Black Myth: Wukong Benchmark,4K/High,fps,Sapphire RX 7600 XT Pulse,1H26,17.3,,,lows: verified 0 of 2,15.7
+Black Myth: Wukong Benchmark,4K/High,fps,AMD RX 7600 Ref,1H26,16.8,,,manual: OCR value didn't match the bar; value read from the chart by eye (bar measures 7.8),7.8
+Black Myth: Wukong Benchmark,4K/High,fps,EVGA RTX 3060 XC Black,1H26,16.4,,,lows: verified 0 of 2,14.7
+Black Myth: Wukong Benchmark,4K/High,fps,ASUS RX 7650 GRE ATS,1H26,16.1,,,lows: verified 1 of 2,14.6
+Crimson Desert Benchmark,1080p/Ultra/NoRT | NO FSR/DLSS,fps,NVIDIA RTX 5090 FE,,208.4,,,lows: verified 1 of 2,208.2
+Crimson Desert Benchmark,1080p/Ultra/NoRT | NO FSR/DLSS,fps,NVIDIA RTX 4090 FE Cybertank,,184.5,,,lows: verified 1 of 2,184.4
+Crimson Desert Benchmark,1080p/Ultra/NoRT | NO FSR/DLSS,fps,NVIDIA RTX 5080 FE,,167.7,,,lows: verified 1 of 2,167.7
+Crimson Desert Benchmark,1080p/Ultra/NoRT | NO FSR/DLSS,fps,Sapphire RX 7900 XTX,,152.6,,,lows: verified 1 of 2,152.6
+Crimson Desert Benchmark,1080p/Ultra/NoRT | NO FSR/DLSS,fps,ASUS RTX 5070 Ti,,145.6,,,lows: verified 1 of 2,145.5
+Crimson Desert Benchmark,1080p/Ultra/NoRT | NO FSR/DLSS,fps,PowerColor RX 7900 XT Hellhound,,126.0,,,lows: verified 1 of 2,125.9
+Crimson Desert Benchmark,1080p/Ultra/NoRT | NO FSR/DLSS,fps,NVIDIA RTX 5070 FE,,123.9,,,lows: verified 1 of 2,123.9
+Crimson Desert Benchmark,1080p/Ultra/NoRT | NO FSR/DLSS,fps,Yeston RX 9070 XT,,123.0,,,lows: verified 1 of 2,122.8
+Crimson Desert Benchmark,1080p/Ultra/NoRT | NO FSR/DLSS,fps,AMD RX 9070 Ref,,114.4,,,lows: verified 1 of 2,114.4
+Crimson Desert Benchmark,1080p/Ultra/NoRT | NO FSR/DLSS,fps,Sapphire RX 6950 XT Nitro,,107.9,,,lows: verified 1 of 2,107.8
+Crimson Desert Benchmark,1080p/Ultra/NoRT | NO FSR/DLSS,fps,NVIDIA RTX 4070 FE,,107.7,,,lows: verified 1 of 2,107.6
+Crimson Desert Benchmark,1080p/Ultra/NoRT | NO FSR/DLSS,fps,EVGA RTX 3080 10GB,,104.7,,,lows: verified 1 of 2,104.6
+Crimson Desert Benchmark,1080p/Ultra/NoRT | NO FSR/DLSS,fps,AMD RX 7800 XT Ref,,101.0,,,lows: verified 1 of 2,100.8
+Crimson Desert Benchmark,1080p/Ultra/NoRT | NO FSR/DLSS,fps,Yeston RX 9070 GRE WAIFU,,96.5,,,lows: verified 1 of 2,96.5
+Crimson Desert Benchmark,1080p/Ultra/NoRT | NO FSR/DLSS,fps,PNY RTX 5060 Ti 16GB,,93.8,,,lows: verified 1 of 2,93.7
+Crimson Desert Benchmark,1080p/Ultra/NoRT | NO FSR/DLSS,fps,AMD RX 9060 XT 16GB Ref,,87.5,,,lows: verified 1 of 2,87.2
+Crimson Desert Benchmark,1080p/Ultra/NoRT | NO FSR/DLSS,fps,XFX RX 7700 XT,,87.5,,,lows: verified 1 of 2,87.5
+Crimson Desert Benchmark,1080p/Ultra/NoRT | NO FSR/DLSS,fps,NVIDIA RTX 4060 Ti 8GB,,83.2,,,lows: verified 1 of 2,83.0
+Crimson Desert Benchmark,1080p/Ultra/NoRT | NO FSR/DLSS,fps,Gigabyte RTX 5060,,82.0,,,lows: verified 1 of 2,82.0
+Crimson Desert Benchmark,1080p/Ultra/NoRT | NO FSR/DLSS,fps,Colorful RTX 3070 Bilibili,,80.7,,,lows: verified 1 of 2,80.5
+Crimson Desert Benchmark,1080p/Ultra/NoRT | NO FSR/DLSS,fps,EVGA RTX 2080 TI XC,,77.5,,,lows: verified 1 of 2,77.3
+Crimson Desert Benchmark,1080p/Ultra/NoRT | NO FSR/DLSS,fps,XFX RX 6700 XT,,67.7,,,lows: verified 1 of 2,67.5
+Crimson Desert Benchmark,1080p/Ultra/NoRT | NO FSR/DLSS,fps,ASUS RTX 4060 Dual,,66.3,,,lows: verified 1 of 2,65.8
+Crimson Desert Benchmark,1080p/Ultra/NoRT | NO FSR/DLSS,fps,Gigabyte RTX 5050,,63.8,,,lows: verified 1 of 2,63.8
+Crimson Desert Benchmark,1080p/Ultra/NoRT | NO FSR/DLSS,fps,EVGA RTX 3060 12GB,,55.8,,,lows: verified 1 of 2,55.6
+Crimson Desert Benchmark,1080p/Ultra/NoRT | NO FSR/DLSS,fps,PowerColor RX 6600 XT Red Devil,,55.8,,,lows: verified 1 of 2,55.6
+Crimson Desert Benchmark,1080p/Ultra/NoRT | NO FSR/DLSS,fps,EVGA RTX 2070,,49.0,,,lows: verified 0 of 2,48.9
+Crimson Desert Benchmark,1080p/Ultra/NoRT | NO FSR/DLSS,fps,EVGA RTX 2060 KO,,45.2,,,lows: verified 1 of 2,44.9
+Crimson Desert Benchmark,1080p/Ultra/NoRT | NO FSR/DLSS,fps,EVGA GTX 1080 Ti FTW3,,35.6,,,lows: verified 1 of 2,35.1
+Crimson Desert Benchmark,1080p/Ultra/NoRT | NO FSR/DLSS,fps,EVGA GTX 1070 SC,,23.1,,,avg from crop OCR only; lows: verified 1 of 2,21.9
+Crimson Desert Benchmark,1080p/Ultra/NoRT | NO FSR/DLSS,fps,EVGA GTX 1060 6GB SC,,19.8,,,avg from crop OCR only; lows: verified 0 of 2,18.6
+Crimson Desert Benchmark,1440p/Cinematic | NO FSR/DLSS,fps,NVIDIA RTX 5090 FE,,171.3,,,lows: verified 1 of 2,170.9
+Crimson Desert Benchmark,1440p/Cinematic | NO FSR/DLSS,fps,NVIDIA RTX 5080 FE,,116.6,,,lows: verified 1 of 2,116.1
+Crimson Desert Benchmark,1440p/Cinematic | NO FSR/DLSS,fps,Sapphire RX 7900 XTX,,103.2,,,lows: verified 1 of 2,103.2
+Crimson Desert Benchmark,1440p/Cinematic | NO FSR/DLSS,fps,ASUS RTX 5070 Ti,,102.1,,,lows: verified 1 of 2,101.7
+Crimson Desert Benchmark,1440p/Cinematic | NO FSR/DLSS,fps,Yeston RX 9070 XT,,88.9,,,lows: verified 1 of 2,88.8
+Crimson Desert Benchmark,1440p/Cinematic | NO FSR/DLSS,fps,NVIDIA RTX 5070 FE,,82.8,,,lows: verified 1 of 2,82.4
+Crimson Desert Benchmark,1440p/Ultra/NoRT | NO FSR/DLSS,fps,NVIDIA RTX 5090 FE,,186.0,,,lows: verified 1 of 2,185.7
+Crimson Desert Benchmark,1440p/Ultra/NoRT | NO FSR/DLSS,fps,NVIDIA RTX 4090 FE Cybertank,,155.4,,,lows: verified 1 of 2,155.1
+Crimson Desert Benchmark,1440p/Ultra/NoRT | NO FSR/DLSS,fps,NVIDIA RTX 5080 FE,,133.6,,,lows: verified 1 of 2,133.3
+Crimson Desert Benchmark,1440p/Ultra/NoRT | NO FSR/DLSS,fps,Sapphire RX 7900 XTX,,124.2,,,lows: verified 1 of 2,124.2
+Crimson Desert Benchmark,1440p/Ultra/NoRT | NO FSR/DLSS,fps,ASUS RTX 5070 TI,,116.4,,,lows: verified 1 of 2,116.4
+Crimson Desert Benchmark,1440p/Ultra/NoRT | NO FSR/DLSS,fps,Yeston RX 9070 XT,,100.3,,,lows: verified 1 of 2,100.4
+Crimson Desert Benchmark,1440p/Ultra/NoRT | NO FSR/DLSS,fps,PowerColor RX 7900 ХТ Hellhound,,99.1,,,lows: verified 1 of 2,98.6
+Crimson Desert Benchmark,1440p/Ultra/NoRT | NO FSR/DLSS,fps,NVIDIA RTX 5070 FE,,93.5,,,lows: verified 1 of 2,93.1
+Crimson Desert Benchmark,1440p/Ultra/NoRT | NO FSR/DLSS,fps,AMD RX 9070 Ref,,93.3,,,lows: verified 1 of 2,93.2
+Crimson Desert Benchmark,1440p/Ultra/NoRT | NO FSR/DLSS,fps,Sapphire RX 6950 XT Nitro,,83.5,,,lows: verified 1 of 2,83.3
+Crimson Desert Benchmark,1440p/Ultra/NoRT | NO FSR/DLSS,fps,EVGA RTX 3080 10GB,,83.1,,,lows: verified 1 of 2,82.0
+Crimson Desert Benchmark,1440p/Ultra/NoRT | NO FSR/DLSS,fps,NVIDIA RTX 4070 FE,,81.5,,,lows: verified 1 of 2,81.5
+Crimson Desert Benchmark,1440p/Ultra/NoRT | NO FSR/DLSS,fps,Yeston RX 9070 GRE WAIFU,,76.8,,,lows: verified 1 of 2,76.5
+Crimson Desert Benchmark,1440p/Ultra/NoRT | NO FSR/DLSS,fps,AMD RX 7800 XT Ref,,76.5,,,lows: verified 1 of 2,76.5
+Crimson Desert Benchmark,1440p/Ultra/NoRT | NO FSR/DLSS,fps,PNY RTX 5060 Ti 16GB,,70.1,,,lows: verified 1 of 2,70.2
+Crimson Desert Benchmark,1440p/Ultra/NoRT | NO FSR/DLSS,fps,XFX RX 7700 XT,,65.7,,,lows: verified 1 of 2,65.3
+Crimson Desert Benchmark,1440p/Ultra/NoRT | NO FSR/DLSS,fps,AMD RX 9060 XT 16GB Ref,,64.7,55.6,53.9,ok,64.4
+Crimson Desert Benchmark,1440p/Ultra/NoRT | NO FSR/DLSS,fps,Gigabyte RTX 5060,,61.9,,,lows: verified 1 of 2,61.9
+Crimson Desert Benchmark,1440p/Ultra/NoRT | NO FSR/DLSS,fps,Colorful RTX 3070 Bilibili,,61.2,,,lows: verified 0 of 2,60.9
+Crimson Desert Benchmark,1440p/Ultra/NoRT | NO FSR/DLSS,fps,NVIDIA RTX 4060 Ti 8GB,,60.7,,,lows: verified 1 of 2,60.5
+Crimson Desert Benchmark,1440p/Ultra/NoRT | NO FSR/DLSS,fps,EVGA RTX 2080 Ti XC,,60.0,,,lows: verified 1 of 2,59.7
+Crimson Desert Benchmark,1440p/Ultra/NoRT | NO FSR/DLSS,fps,XFX RX 6700 XT,,50.9,,,lows: verified 1 of 2,50.5
+Crimson Desert Benchmark,1440p/Ultra/NoRT | NO FSR/DLSS,fps,ASUS RTX 4060 Dual,,47.5,,,lows: verified 0 of 2,47.2
+Crimson Desert Benchmark,1440p/Ultra/NoRT | NO FSR/DLSS,fps,Gigabyte RTX 5050,,46.3,39.6,37.6,ok,46.3
+Crimson Desert Benchmark,1440p/Ultra/NoRT | NO FSR/DLSS,fps,EVGA RTX 3060 12GB,,41.9,,,lows: verified 0 of 2,41.4
+Crimson Desert Benchmark,1440p/Ultra/NoRT | NO FSR/DLSS,fps,EVGA RTX 2070,,36.9,,,lows: verified 0 of 2,36.7
+Crimson Desert Benchmark,1440p/Ultra/NoRT | NO FSR/DLSS,fps,EVGA RTX 2060 KO,,34.7,,,lows: verified 0 of 2,33.7
+Crimson Desert Benchmark,1440p/Ultra/NoRT | NO FSR/DLSS,fps,EVGA GTX 1080 TI FTW3,,28.8,,,lows: verified 0 of 2,28.9
+Crimson Desert Benchmark,1440p/Ultra/NoRT | NO FSR/DLSS,fps,EVGA GTX 1070 SC,,17.6,,,lows: verified 0 of 2,15.5
+Crimson Desert Benchmark,4K/Cinematic | NO FSR/DLSS,fps,NVIDIA RTX 5090 FE,,111.3,,,lows: verified 1 of 2,110.7
+Crimson Desert Benchmark,4K/Cinematic | NO FSR/DLSS,fps,NVIDIA RTX 5080 FE,,71.5,,,lows: verified 1 of 2,70.9
+Crimson Desert Benchmark,4K/Cinematic | NO FSR/DLSS,fps,ASUS RTX 5070 TI,,62.9,,,lows: verified 1 of 2,62.5
+Crimson Desert Benchmark,4K/Cinematic | NO FSR/DLSS,fps,Sapphire RX 7900 XTX,,59.6,,,lows: verified 1 of 2,59.1
+Crimson Desert Benchmark,4K/Cinematic | NO FSR/DLSS,fps,NVIDIA RTX 5070 FE,,47.6,,,lows: verified 1 of 2,47.1
+Crimson Desert Benchmark,4K/Cinematic | NO FSR/DLSS,fps,AMD RX 9070 Ref,,46.4,,,lows: verified 1 of 2,45.9
+Crimson Desert Benchmark,4K/Cinematic | NO FSR/DLSS,fps,* NVIDIA RTX 5090 FE MAX SETTINGS,,33.3,,,lows: verified 1 of 2,32.7
+Crimson Desert Benchmark,4K/Ultra/NoRT | NO FSR/DLSS,fps,NVIDIA RTX 5090 FE,,123.6,,,lows: verified 1 of 2,123.3
+Crimson Desert Benchmark,4K/Ultra/NoRT | NO FSR/DLSS,fps,NVIDIA RTX 4090 FE Cybertank,,95.9,,,lows: verified 1 of 2,95.6
+Crimson Desert Benchmark,4K/Ultra/NoRT | NO FSR/DLSS,fps,NVIDIA RTX 5080 FE,,80.6,,,lows: verified 1 of 2,80.3
+Crimson Desert Benchmark,4K/Ultra/NoRT | NO FSR/DLSS,fps,Sapphire RX 7900 XTX,,73.8,,,lows: verified 1 of 2,73.5
+Crimson Desert Benchmark,4K/Ultra/NoRT | NO FSR/DLSS,fps,ASUS RTX 5070 Ti,,70.4,,,lows: verified 1 of 2,70.0
+Crimson Desert Benchmark,4K/Ultra/NoRT | NO FSR/DLSS,fps,Yeston RX 9070 XT,,62.5,,,lows: verified 1 of 2,62.1
+Crimson Desert Benchmark,4K/Ultra/NoRT | NO FSR/DLSS,fps,PowerColor RX 7900 XT Hellhound,,59.5,,,lows: verified 1 of 2,59.2
+Crimson Desert Benchmark,4K/Ultra/NoRT | NO FSR/DLSS,fps,AMD RX 9070 Ref,,53.6,,,lows: verified 1 of 2,53.3
+Crimson Desert Benchmark,4K/Ultra/NoRT | NO FSR/DLSS,fps,NVIDIA RTX 5070 FE,,53.1,,,lows: verified 1 of 2,52.9
+Crimson Desert Benchmark,4K/Ultra/NoRT | NO FSR/DLSS,fps,EVGA RTX 3080 10GB,,51.1,,,lows: verified 1 of 2,50.7
+Crimson Desert Benchmark,4K/Ultra/NoRT | NO FSR/DLSS,fps,Sapphire RX 6950 XT Nitro,,48.2,,,lows: verified 1 of 2,47.9
+Crimson Desert Benchmark,4K/Ultra/NoRT | NO FSR/DLSS,fps,Yeston RX 9070 GRE WAIFU,,45.8,,,lows: verified 1 of 2,45.4
+Crimson Desert Benchmark,4K/Ultra/NoRT | NO FSR/DLSS,fps,NVIDIA RTX 4070 FE,,45.8,,,lows: verified 1 of 2,45.4
+Crimson Desert Benchmark,4K/Ultra/NoRT | NO FSR/DLSS,fps,AMD RX 7800 XT Ref,,43.8,,,lows: verified 1 of 2,43.7
+Crimson Desert Benchmark,4K/Ultra/NoRT | NO FSR/DLSS,fps,PNY RTX 5060 Ti 16GB,,41.0,,,lows: verified 0 of 2,40.5
+Crimson Desert Benchmark,4K/Ultra/NoRT | NO FSR/DLSS,fps,XFX RX 7700 XT,,38.8,,,lows: verified 0 of 2,38.6
+Crimson Desert Benchmark,4K/Ultra/NoRT | NO FSR/DLSS,fps,AMD RX 9060 XT 16GB Ref,,37.4,,,lows: verified 1 of 2,37.1
+Crimson Desert Benchmark,4K/Ultra/NoRT | NO FSR/DLSS,fps,Colorful RTX 3070 Bilibili,,35.3,,,lows: verified 1 of 2,34.7
+Crimson Desert Benchmark,4K/Ultra/NoRT | NO FSR/DLSS,fps,EVGA RTX 2080 Ti XC,,34.7,,,lows: verified 0 of 2,34.3
+Crimson Desert Benchmark,4K/Ultra/NoRT | NO FSR/DLSS,fps,Gigabyte RTX 5060,,34.6,,,lows: verified 1 of 2,34.2
+Crimson Desert Benchmark,4K/Ultra/NoRT | NO FSR/DLSS,fps,NVIDIA RTX 4060 Ti 8GB,,33.7,,,lows: verified 1 of 2,32.6
+Crimson Desert Benchmark,4K/Ultra/NoRT | NO FSR/DLSS,fps,XFX RX 6700 XT,,28.8,,,lows: verified 0 of 2,27.6
+Crimson Desert Benchmark,4K/Ultra/NoRT | NO FSR/DLSS,fps,ASUS RTX 4060 Dual,,26.5,,,lows: verified 0 of 2,26.0
+Crimson Desert Benchmark,4K/Ultra/NoRT | NO FSR/DLSS,fps,Gigabyte RTX 5050,,24.0,,,lows: verified 0 of 2,22.9
+Crimson Desert Benchmark,4K/Ultra/NoRT | NO FSR/DLSS,fps,EVGA RTX 3060 12GB,,23.4,,,lows: verified 0 of 2,21.9
+Crimson Desert Benchmark,4K/Ultra/NoRT | NO FSR/DLSS,fps,EVGA GTX 1080 Ti FTW3,,17.8,,,avg from crop OCR only; lows: verified 0 of 2,16.7
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,NVIDIA RTX 5090 FE,1H26,193.7,,,lows: verified 1 of 2,194.2
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,NVIDIA RTX 5080 FE,1H26,185.7,,,lows: verified 1 of 2,186.0
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,Sapphire RX 7900 XTX Nitro,1H26,180.6,,,lows: verified 1 of 2,181.0
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,NVIDIA RTX 4080 Super FE,1H26,170.9,,,lows: verified 1 of 2,171.1
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,NVIDIA RTX 4080 FE,1H26,169.2,,,lows: verified 1 of 2,169.5
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,ASUS RTX 5070 TI Prime,1H26,166.1,,,lows: verified 1 of 2,166.2
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,Sapphire RX 9070 XT Pulse,1H26,159.8,,,lows: verified 1 of 2,159.9
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,PowerColor RX 7900 XT Hellhound,1H26,152.6,,,lows: verified 1 of 2,152.8
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,Sapphire RX 9070 Pulse,1H26,146.7,,,lows: verified 1 of 2,146.9
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,ASUS RTX 4070 Ti Super TUF,1H26,146.6,,,lows: verified 1 of 2,146.9
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,NVIDIA RTX 5070 FE,1H26,140.3,,,lows: verified 1 of 2,140.5
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,EVGA RTX 3090 Ti FTW3 Ultra,1H26,137.2,,,lows: verified 1 of 2,137.2
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,ASUS RTX 4070 TI TUF,1H26,136.1,,,lows: verified 1 of 2,136.1
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,Yeston RX 9070 GRE,1H26,128.3,,,lows: verified 1 of 2,128.4
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,Sapphire RX 6950 XT Nitro,1H26,126.0,,,lows: verified 1 of 2,126.0
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,Gigabyte Aorus RTX 3090 Master,1H26,118.7,,,lows: verified 1 of 2,118.8
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,AMD RX 7800 XT Ref,1H26,118.1,,,lows: verified 1 of 2,118.1
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,AMD RX 6900 XT Ref,1H26,116.8,,,lows: verified 1 of 2,116.8
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,Sapphire RX 6800 XT Nitro,1H26,111.8,,,lows: verified 1 of 2,112.0
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,EVGA RTX 3080 FTW3 Ultra,1H26,111.7,,,lows: verified 1 of 2,111.7
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,PNY RTX 5060 TI,1H26,107.0,,,lows: verified 1 of 2,106.9
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,NVIDIA RTX 4070 FE,1H26,106.5,,,lows: verified 1 of 2,106.7
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,Intel Arc Pro B70,1H26,101.6,,,lows: verified 1 of 2,101.4
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,XFX RX 7700 XT Black,1H26,101.3,,,lows: verified 1 of 2,101.2
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,Sapphire RX 9060 XT Pulse,1H26,98.5,,,lows: verified 1 of 2,98.5
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,DIY Steam Machine 9060 XT,,94.1,,,lows: verified 1 of 2,94.1
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,AMD RX 6800 Ref,1H26,92.4,,,lows: verified 1 of 2,92.4
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,NVIDIA RTX 3070 TI FE,1H26,91.5,,,lows: verified 1 of 2,91.5
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,Gigabyte RTX 5060 Eagle OC,1H26,91.1,,,lows: verified 0 of 2,91.1
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,EVGA RTX 2080 TI XC Ultra,1H26,88.1,,,lows: verified 1 of 2,88.0
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,Colorful RTX 3070 BiliBili,1H26,84.9,,,lows: verified 1 of 2,84.9
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,Intel Arc B580 Ref,1H26,81.5,,,lows: verified 1 of 2,81.4
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,XFX RX 6700 XT MERC Black,1H26,76.5,,,lows: verified 1 of 2,76.3
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,Sapphire RX 7600 XT Pulse,1H26,73.5,,,lows: verified 1 of 2,73.5
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,EVGA RTX 2080 XC Ultra,1H26,70.6,,,lows: verified 1 of 2,70.4
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,Gigabyte RTX 5050 Gaming OC,1H26,68.5,,,lows: verified 1 of 2,68.4
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,ASUS RX 7650 GRE ATS,1H26,68.2,,,lows: verified 1 of 2,68.0
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,AMD RX 7600 Ref,1H26,68.2,,,lows: verified 1 of 2,68.0
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,Sparkle Arc B570 Guardian,1H26,67.4,,,lows: verified 1 of 2,67.3
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,ASUS RTX 4060 Dual,1H26,66.5,58.3,56.4,ok,66.2
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,DIY Steam Machine,1H26,65.7,59.1,57.1,ok,65.6
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,EVGA RTX 2070 Super XC Ultra,1H26,65.5,,,lows: verified 1 of 2,65.3
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,Acer Arc A770 BiFrost,1H26,65.1,,,lows: verified 1 of 2,64.9
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,EVGA RTX 2070 XC Ultra,1H26,59.7,,,lows: verified 0 of 2,59.4
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,Intel Arc A750 Ref,1H26,59.1,,,lows: verified 1 of 2,58.8
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,Sapphire RX 5700 XT Nitro,1H26,59.0,,,lows: verified 1 of 2,58.8
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,Steam Machine 2x16GB RAM,1H26,59.0,,,lows: verified 0 of 2,58.8
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,Steam Machine,1H26,58.5,,,lows: verified 1 of 2,58.3
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,EVGA RTX 3060 XC Black,1H26,56.1,,,lows: verified 1 of 2,55.9
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,XFX RX 6600 Core,1H26,51.4,,,lows: verified 0 of 2,51.3
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,MSI RX 5700 Evoke GP OC,1H26,49.4,,,lows: verified 1 of 2,49.1
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,EVGA RTX 2060 KO,1H26,48.5,,,lows: verified 1 of 2,48.2
+Cyberpunk 2077: Phantom Liberty,1080p/Ultra,fps,EVGA RTX 3050 XC Black,1H26,42.1,,,lows: verified 0 of 2,41.8
+Cyberpunk 2077: Phantom Liberty,1440p/Ultra,fps,NVIDIA RTX 5090 FE,1H26,183.6,,,lows: verified 1 of 2,181.2
+Cyberpunk 2077: Phantom Liberty,1440p/Ultra,fps,NVIDIA RTX 4090 Cybertank,1H26,134.3,,,lows: verified 1 of 2,132.5
+Cyberpunk 2077: Phantom Liberty,1440p/Ultra,fps,Sapphire RX 7900 XTX Nitro,1H26,123.6,,,lows: verified 1 of 2,121.9
+Cyberpunk 2077: Phantom Liberty,1440p/Ultra,fps,NVIDIA RTX 5080 FE,1H26,123.2,,,lows: verified 1 of 2,121.4
+Cyberpunk 2077: Phantom Liberty,1440p/Ultra,fps,Sapphire RX 9070 XT Pulse,1H26,108.9,,,lows: verified 1 of 2,107.4
+Cyberpunk 2077: Phantom Liberty,1440p/Ultra,fps,ASUS RTX 5070 Ti Prime,1H26,108.0,,,lows: verified 1 of 2,106.3
+Cyberpunk 2077: Phantom Liberty,1440p/Ultra,fps,NVIDIA RTX 4080 Super FE,1H26,105.9,,,lows: verified 1 of 2,104.5
+Cyberpunk 2077: Phantom Liberty,1440p/Ultra,fps,NVIDIA RTX 4080 FE,1H26,105.3,,,lows: verified 1 of 2,103.8
+Cyberpunk 2077: Phantom Liberty,1440p/Ultra,fps,PowerColor RX 7900 XT Hellhound,1H26,100.7,,,lows: verified 1 of 2,99.2
+Cyberpunk 2077: Phantom Liberty,1440p/Ultra,fps,Sapphire RX 9070 Pulse H26),,97.7,,,lows: verified 1 of 2,96.2
+Cyberpunk 2077: Phantom Liberty,1440p/Ultra,fps,NVIDIA RTX 5070 FE,1H26,92.4,,,lows: verified 1 of 2,91.0
+Cyberpunk 2077: Phantom Liberty,1440p/Ultra,fps,EVGA RTX 3090 Ti FTW3 Ultra,1H26,89.7,,,lows: verified 1 of 2,88.3
+Cyberpunk 2077: Phantom Liberty,1440p/Ultra,fps,ASUS RTX 4070 Ti Super TUF,1H26,89.0,,,lows: verified 1 of 2,87.6
+Cyberpunk 2077: Phantom Liberty,1440p/Ultra,fps,ASUS RTX 4070 TI TUF,1H26,83.6,,,lows: verified 1 of 2,82.3
+Cyberpunk 2077: Phantom Liberty,1440p/Ultra,fps,Yeston RX 9070 GRE,1H26,83.5,,,lows: verified 1 of 2,82.2
+Cyberpunk 2077: Phantom Liberty,1440p/Ultra,fps,Sapphire RX 6950 XT Nitro,1H26,79.5,,,lows: verified 1 of 2,78.3
+Cyberpunk 2077: Phantom Liberty,1440p/Ultra,fps,Gigabyte Aorus RTX 3090 Master,1H26,75.8,,,lows: verified 1 of 2,74.6
+Cyberpunk 2077: Phantom Liberty,1440p/Ultra,fps,AMD RX 7800 XT Ref,1H26,75.7,,,lows: verified 1 of 2,74.6
+Cyberpunk 2077: Phantom Liberty,1440p/Ultra,fps,AMD RX 6900 XT Ref,1H26,73.9,,,lows: verified 1 of 2,72.7
+Cyberpunk 2077: Phantom Liberty,1440p/Ultra,fps,EVGA RTX 3080 FTW3 Ultra,1H26,72.3,,,lows: verified 1 of 2,71.3
+Cyberpunk 2077: Phantom Liberty,1440p/Ultra,fps,Sapphire RX 6800 XT Nitro,1H26,71.9,,,lows: verified 1 of 2,70.7
+Cyberpunk 2077: Phantom Liberty,1440p/Ultra,fps,Intel Arc Pro B70,1H26,69.0,,,lows: verified 1 of 2,67.8
+Cyberpunk 2077: Phantom Liberty,1440p/Ultra,fps,PNY RTX 5060 Ti,1H26,68.5,,,lows: verified 1 of 2,67.5
+Cyberpunk 2077: Phantom Liberty,1440p/Ultra,fps,XFX RX 7700 XT Black,1H26,65.1,,,lows: verified 1 of 2,64.1
+Cyberpunk 2077: Phantom Liberty,1440p/Ultra,fps,NVIDIA RTX 4070 FE,1H26,65.0,,,lows: verified 1 of 2,63.9
+Cyberpunk 2077: Phantom Liberty,1440p/Ultra,fps,Sapphire RX 9060 XT Pulse,1H26,63.1,,,lows: verified 1 of 2,62.0
+Cyberpunk 2077: Phantom Liberty,1440p/Ultra,fps,AMD RX 6800 Ref,1H26,59.0,,,lows: verified 1 of 2,58.0
+Cyberpunk 2077: Phantom Liberty,1440p/Ultra,fps,NVIDIA RTX 3070 TI FE,1H26,56.7,,,lows: verified 1 of 2,55.8
+Cyberpunk 2077: Phantom Liberty,1440p/Ultra,fps,Gigabyte RTX 5060 Eagle OC,1H26,56.6,,,lows: verified 1 of 2,55.8
+Cyberpunk 2077: Phantom Liberty,1440p/Ultra,fps,EVGA RTX 2080 Ti XC Ultra,1H26,56.1,,,lows: verified 1 of 2,55.1
+Cyberpunk 2077: Phantom Liberty,1440p/Ultra,fps,Intel Arc B580 Ref,1H26,52.9,,,lows: verified 1 of 2,51.9
+Cyberpunk 2077: Phantom Liberty,1440p/Ultra,fps,Colorful RTX 3070 BiliBili,1H26,52.2,,,lows: verified 1 of 2,51.4
+Cyberpunk 2077: Phantom Liberty,1440p/Ultra,fps,Acer Arc A770 BiFrost,1H26,47.7,,,lows: verified 0 of 2,46.8
+Cyberpunk 2077: Phantom Liberty,1440p/Ultra,fps,Sparkle Arc B570 Guardian,1H26,47.5,,,lows: verified 1 of 2,46.7
+Cyberpunk 2077: Phantom Liberty,1440p/Ultra,fps,XFX RX 6700 XT MERC Black,1H26,46.6,,,lows: verified 1 of 2,45.8
+Cyberpunk 2077: Phantom Liberty,1440p/Ultra,fps,Sapphire RX 7600 XT Pulse,1H26,45.1,,,lows: verified 1 of 2,44.3
+Cyberpunk 2077: Phantom Liberty,1440p/Ultra,fps,EVGA RTX 2080 XC Ultra,1H26,44.5,,,lows: verified 1 of 2,43.6
+Cyberpunk 2077: Phantom Liberty,1440p/Ultra,fps,Intel Arc A750 Ref,1H26,43.0,,,lows: verified 1 of 2,42.3
+Cyberpunk 2077: Phantom Liberty,1440p/Ultra,fps,AMD RX 7600 Ref,1H26,42.7,39.4,38.5,ok,41.9
+Cyberpunk 2077: Phantom Liberty,1440p/Ultra,fps,ASUS RX 7650 GRE ATS,1H26,42.6,,,lows: verified 1 of 2,41.8
+Cyberpunk 2077: Phantom Liberty,1440p/Ultra,fps,Gigabyte RTX 5050 Gaming OC,1H26,41.7,,,lows: verified 0 of 2,41.1
+Cyberpunk 2077: Phantom Liberty,1440p/Ultra,fps,EVGA RTX 2070 Super XC Ultra,1H26,41.6,,,lows: verified 1 of 2,40.7
+Cyberpunk 2077: Phantom Liberty,1440p/Ultra,fps,ASUS RTX 4060 Dual,1H26,37.8,,,lows: verified 1 of 2,37.0
+Cyberpunk 2077: Phantom Liberty,1440p/Ultra,fps,EVGA RTX 2070 XC Ultra,1H26,36.9,,,lows: verified 1 of 2,36.2
+Cyberpunk 2077: Phantom Liberty,1440p/Ultra,fps,Sapphire RX 5700 XT Nitro,1H26,36.1,33.4,32.9,ok,35.3
+Cyberpunk 2077: Phantom Liberty,1440p/Ultra,fps,EVGA RTX 3060 XC Black,1H26,33.8,,,lows: verified 0 of 2,33.1
+Cyberpunk 2077: Phantom Liberty,1440p/Ultra,fps,MSI RX 5700 Evoke GP OC,1H26,29.9,,,lows: verified 1 of 2,28.1
+Cyberpunk 2077: Phantom Liberty,1440p/Ultra,fps,EVGA RTX 2060 KO,1H26,29.1,,,lows: verified 1 of 2,28.4
+Cyberpunk 2077: Phantom Liberty,1440p/Ultra,fps,EVGA RTX 3050 XC Black,1H26,25.2,,,manual: OCR value didn't match the bar; value read from the chart by eye (bar measures 19.5),19.5
+Cyberpunk 2077: Phantom Liberty,4K/Ultra,fps,NVIDIA RTX 5090 FE,1H26,94.0,,,lows: verified 1 of 2,94.3
+Cyberpunk 2077: Phantom Liberty,4K/Ultra,fps,NVIDIA RTX 4090 Cybertank,1H26,62.7,,,lows: verified 1 of 2,62.6
+Cyberpunk 2077: Phantom Liberty,4K/Ultra,fps,NVIDIA RTX 5080 FE,1H26,61.1,,,lows: verified 1 of 2,61.1
+Cyberpunk 2077: Phantom Liberty,4K/Ultra,fps,Sapphire RX 7900 XTX Nitro,1H26,58.4,,,lows: verified 1 of 2,58.3
+Cyberpunk 2077: Phantom Liberty,4K/Ultra,fps,Sapphire RX 9070 XT Pulse,1H26,52.7,,,lows: verified 0 of 2,52.6
+Cyberpunk 2077: Phantom Liberty,4K/Ultra,fps,ASUS RTX 5070 Ti Prime,1H26,52.1,,,lows: verified 1 of 2,51.9
+Cyberpunk 2077: Phantom Liberty,4K/Ultra,fps,NVIDIA RTX 4080 Super FE,1H26,47.9,,,lows: verified 1 of 2,47.7
+Cyberpunk 2077: Phantom Liberty,4K/Ultra,fps,Sapphire RX 9070 Pulse,1H26,46.8,,,lows: verified 1 of 2,46.6
+Cyberpunk 2077: Phantom Liberty,4K/Ultra,fps,PowerColor RX 7900 XT Hellhound,1H26,46.4,,,lows: verified 1 of 2,46.2
+Cyberpunk 2077: Phantom Liberty,4K/Ultra,fps,EVGA RTX 3090 Ti FTW3 Ultra,1H26,43.6,,,lows: verified 1 of 2,43.4
+Cyberpunk 2077: Phantom Liberty,4K/Ultra,fps,NVIDIA RTX 5070 FE,1H26,42.5,,,lows: verified 1 of 2,42.2
+Cyberpunk 2077: Phantom Liberty,4K/Ultra,fps,Yeston RX 9070 GRE,1H26,39.4,,,lows: verified 1 of 2,39.0
+Cyberpunk 2077: Phantom Liberty,4K/Ultra,fps,ASUS RTX 4070 Ti Super TUF,1H26,39.3,,,lows: verified 1 of 2,39.0
+Cyberpunk 2077: Phantom Liberty,4K/Ultra,fps,ASUS RTX 4070 TI TUF,1H26,37.7,,,lows: verified 1 of 2,37.4
+Cyberpunk 2077: Phantom Liberty,4K/Ultra,fps,Gigabyte Aorus RTX 3090 Master,1H26,36.6,,,lows: verified 1 of 2,36.3
+Cyberpunk 2077: Phantom Liberty,4K/Ultra,fps,EVGA RTX 3080 FTW3 Ultra,1H26,34.9,,,lows: verified 1 of 2,34.5
+Cyberpunk 2077: Phantom Liberty,4K/Ultra,fps,Intel Arc Pro B70,1H26,34.5,,,lows: verified 1 of 2,34.2
+Cyberpunk 2077: Phantom Liberty,4K/Ultra,fps,Sapphire RX 6950 XT Nitro,1H26,34.4,,,lows: verified 1 of 2,34.0
+Cyberpunk 2077: Phantom Liberty,4K/Ultra,fps,AMD RX 7800 XT Ref,1H26,34.3,,,lows: verified 1 of 2,33.9
+Cyberpunk 2077: Phantom Liberty,4K/Ultra,fps,AMD RX 6900 XT Ref,1H26,32.1,,,lows: verified 1 of 2,31.7
+Cyberpunk 2077: Phantom Liberty,4K/Ultra,fps,PNY RTX 5060 Ti,1H26,31.6,,,lows: verified 1 of 2,31.2
+Cyberpunk 2077: Phantom Liberty,4K/Ultra,fps,Sapphire RX 6800 XT Nitro,1H26,31.2,,,lows: verified 1 of 2,30.8
+Cyberpunk 2077: Phantom Liberty,4K/Ultra,fps,Sapphire RX 9060 XT Pulse,1H26,29.4,,,lows: verified 1 of 2,28.9
+Cyberpunk 2077: Phantom Liberty,4K/Ultra,fps,XFX RX 7700 XT Black,1H26,29.3,27.2,26.8,ok,28.9
+Cyberpunk 2077: Phantom Liberty,4K/Ultra,fps,NVIDIA RTX 4070 FE,1H26,27.8,25.4,25.3,ok,27.3
+Cyberpunk 2077: Phantom Liberty,4K/Ultra,fps,EVGA RTX 2080 Ti XC Ultra,1H26,26.6,,,lows: verified 1 of 2,26.2
+Cyberpunk 2077: Phantom Liberty,4K/Ultra,fps,AMD RX 6800 Ref,1H26,25.6,,,lows: verified 0 of 2,25.1
+Cyberpunk 2077: Phantom Liberty,4K/Ultra,fps,Intel Arc B580 Ref,1H26,25.5,,,lows: verified 1 of 2,25.1
+Cyberpunk 2077: Phantom Liberty,4K/Ultra,fps,Gigabyte RTX 5060 Eagle OC,1H26,25.1,,,lows: verified 1 of 2,24.6
+Cyberpunk 2077: Phantom Liberty,4K/Ultra,fps,Acer Arc A770 BiFrost,1H26,24.2,22.5,22.4,ok,23.7
+Cyberpunk 2077: Phantom Liberty,4K/Ultra,fps,Sparkle Arc B570 Guardian,1H26,22.0,,,lows: verified 1 of 2,21.6
+Cyberpunk 2077: Phantom Liberty,4K/Ultra,fps,Sapphire RX 7600 XT Pulse,1H26,20.2,,,lows: verified 1 of 2,19.7
+Cyberpunk 2077: Phantom Liberty,4K/Ultra,fps,EVGA RTX 2080 XC Ultra,1H26,19.9,,,lows: verified 0 of 2,19.4
+Cyberpunk 2077: Phantom Liberty,4K/Ultra,fps,XFX RX 6700 XT MERC Black,1H26,19.4,,,lows: verified 0 of 2,17.4
+Cyberpunk 2077: Phantom Liberty,4K/Ultra,fps,Gigabyte RTX 5050 Gaming OC,1H26,18.6,,,lows: verified 0 of 2,18.1
+Cyberpunk 2077: Phantom Liberty,4K/Ultra,fps,ASUS RX 7650 GRE ATS,1H26,18.5,,,lows: verified 1 of 2,18.0
+Cyberpunk 2077: Phantom Liberty,4K/Ultra,fps,AMD RX 7600 Ref,1H26,18.3,,,lows: verified 0 of 2,17.8
+Cyberpunk 2077: Phantom Liberty,4K/Ultra,fps,ASUS RTX 4060 Dual,1H26,16.0,,,lows: verified 0 of 2,14.2
+Cyberpunk 2077: Phantom Liberty,4K/Ultra,fps,EVGA RTX 3060 XC Black,1H26,15.1,,,lows: verified 0 of 2,13.4
+Dragon's Dogma 2,1080p/Max,fps,NVIDIA RTX 5090 FE,1H26,212.3,155.2,,ok,209.4
+Dragon's Dogma 2,1080p/Max,fps,NVIDIA RTX 4090 Cybertank,1H26,190.2,152.0,,ok,187.4
+Dragon's Dogma 2,1080p/Max,fps,NVIDIA RTX 5080 FE,1H26,159.6,129.4,,ok,157.3
+Dragon's Dogma 2,1080p/Max,fps,Sapphire Rx /900 X x eNitro,1H26,158.1,123.3,,ok,155.8
+Dragon's Dogma 2,1080p/Max,fps,NVIDIA RTX 4080 Super FE,1H26,154.6,127.8,,ok,152.6
+Dragon's Dogma 2,1080p/Max,fps,NVIDIA RTX 4080 FE,1H26,153.3,126.3,,ok,151.1
+Dragon's Dogma 2,1080p/Max,fps,ASUS RTX 5070 Ti Prime,1H26,146.6,119.3,,ok,144.4
+Dragon's Dogma 2,1080p/Max,fps,Sapphire RX 9070 XT Pulse,1H26,146.3,112.8,,ok,144.6
+Dragon's Dogma 2,1080p/Max,fps,PowerColor RX 7900 XT Hellhound,1H26,136.5,106.5,,ok,134.6
+Dragon's Dogma 2,1080p/Max,fps,ASUS RTX 4070 Ti Super TUF,1H26,135.9,111.7,,ok,134.1
+Dragon's Dogma 2,1080p/Max,fps,Sapphire RX 9070 Pulse,1H26,135.5,100.1,,ok,133.6
+Dragon's Dogma 2,1080p/Max,fps,ASUS RTX 4070 Ti TUF,1H26,130.2,108.0,,ok,128.4
+Dragon's Dogma 2,1080p/Max,fps,EVGA RTX 3090 Ti FTW3 Ultra,1H26,121.8,102.4,,ok,120.2
+Dragon's Dogma 2,1080p/Max,fps,NVIDIA RTX 5070 FE,1H26,118.4,95.4,,ok,116.8
+Dragon's Dogma 2,1080p/Max,fps,Yeston RX 9070 GRE,1H26,113.6,88.6,,ok,112.1
+Dragon's Dogma 2,1080p/Max,fps,Sapphire RX 6950 XT Nitro,1H26,107.4,79.1,,ok,105.9
+Dragon's Dogma 2,1080p/Max,fps,Gigabyte Aorus RTX 3090 Master,1H26,101.3,82.9,,ok,100.0
+Dragon's Dogma 2,1080p/Max,fps,NVIDIA RTX 4070 FE,1H26,100.7,81.8,,ok,99.7
+Dragon's Dogma 2,1080p/Max,fps,AMD RX 7800 XT Ref,1H26,100.0,76.0,,ok,98.7
+Dragon's Dogma 2,1080p/Max,fps,EVGA RTX 3080 F W3 Ultra,1H26,97.5,80.9,,ok,96.3
+Dragon's Dogma 2,1080p/Max,fps,AMD RX 6900 XT Ref,1H26,97.7,67.7,,ok; checked by eye: GN's chart lists 97.7 below 97.5,96.7
+Dragon's Dogma 2,1080p/Max,fps,PNY RT 5060,1H26,90.3,73.3,,ok,89.3
+Dragon's Dogma 2,1080p/Max,fps,XFX RX 7700 XT Black,1H26,89.1,69.6,,ok,87.8
+Dragon's Dogma 2,1080p/Max,fps,Sapphire RX 9060 XT Pulse (,1H26,85.8,66.8,,ok,85.1
+Dragon's Dogma 2,1080p/Max,fps,NVIDIA RTX 3070 TI FE,1H26,83.3,67.3,,ok,82.4
+Dragon's Dogma 2,1080p/Max,fps,DIY Steam Machine 9060 XT,,81.0,51.1,,ok,80.2
+Dragon's Dogma 2,1080p/Max,fps,Gigabyte RTX 5060 Eagle OC,1H26,77.3,63.2,,ok,76.2
+Dragon's Dogma 2,1080p/Max,fps,Colorful RTX 3070 BiliBili,1H26,75.5,61.3,,ok,74.5
+Dragon's Dogma 2,1080p/Max,fps,EVGA 2080 Ultra,1H26,72.9,59.0,,ok,72.0
+Dragon's Dogma 2,1080p/Max,fps,XFX RX 6700 XT MERC Black,1H26,69.1,51.7,,ok,68.3
+Dragon's Dogma 2,1080p/Max,fps,Arc Pro B70,1H26,67.7,57.1,,ok,66.8
+Dragon's Dogma 2,1080p/Max,fps,Sapphire RX 7600 XT Pulse,1H26,62.9,40.1,,ok,62.1
+Dragon's Dogma 2,1080p/Max,fps,ASUS RTX 4060 Dual,1H26,62.5,50.4,,ok,61.7
+Dragon's Dogma 2,1080p/Max,fps,Gigabyte RTX 5050 Gaming OC,1H26,60.3,49.0,,ok,59.7
+Dragon's Dogma 2,1080p/Max,fps,AMD RX 7600 Ref,1H26,60.2,46.7,,ok,59.4
+Dragon's Dogma 2,1080p/Max,fps,ASUS RX 7650 GRE ATS,1H26,60.0,46.2,,ok,59.7
+Dragon's Dogma 2,1080p/Max,fps,EVGA RTX 2080 XC Ultra,1H26,57.2,46.2,,ok,56.5
+Dragon's Dogma 2,1080p/Max,fps,DIY Steam Machine,1H26,55.4,32.8,,ok,54.7
+Dragon's Dogma 2,1080p/Max,fps,Sapphire RX 5700 XT Nitro,1H26,55.2,42.7,,ok,55.0
+Dragon's Dogma 2,1080p/Max,fps,Intel Arc B580 Ref,1H26,53.8,46.1,,ok,53.3
+Dragon's Dogma 2,1080p/Max,fps,Steam Machine 2x16GB RAM,1H26,52.5,,,lows: verified 0 of 1,51.8
+Dragon's Dogma 2,1080p/Max,fps,Steam Machine,1H26,52.2,43.3,,ok,51.8
+Dragon's Dogma 2,1080p/Max,fps,EVGA RTX 2070 Super XC Ultra,1H26,51.7,,,lows: verified 0 of 1,51.5
+Dragon's Dogma 2,1080p/Max,fps,EVGA RTX 3060 XC Black,1H26,51.5,41.9,,ok,51.0
+Dragon's Dogma 2,1080p/Max,fps,Acer Arc A770 BiFrost,1H26,51.1,43.0,,ok,50.5
+Dragon's Dogma 2,1080p/Max,fps,XFX RX 6600 Core (,1H26,49.0,,,lows: verified 0 of 1,49.1
+Dragon's Dogma 2,1080p/Max,fps,Intel Arc A750 Re,1H26,48.6,40.8,,ok,48.1
+Dragon's Dogma 2,1080p/Max,fps,EVGA RTX 2070 XC Ultra,1H26,48.5,38.3,,ok,48.1
+Dragon's Dogma 2,1080p/Max,fps,MSI RX 5700 Evoke GP OC,1H26,47.9,37.7,,ok,47.6
+Dragon's Dogma 2,1080p/Max,fps,Sparkle Arc B570 Guardian,1H26,47.5,39.8,,ok,47.1
+Dragon's Dogma 2,1080p/Max,fps,EVGA RTX 2060 KO,1H26,38.4,,,lows: verified 0 of 1,37.9
+Dragon's Dogma 2,1080p/Max,fps,EVGA RTX 3050 XC Black,1H26,37.6,,,lows: verified 0 of 1,37.2
+Dragon's Dogma 2,1440p/Max,fps,NVIDIA RTX 5090 FE,1H26,183.3,,,lows: verified 1 of 2,183.3
+Dragon's Dogma 2,1440p/Max,fps,NVIDIA RTX 4090 Cybertank,1H26,155.4,,,lows: verified 1 of 2,155.3
+Dragon's Dogma 2,1440p/Max,fps,NVIDIA RTX 5080 FE,1H26,130.5,,,lows: verified 1 of 2,130.4
+Dragon's Dogma 2,1440p/Max,fps,Sapphire RX 7900 XTX Nitro,1H26,126.7,,,lows: verified 1 of 2,126.4
+Dragon's Dogma 2,1440p/Max,fps,NVIDIA RTX 4080 Super FE,1H26,121.1,,,lows: verified 1 of 2,120.8
+Dragon's Dogma 2,1440p/Max,fps,NVIDIA RTX 4080 FE,1H26,119.7,,,lows: verified 1 of 2,119.5
+Dragon's Dogma 2,1440p/Max,fps,ASUS RTX 5070 Ti Prime,1H26,115.8,,,lows: verified 1 of 2,115.7
+Dragon's Dogma 2,1440p/Max,fps,Sapphire RX 9070 XT Pulse,1H26,115.3,,,lows: verified 1 of 2,115.1
+Dragon's Dogma 2,1440p/Max,fps,Sapphire RX 9070 Pulse,1H26,105.4,,,lows: verified 1 of 2,105.1
+Dragon's Dogma 2,1440p/Max,fps,ASUS RTX 4070 Ti Super TUF,1H26,105.2,,,lows: verified 1 of 2,105.0
+Dragon's Dogma 2,1440p/Max,fps,PowerColor RX 7900 XT Hellhound,1H26,105.1,,,lows: verified 1 of 2,105.1
+Dragon's Dogma 2,1440p/Max,fps,EVGA RTX 3090 Ti FTW3 Ultra,1H26,97.9,,,avg from page OCR only; lows: verified 1 of 2,97.6
+Dragon's Dogma 2,1440p/Max,fps,ASUS RTX 4070 Ti TUF,1H26,96.9,,,lows: verified 1 of 2,96.5
+Dragon's Dogma 2,1440p/Max,fps,NVIDIA RTX 5070 FE,1H26,91.6,,,lows: verified 1 of 2,91.2
+Dragon's Dogma 2,1440p/Max,fps,Sapphire RX 6950 XT Nitro,1H26,86.5,,,lows: verified 1 of 2,86.1
+Dragon's Dogma 2,1440p/Max,fps,Yeston RX 9070 GRE,1H26,85.6,,,lows: verified 1 of 2,85.2
+Dragon's Dogma 2,1440p/Max,fps,Gigabyte Aorus RTX 3090 Master,1H26,81.3,,,lows: verified 1 of 2,80.8
+Dragon's Dogma 2,1440p/Max,fps,AMD RX 6900 XT Ref,1H26,79.7,,,lows: verified 1 of 2,79.3
+Dragon's Dogma 2,1440p/Max,fps,AMD RX 7800 XT Ref,1H26,78.1,,,lows: verified 1 of 2,77.8
+Dragon's Dogma 2,1440p/Max,fps,EVGA RTX 3080 FTW3 Ultra,1H26,78.1,,,lows: verified 1 of 2,77.9
+Dragon's Dogma 2,1440p/Max,fps,NVIDIA RTX 4070 FE,1H26,76.9,,,lows: verified 1 of 2,76.5
+Dragon's Dogma 2,1440p/Max,fps,Sapphire RX 6800 XT Nitro,1H26,76.4,,,lows: verified 1 of 2,75.9
+Dragon's Dogma 2,1440p/Max,fps,PNY RTX 5060 Ti,1H26,69.3,,,lows: verified 1 of 2,69.0
+Dragon's Dogma 2,1440p/Max,fps,XFX RX 7700 XT Black,1H26,67.2,,,lows: verified 1 of 2,66.7
+Dragon's Dogma 2,1440p/Max,fps,AMD RX 6800 Ref,1H26,65.9,,,lows: verified 1 of 2,65.4
+Dragon's Dogma 2,1440p/Max,fps,Sapphire RX 9060 XT Pulse,1H26,65.0,,,lows: verified 1 of 2,64.6
+Dragon's Dogma 2,1440p/Max,fps,NVIDIA RTX 3070 Ti FE,1H26,64.6,,,lows: verified 1 of 2,64.1
+Dragon's Dogma 2,1440p/Max,fps,Colorful RTX 3070 BiliBili,1H26,57.8,,,lows: verified 0 of 2,57.3
+Dragon's Dogma 2,1440p/Max,fps,Gigabyte RTX 5060 Eagle OC,1H26,57.7,,,lows: verified 1 of 2,57.3
+Dragon's Dogma 2,1440p/Max,fps,EVGA RTX 2080 Ti XC Ultra,1H26,57.0,,,lows: verified 1 of 2,56.5
+Dragon's Dogma 2,1440p/Max,fps,Intel Arc Pro B70,1H26,54.9,,,lows: verified 1 of 2,54.5
+Dragon's Dogma 2,1440p/Max,fps,XFX RX 6700 XT MERC Black,1H26,53.8,,,lows: verified 1 of 2,53.3
+Dragon's Dogma 2,1440p/Max,fps,Sapphire RX 7600 XT Pulse,1H26,46.9,,,lows: verified 1 of 2,46.4
+Dragon's Dogma 2,1440p/Max,fps,ASUS RTX 4060 Dual,1H26,45.3,,,lows: verified 0 of 2,44.8
+Dragon's Dogma 2,1440p/Max,fps,AMD RX 7600 Ref,1H26,45.0,,,lows: verified 1 of 2,44.5
+Dragon's Dogma 2,1440p/Max,fps,ASUS RX 7650 GRE ATS,1H26,44.5,,,lows: verified 1 of 2,43.9
+Dragon's Dogma 2,1440p/Max,fps,EVGA RTX 2080 XC Ultra,1H26,44.5,,,lows: verified 1 of 2,43.9
+Dragon's Dogma 2,1440p/Max,fps,Gigabyte RTX 5050 Gaming OC,1H26,43.9,,,lows: verified 1 of 2,43.3
+Dragon's Dogma 2,1440p/Max,fps,Intel Arc B580 Ref,1H26,43.8,,,lows: verified 0 of 2,43.3
+Dragon's Dogma 2,1440p/Max,fps,Sapphire RX 5700 XT Nitro,1H26,42.4,,,lows: verified 1 of 2,41.8
+Dragon's Dogma 2,1440p/Max,fps,Acer Arc A770 BiFrost,1H26,41.6,,,lows: verified 1 of 2,41.1
+Dragon's Dogma 2,1440p/Max,fps,EVGA RTX 2070 Super XC Ultra,1H26,40.6,,,lows: verified 1 of 2,40.1
+Dragon's Dogma 2,1440p/Max,fps,Intel Arc A750 Ref,1H26,39.6,,,lows: verified 0 of 2,39.0
+Dragon's Dogma 2,1440p/Max,fps,EVGA RTX 3060 XC Black,1H26,39.1,,,lows: verified 0 of 2,38.6
+Dragon's Dogma 2,1440p/Max,fps,Sparkle Arc B570 Guardian,1H26,38.4,,,lows: verified 0 of 2,37.9
+Dragon's Dogma 2,1440p/Max,fps,EVGA RTX 2070 XC Ultra,1H26,37.6,,,lows: verified 1 of 2,37.1
+Dragon's Dogma 2,1440p/Max,fps,MSI RX 5700 Evoke GP OC,1H26,36.7,29.5,29.3,ok,36.2
+Dragon's Dogma 2,1440p/Max,fps,EVGA RTX 2060 KO,1H26,29.7,,,lows: verified 0 of 2,29.0
+Dragon's Dogma 2,1440p/Max,fps,EVGA RTX 3050 XC Black,1H26,28.4,,,lows: verified 0 of 2,27.7
+Dragon's Dogma 2,4K/Max,fps,NVIDIA RTX 5090 FE,1H26,127.0,,,lows: verified 1 of 2,126.4
+Dragon's Dogma 2,4K/Max,fps,NVIDIA RTX 4090 Cybertank,1H26,98.3,,,lows: verified 1 of 2,97.8
+Dragon's Dogma 2,4K/Max,fps,NVIDIA RTX 5080 FE,1H26,82.3,,,lows: verified 1 of 2,81.8
+Dragon's Dogma 2,4K/Max,fps,Sapphire RX 7900 XTX Nitro,1H26,77.3,,,lows: verified 1 of 2,76.8
+Dragon's Dogma 2,4K/Max,fps,NVIDIA RTX 4080 Super FE,1H26,72.6,,,lows: verified 1 of 2,72.2
+Dragon's Dogma 2,4K/Max,fps,ASUS RTX 5070 Ti Prime,1H26,72.1,,,lows: verified 1 of 2,71.7
+Dragon's Dogma 2,4K/Max,fps,NVIDIA RTX 4080 FE,1H26,71.3,,,lows: verified 1 of 2,70.8
+Dragon's Dogma 2,4K/Max,fps,Sapphire RX 9070 XT Pulse,1H26,68.7,,,lows: verified 1 of 2,68.2
+Dragon's Dogma 2,4K/Max,fps,EVGA RTX 3090 Ti FTW3 Ultra,1H26,64.1,,,lows: verified 1 of 2,63.6
+Dragon's Dogma 2,4K/Max,fps,ASUS RTX 4070 Ti Super TUF,1H26,62.1,,,lows: verified 1 of 2,61.6
+Dragon's Dogma 2,4K/Max,fps,PowerColor RX 7900 XT Hellhound,1H26,61.1,,,lows: verified 1 of 2,60.6
+Dragon's Dogma 2,4K/Max,fps,Sapphire RX 9070 Pulse,1H26,60.4,,,lows: verified 1 of 2,59.9
+Dragon's Dogma 2,4K/Max,fps,ASUS RTX 4070 TI TUF,1H26,54.8,,,lows: verified 0 of 2,54.7
+Dragon's Dogma 2,4K/Max,fps,NVIDIA RTX 5070 FE,1H26,54.5,,,lows: verified 1 of 2,54.0
+Dragon's Dogma 2,4K/Max,fps,Gigabyte Aorus RTX 3090 Master,1H26,52.9,,,lows: verified 1 of 2,52.5
+Dragon's Dogma 2,4K/Max,fps,Sapphire RX 6950 XT Nitro,1H26,51.8,,,lows: verified 1 of 2,51.3
+Dragon's Dogma 2,4K/Max,fps,EVGA RTX 3080 FTW3 Ultra,1H26,49.5,,,lows: verified 1 of 2,49.0
+Dragon's Dogma 2,4K/Max,fps,Yeston RX 9070 GRE,1H26,47.9,,,lows: verified 1 of 2,47.5
+Dragon's Dogma 2,4K/Max,fps,AMD RX 7800 XT Ref,1H26,46.4,37.4,36.5,ok,45.9
+Dragon's Dogma 2,4K/Max,fps,NVIDIA RTX 4070 FE,1H26,44.4,,,lows: verified 1 of 2,43.9
+Dragon's Dogma 2,4K/Max,fps,Sapphire RX 6800 XT Nitro,1H26,42.2,,,lows: verified 1 of 2,41.7
+Dragon's Dogma 2,4K/Max,fps,AMD RX 6800 Ref,1H26,39.6,,,lows: verified 1 of 2,39.1
+Dragon's Dogma 2,4K/Max,fps,PNY RTX 5060 Ti,1H26,39.6,33.8,33.3,ok,39.1
+Dragon's Dogma 2,4K/Max,fps,XFX RX 7700 XT Black,1H26,37.9,,,lows: verified 0 of 2,37.4
+Dragon's Dogma 2,4K/Max,fps,Intel Arc Pro B70,1H26,36.4,,,lows: verified 1 of 2,36.0
+Dragon's Dogma 2,4K/Max,fps,Sapphire RX 9060 XT Pulse,1H26,35.5,,,lows: verified 0 of 2,35.0
+Dragon's Dogma 2,4K/Max,fps,EVGA RTX 2080 Ti XC Ultra,1H26,35.4,29.6,28.3,ok,35.3
+Dragon's Dogma 2,4K/Max,fps,Gigabyte RTX 5060 Eagle OC,1H26,33.8,,,lows: verified 1 of 2,33.3
+Dragon's Dogma 2,4K/Max,fps,XFX RX 6700 XT MERC Black,1H26,31.3,,,lows: verified 1 of 2,30.8
+Dragon's Dogma 2,4K/Max,fps,Intel Arc B580 Ref,1H26,28.5,,,lows: verified 0 of 2,28.0
+Dragon's Dogma 2,4K/Max,fps,EVGA RTX 2080 XC Ultra,1H26,27.0,,,lows: verified 0 of 2,26.5
+Dragon's Dogma 2,4K/Max,fps,Acer Arc A770 BiFrost,1H26,27.0,,,lows: verified 0 of 2,26.5
+Dragon's Dogma 2,4K/Max,fps,Sapphire RX 7600 XT Pulse,1H26,26.6,,,lows: verified 0 of 2,26.2
+Dragon's Dogma 2,4K/Max,fps,ASUS RTX 4060 Dual,1H26,25.5,,,lows: verified 0 of 2,25.0
+Dragon's Dogma 2,4K/Max,fps,Gigabyte RTX 5050 Gaming OC,1H26,25.1,,,lows: verified 0 of 2,24.7
+Dragon's Dogma 2,4K/Max,fps,AMD RX 7600 Ref,1H26,25.1,,,lows: verified 0 of 2,24.5
+Dragon's Dogma 2,4K/Max,fps,Sparkle Arc B570 Guardian,1H26,24.9,,,lows: verified 0 of 2,24.4
+Dragon's Dogma 2,4K/Max,fps,ASUS RX 7650 GRE ATS,1H26,24.9,,,lows: verified 0 of 2,24.9
+Dragon's Dogma 2,4K/Max,fps,EVGA RTX 2070 Super XC Ultra,1H26,24.8,,,lows: verified 0 of 2,24.4
+Dragon's Dogma 2,4K/Max,fps,EVGA RTX 3060 XC Black,1H26,22.9,,,avg from crop OCR only; lows: verified 0 of 2,22.4
+Dying Light 2,1080p/High-Custom,fps,NVIDIA RTX 5090 FE,1H26,289.2,246.3,,ok,288.0
+Dying Light 2,1080p/High-Custom,fps,NVIDIA RTX 4090 Cybertank,1H26,237.3,194.0,,ok,236.2
+Dying Light 2,1080p/High-Custom,fps,Sapphire RX 7900 XTX Nitro,1H26,203.6,171.2,,ok,202.7
+Dying Light 2,1080p/High-Custom,fps,NVIDIA RTX 5080 FE,1H26,200.6,167.7,,ok,199.6
+Dying Light 2,1080p/High-Custom,fps,NVIDIA RTX 4080 Super FE,1H26,189.6,159.5,,ok,188.6
+Dying Light 2,1080p/High-Custom,fps,NVIDIA RTX 4080 FE,1H26,188.5,157.5,,ok,187.5
+Dying Light 2,1080p/High-Custom,fps,ASUS RTX 5070 Ti Prime,1H26,178.3,157.2,,ok,177.3
+Dying Light 2,1080p/High-Custom,fps,Sapphire RX 9070 XT Pulse,1H26,170.6,150.7,,ok,169.7
+Dying Light 2,1080p/High-Custom,fps,PowerColor RX 7900 XT Hellhound,1H26,166.6,139.0,,ok,165.7
+Dying Light 2,1080p/High-Custom,fps,ASUS RTX 4070 Ti Super TUF,1H26,162.1,136.9,,ok,161.4
+Dying Light 2,1080p/High-Custom,fps,EVGA RTX 3090 TI FTW3 Ultra,1H26,157.7,131.3,,ok,157.0
+Dying Light 2,1080p/High-Custom,fps,Sapphire RX 9070 Pulse,1H26,153.5,130.3,,ok,152.8
+Dying Light 2,1080p/High-Custom,fps,NVIDIA RTX 5070 FE,1H26,152.5,129.9,,ok,151.9
+Dying Light 2,1080p/High-Custom,fps,ASUS RTX 4070 TI TUF,1H26,151.5,127.8,,ok,150.6
+Dying Light 2,1080p/High-Custom,fps,Sapphire RX 6950 XT Nitro,1H26,147.8,121.6,,ok,147.1
+Dying Light 2,1080p/High-Custom,fps,AMD RX 6900 XT Ref,1H26,137.1,111.4,,ok,136.4
+Dying Light 2,1080p/High-Custom,fps,Gigabyte Aorus RTX 3090 Master,1H26,136.8,115.3,,ok,136.1
+Dying Light 2,1080p/High-Custom,fps,Sapphire RX 6800 XT Nitro,1H26,133.5,110.5,,ok,133.0
+Dying Light 2,1080p/High-Custom,fps,EVGA RTX 3080 FTW3 Ultra,1H26,127.6,108.1,,ok,127.1
+Dying Light 2,1080p/High-Custom,fps,Yeston RX 9070 GRE,1H26,127.4,107.4,,ok,126.8
+Dying Light 2,1080p/High-Custom,fps,AMD RX 7800 XT Ref,1H26,124.1,104.8,,ok,123.4
+Dying Light 2,1080p/High-Custom,fps,NVIDIA RTX 4070 FE,1H26,116.5,99.0,,ok,115.8
+Dying Light 2,1080p/High-Custom,fps,Intel Arc Pro B70,1H26,112.5,98.6,,ok,111.8
+Dying Light 2,1080p/High-Custom,fps,PNY RTX 5060 Ti,1H26,109.2,92.6,,ok,108.7
+Dying Light 2,1080p/High-Custom,fps,AMD RX 6800 Ref,1H26,108.1,89.0,,ok,107.6
+Dying Light 2,1080p/High-Custom,fps,XFX RX 7700 XT Black,1H26,107.4,91.1,,ok,107.0
+Dying Light 2,1080p/High-Custom,fps,NVIDIA RTX 3070 Ti FE,1H26,106.8,89.8,,ok,106.5
+Dying Light 2,1080p/High-Custom,fps,EVGA RTX 2080 Ti XC Ultra,1H26,98.1,83.8,,ok,97.7
+Dying Light 2,1080p/High-Custom,fps,Colorful RTX 3070 BiliBili,1H26,97.0,82.7,,ok,96.6
+Dying Light 2,1080p/High-Custom,fps,Sapphire RX 9060 XT Pulse,1H26,94.7,80.5,,ok,94.3
+Dying Light 2,1080p/High-Custom,fps,Gigabyte RTX 5060 Eagle OC,1H26,91.5,78.1,,ok,90.9
+Dying Light 2,1080p/High-Custom,fps,XFX RX 6700 XT MERC Black,1H26,87.8,72.5,,ok,87.3
+Dying Light 2,1080p/High-Custom,fps,Intel Arc B580 Ref,1H26,85.2,74.7,,ok,84.7
+Dying Light 2,1080p/High-Custom,fps,Acer Arc A770 BiFrost,1H26,77.2,67.8,,ok,76.8
+Dying Light 2,1080p/High-Custom,fps,Sapphire RX 7600 XT Pulse,1H26,76.9,63.7,,ok,76.5
+Dying Light 2,1080p/High-Custom,fps,EVGA RTX 2080 XC Ultra,1H26,74.7,63.5,,avg from page OCR only,74.3
+Dying Light 2,1080p/High-Custom,fps,AMD RX 7600 Ref,1H26,74.3,63.7,,ok,74.0
+Dying Light 2,1080p/High-Custom,fps,ASUS RTX 4060 Dual,1H26,74.1,63.2,,ok,73.7
+Dying Light 2,1080p/High-Custom,fps,Sparkle Arc B570 Guardian,1H26,73.0,61.5,,ok,72.6
+Dying Light 2,1080p/High-Custom,fps,ASUS RX 7650 GRE ATS,1H26,72.6,61.8,,ok,72.3
+Dying Light 2,1080p/High-Custom,fps,Gigabyte RTX 5050 Gaming OC,1H26,70.5,60.6,,ok,70.0
+Dying Light 2,1080p/High-Custom,fps,EVGA RTX 2070 Super XC Ultra,1H26,70.1,58.2,,ok,69.8
+Dying Light 2,1080p/High-Custom,fps,Intel Arc A750 Ref,1H26,69.4,60.5,,ok,68.9
+Dying Light 2,1080p/High-Custom,fps,Sapphire RX 5700 XT Nitro,1H26,67.8,57.6,,ok,67.4
+Dying Light 2,1080p/High-Custom,fps,EVGA RTX 2070 XC Ultra,1H26,62.9,53.4,,ok,62.4
+Dying Light 2,1080p/High-Custom,fps,EVGA RTX 3060 XC Black,1H26,61.1,52.0,,ok,60.7
+Dying Light 2,1080p/High-Custom,fps,MSI RX 5700 Evoke GP OC,1H26,59.0,50.0,,ok,58.7
+Dying Light 2,1080p/High-Custom,fps,EVGA RTX 2060,1H26,50.7,43.4,,ok,50.4
+Dying Light 2,1080p/High-Custom,fps,EVGA RTX 3050 XC Black,1H26,44.0,,,lows: verified 0 of 1,43.8
+Dying Light 2,1440p/High-Custom,fps,NVIDIA RTX 5090 FE,1H26,223.3,192.1,,ok,222.5
+Dying Light 2,1440p/High-Custom,fps,NVIDIA RTX 4090 Cybertank,1H26,173.4,151.5,,ok,172.6
+Dying Light 2,1440p/High-Custom,fps,NVIDIA RTX 5080 FE,1H26,148.0,132.5,,ok,147.3
+Dying Light 2,1440p/High-Custom,fps,Sapphire RX 7900 XTX Nitro,1H26,146.2,129.9,,ok,145.5
+Dying Light 2,1440p/High-Custom,fps,NVIDIA RTX 4080 Super FE,1H26,135.5,120.5,,ok,134.8
+Dying Light 2,1440p/High-Custom,fps,NVIDIA RTX 4080 FE,1H26,132.6,117.6,,ok,131.9
+Dying Light 2,1440p/High-Custom,fps,ASUS RTX 5070 Ti Prime,1H26,129.4,115.2,,ok,128.7
+Dying Light 2,1440p/High-Custom,fps,Sapphire RX 9070 XT Pulse,1H26,118.8,105.9,,ok,118.2
+Dying Light 2,1440p/High-Custom,fps,PowerColor RX 7900 XT Hellhound,1H26,114.4,101.2,,ok,113.7
+Dying Light 2,1440p/High-Custom,fps,EVGA RTX 3090 Ti FTW3 Ultra,1H26,113.9,100.1,,ok,113.3
+Dying Light 2,1440p/High-Custom,fps,ASUS RTX 4070 Ti Super TUF,1H26,113.1,101.0,,ok,112.4
+Dying Light 2,1440p/High-Custom,fps,NVIDIA RTX 5070 FE,1H26,107.9,97.7,,ok,107.2
+Dying Light 2,1440p/High-Custom,fps,Sapphire RX 9070 Pulse,1H26,107.2,94.3,,ok,106.6
+Dying Light 2,1440p/High-Custom,fps,Sapphire RX 6950 XT Nitro,1H26,104.6,92.5,,ok,103.9
+Dying Light 2,1440p/High-Custom,fps,ASUS RTX 4070 Ti TUF,1H26,104.5,92.5,,ok,103.9
+Dying Light 2,1440p/High-Custom,fps,Gigabyte Aorus RTX 3090 Master,1H26,99.0,87.8,,ok,98.3
+Dying Light 2,1440p/High-Custom,fps,AMD RX 6900 XT Ref,1H26,96.9,85.6,,ok,96.3
+Dying Light 2,1440p/High-Custom,fps,Sapphire RX 6800 XT Nitro,1H26,93.5,82.6,,ok,92.9
+Dying Light 2,1440p/High-Custom,fps,EVGA RTX 3080 FTW3 Ultra,1H26,91.7,81.8,,ok,91.1
+Dying Light 2,1440p/High-Custom,fps,Yeston RX 9070 GRE,1H26,85.7,76.6,,ok,85.1
+Dying Light 2,1440p/High-Custom,fps,AMD RX 7800 XT Ref,1H26,85.3,74.3,,ok,84.6
+Dying Light 2,1440p/High-Custom,fps,Intel Arc Pro B70,1H26,83.5,72.6,,ok,82.8
+Dying Light 2,1440p/High-Custom,fps,NVIDIA RTX 4070 FE,1H26,77.6,68.9,,ok,77.0
+Dying Light 2,1440p/High-Custom,fps,AMD RX 6800 Ref,1H26,77.0,68.2,,ok,76.3
+Dying Light 2,1440p/High-Custom,fps,PNY RTX 5060 Ti,1H26,75.2,67.7,,ok,74.5
+Dying Light 2,1440p/High-Custom,fps,NVIDIA RTX 3070 Ti FE,1H26,73.7,65.1,,ok,73.2
+Dying Light 2,1440p/High-Custom,fps,XFX RX 7700 XT Black,1H26,71.9,64.1,,ok,71.2
+Dying Light 2,1440p/High-Custom,fps,Colorful RTX 3070 BiliBili,1H26,66.8,59.8,,ok,66.0
+Dying Light 2,1440p/High-Custom,fps,EVGA RTX 2080 Ti XC Ultra,1H26,66.7,59.6,,ok,66.0
+Dying Light 2,1440p/High-Custom,fps,Intel Arc B580 Ref,1H26,63.4,56.2,,ok,62.7
+Dying Light 2,1440p/High-Custom,fps,Sapphire RX 9060 XT Pulse,1H26,63.3,56.0,,ok,62.7
+Dying Light 2,1440p/High-Custom,fps,Gigabyte RTX 5060 Eagle OC,1H26,62.7,54.7,,ok,62.0
+Dying Light 2,1440p/High-Custom,fps,XFX RX 6700 XT MERC Black,1H26,61.1,54.1,,ok,60.4
+Dying Light 2,1440p/High-Custom,fps,Acer Arc A770 BiFrost,1H26,56.3,,,lows: verified 0 of 1,55.5
+Dying Light 2,1440p/High-Custom,fps,Sparkle Arc B570 Guardian,1H26,54.2,48.2,,ok,53.7
+Dying Light 2,1440p/High-Custom,fps,Intel Arc A750 Ref,1H26,49.7,,,lows: verified 0 of 1,49.0
+Dying Light 2,1440p/High-Custom,fps,EVGA RTX 2080 XC Ultra,1H26,49.0,43.9,,ok,48.4
+Dying Light 2,1440p/High-Custom,fps,Sapphire RX 7600 XT Pulse,1H26,48.8,40.9,,ok,48.1
+Dying Light 2,1440p/High-Custom,fps,ASUS RTX 4060 Dual,1H26,48.8,,,lows: verified 0 of 1,48.1
+Dying Light 2,1440p/High-Custom,fps,Gigabyte RTX 5050 Gaming OC,1H26,48.1,,,lows: verified 0 of 1,47.5
+Dying Light 2,1440p/High-Custom,fps,AMD RX 7600 Ref,1H26,47.5,,,lows: verified 0 of 1,46.8
+Dying Light 2,1440p/High-Custom,fps,ASUS RX 7650 GRE ATS,1H26,46.3,41.3,,ok,45.7
+Dying Light 2,1440p/High-Custom,fps,EVGA RTX 2070 Super XC Ultra,1H26,45.9,40.6,,ok,45.2
+Dying Light 2,1440p/High-Custom,fps,Sapphire RX 5700 XT Nitro,1H26,45.6,40.6,,ok,45.0
+Dying Light 2,1440p/High-Custom,fps,EVGA RTX 2070 XC Ultra,1H26,41.9,37.8,,ok,41.2
+Dying Light 2,1440p/High-Custom,fps,EVGA RTX 3060 XC Black,1H26,41.3,,,lows: verified 0 of 1,40.7
+Dying Light 2,1440p/High-Custom,fps,MSI RX 5700 Evoke GP OC,1H26,39.8,35.4,,ok,39.2
+Dying Light 2,1440p/High-Custom,fps,EVGA RTX 2060 KO,1H26,32.4,28.9,,ok,31.8
+Dying Light 2,1440p/High-Custom,fps,EVGA RTX 3050 XC Black,1H26,29.0,,,lows: verified 0 of 1,28.4
+Dying Light 2,4K/High-Custom,fps,NVIDIA RTX 5090 FE,1H26,127.2,,,lows: verified 1 of 2,126.9
+Dying Light 2,4K/High-Custom,fps,NVIDIA RTX 4090 Cybertank,1H26,90.7,,,lows: verified 1 of 2,90.5
+Dying Light 2,4K/High-Custom,fps,NVIDIA RTX 5080 FE,1H26,80.0,,,lows: verified 1 of 2,79.6
+Dying Light 2,4K/High-Custom,fps,Sapphire RX 7900 XTX Nitro,1H26,74.0,,,lows: verified 1 of 2,73.7
+Dying Light 2,4K/High-Custom,fps,NVIDIA RTX 4080 Super FE,1H26,69.3,,,lows: verified 1 of 2,69.0
+Dying Light 2,4K/High-Custom,fps,ASUS RTX 5070 Ti Prime,1H26,68.6,,,lows: verified 1 of 2,68.1
+Dying Light 2,4K/High-Custom,fps,NVIDIA RTX 4080 FE,1H26,67.6,,,lows: verified 1 of 2,67.3
+Dying Light 2,4K/High-Custom,fps,Sapphire RX 9070 XT Pulse,1H26,62.1,,,lows: verified 1 of 2,61.7
+Dying Light 2,4K/High-Custom,fps,EVGA RTX 3090 Ti FTW3 Ultra,1H26,60.0,,,lows: verified 1 of 2,59.7
+Dying Light 2,4K/High-Custom,fps,ASUS RTX 4070 Ti Super TUF,1H26,57.0,,,lows: verified 1 of 2,56.7
+Dying Light 2,4K/High-Custom,fps,PowerColor RX 7900 XT Hellhound,1H26,56.1,,,lows: verified 1 of 2,55.7
+Dying Light 2,4K/High-Custom,fps,NVIDIA RTX 5070 FE,1H26,55.8,,,lows: verified 1 of 2,55.5
+Dying Light 2,4K/High-Custom,fps,Sapphire RX 9070 Pulse,1H26,55.8,,,avg from page OCR only; lows: verified 0 of 2,55.3
+Dying Light 2,4K/High-Custom,fps,Sapphire RX 6950 XT Nitro,1H26,53.4,,,lows: verified 1 of 2,53.0
+Dying Light 2,4K/High-Custom,fps,Gigabyte Aorus RTX 3090 Master,1H26,52.1,,,lows: verified 1 of 2,51.8
+Dying Light 2,4K/High-Custom,fps,ASUS RTX 4070 Ti TUF,1H26,51.8,,,lows: verified 1 of 2,51.5
+Dying Light 2,4K/High-Custom,fps,AMD RX 6900 XT Ref,1H26,49.0,,,lows: verified 1 of 2,48.6
+Dying Light 2,4K/High-Custom,fps,Intel Arc Pro B70,1H26,48.1,,,lows: verified 1 of 2,47.8
+Dying Light 2,4K/High-Custom,fps,Sapphire RX 6800 XT Nitro,1H26,47.2,,,lows: verified 1 of 2,46.9
+Dying Light 2,4K/High-Custom,fps,EVGA RTX 3080 FTW3 Ultra,1H26,45.7,,,lows: verified 1 of 2,45.4
+Dying Light 2,4K/High-Custom,fps,Yeston RX 9070 GRE,1H26,43.9,,,lows: verified 1 of 2,43.6
+Dying Light 2,4K/High-Custom,fps,AMD RX 7800 XT Ref,1H26,41.7,,,lows: verified 0 of 2,41.4
+Dying Light 2,4K/High-Custom,fps,AMD RX 6800 Ref,1H26,39.1,,,lows: verified 0 of 2,38.9
+Dying Light 2,4K/High-Custom,fps,PNY RTX 5060 Ti,1H26,38.8,,,lows: verified 1 of 2,38.5
+Dying Light 2,4K/High-Custom,fps,NVIDIA RTX 4070 FE,1H26,38.3,,,lows: verified 0 of 2,38.0
+Dying Light 2,4K/High-Custom,fps,Intel Arc B580 Ref,1H26,35.6,32.1,28.7,ok,35.3
+Dying Light 2,4K/High-Custom,fps,XFX RX 7700 XT Black,1H26,34.1,,,lows: verified 0 of 2,33.8
+Dying Light 2,4K/High-Custom,fps,Gigabyte RTX 5060 Eagle OC,1H26,32.3,,,lows: verified 0 of 2,32.0
+Dying Light 2,4K/High-Custom,fps,Sapphire RX 9060 XT Pulse,1H26,31.9,,,lows: verified 0 of 2,31.6
+Dying Light 2,4K/High-Custom,fps,EVGA RTX 2080 Ti XC Ultra,1H26,31.4,,,lows: verified 0 of 2,31.1
+Dying Light 2,4K/High-Custom,fps,Sparkle Arc B570 Guardian,1H26,30.3,,,lows: verified 0 of 2,29.9
+Dying Light 2,4K/High-Custom,fps,XFX RX 6700 XT MERC Black,1H26,30.2,,,lows: verified 0 of 2,29.8
+Dying Light 2,4K/High-Custom,fps,Acer Arc A770 BiFrost,1H26,29.7,,,lows: verified 0 of 2,29.4
+Dying Light 2,4K/High-Custom,fps,ASUS RTX 4060 Dual,1H26,24.3,,,lows: verified 0 of 2,23.9
+Dying Light 2,4K/High-Custom,fps,Gigabyte RTX 5050 Gaming OC,1H26,24.2,,,lows: verified 0 of 2,23.9
+Dying Light 2,4K/High-Custom,fps,Sapphire RX 7600 XT Pulse,1H26,23.2,,,lows: verified 0 of 2,22.9
+Dying Light 2,4K/High-Custom,fps,AMD RX 7600 Ref,1H26,22.6,,,lows: verified 0 of 2,22.2
+Dying Light 2,4K/High-Custom,fps,ASUS RX 7650 GRE ATS,1H26,22.0,,,lows: verified 0 of 2,21.7
+Dying Light 2,4K/High-Custom,fps,EVGA RTX 2080 XC Ultra,1H26,21.7,,,lows: verified 0 of 2,21.4
+Dying Light 2,4K/High-Custom,fps,EVGA RTX 2070 Super XC Ultra,1H26,20.3,,,lows: verified 0 of 2,20.0
+Dying Light 2,4K/High-Custom,fps,EVGA RTX 3060 XC Black,1H26,19.2,,,lows: verified 0 of 2,18.8
+FFXIV Dawntrail,1080p/Maximum,fps,NVIDIA RTX 5090 FE,1H26,402.8,209.3,,ok,403.9
+FFXIV Dawntrail,1080p/Maximum,fps,NVIDIA RTX 4090 Cybertank,1H26,383.3,203.7,,ok,384.2
+FFXIV Dawntrail,1080p/Maximum,fps,Sapphire RX 7900 XTX Nitro,1H26,300.4,196.5,,ok,301.0
+FFXIV Dawntrail,1080p/Maximum,fps,NVIDIA RTX 5080 FE,1H26,293.1,184.5,,ok,293.5
+FFXIV Dawntrail,1080p/Maximum,fps,NVIDIA RTX 4080 FE,1H26,282.3,180.2,,ok,283.0
+FFXIV Dawntrail,1080p/Maximum,fps,ASUS RTX 5070 Ti Prime,1H26,270.7,173.8,,ok,271.2
+FFXIV Dawntrail,1080p/Maximum,fps,ASUS RTX 4070 TI Super TUF,1H26,248.7,162.3,,ok,249.3
+FFXIV Dawntrail,1080p/Maximum,fps,PowerColor RX 7900 XT Hellhound,1H26,245.2,165.6,,ok,245.8
+FFXIV Dawntrail,1080p/Maximum,fps,Sapphire RX 9070 XT Pulse,1H26,240.9,162.6,,ok,241.4
+FFXIV Dawntrail,1080p/Maximum,fps,ASUS RTX 4070 Ti TUF,1H26,229.1,150.9,,ok,229.6
+FFXIV Dawntrail,1080p/Maximum,fps,NVIDIA RTX 5070 FE,1H26,221.9,148.5,,ok,222.2
+FFXIV Dawntrail,1080p/Maximum,fps,Sapphire RX 9070 Pulse,1H26,220.5,152.1,,ok,220.9
+FFXIV Dawntrail,1080p/Maximum,fps,Sapphire RX 6950 XT Nitro,1H26,217.2,147.1,,ok,217.4
+FFXIV Dawntrail,1080p/Maximum,fps,EVGA RTX 3090 Ti FTW3 Ultra,1H26,216.9,145.1,,ok,217.4
+FFXIV Dawntrail,1080p/Maximum,fps,AMD RX 6900 XT Ref,1H26,202.1,136.5,,ok,202.5
+FFXIV Dawntrail,1080p/Maximum,fps,Gigabyte Aorus RTX 3090 Master,1H26,197.8,134.6,,ok,198.1
+FFXIV Dawntrail,1080p/Maximum,fps,Sapphire RX 6800 XT Nitro,1H26,194.0,133.1,,ok,194.2
+FFXIV Dawntrail,1080p/Maximum,fps,EVGA RTX 3080 FTW3 Ultra,1H26,182.7,127.4,,ok,182.8
+FFXIV Dawntrail,1080p/Maximum,fps,AMD RX 7800 XT Ref,1H26,182.7,129.9,,ok,182.8
+FFXIV Dawntrail,1080p/Maximum,fps,Yeston RX 9070 GRE,1H26,180.1,131.2,,ok,180.6
+FFXIV Dawntrail,1080p/Maximum,fps,NVIDIA RTX 4070 FE,1H26,179.7,125.2,,ok,179.7
+FFXIV Dawntrail,1080p/Maximum,fps,Intel Arc Pro B70,1H26,176.4,107.6,,ok,176.6
+FFXIV Dawntrail,1080p/Maximum,fps,AMD RX 6800 Ref,1H26,161.5,117.5,,ok,161.8
+FFXIV Dawntrail,1080p/Maximum,fps,XFX RX 7700 XT Black,1H26,158.6,116.5,,ok,158.7
+FFXIV Dawntrail,1080p/Maximum,fps,PNY RTX 5060 Ti,1H26,156.9,114.5,,ok,156.9
+FFXIV Dawntrail,1080p/Maximum,fps,NVIDIA RTX 3070 Ti FE,1H26,153.6,111.1,,ok,153.9
+FFXIV Dawntrail,1080p/Maximum,fps,EVGA RTX 2080 Ti XC Ultra,1H26,144.8,106.9,,ok,145.1
+FFXIV Dawntrail,1080p/Maximum,fps,Colorful RTX 3070 BiliBili,1H26,139.6,104.9,,ok,139.9
+FFXIV Dawntrail,1080p/Maximum,fps,Sapphire RX 9060 XT Pulse,1H26,133.5,104.9,,ok,133.7
+FFXIV Dawntrail,1080p/Maximum,fps,Gigabyte RTX 5060 Eagle OC,1H26,131.8,101.4,,ok,132.0
+FFXIV Dawntrail,1080p/Maximum,fps,XFX RX 6700 XT MERC Black,1H26,128.4,100.6,,ok,128.5
+FFXIV Dawntrail,1080p/Maximum,fps,Intel Arc B580 Ref,1H26,125.8,87.7,,ok,125.9
+FFXIV Dawntrail,1080p/Maximum,fps,EVGA RTX 2080 XC Ultra,1H26,117.1,92.8,,ok,117.1
+FFXIV Dawntrail,1080p/Maximum,fps,EVGA RTX 2070 Super XC Ultra,1H26,113.7,90.1,,ok,113.6
+FFXIV Dawntrail,1080p/Maximum,fps,ASUS RTX 4060 Dual,1H26,112.6,87.8,,ok,112.7
+FFXIV Dawntrail,1080p/Maximum,fps,Acer Arc A770 BiFrost,1H26,112.4,84.7,,ok,112.3
+FFXIV Dawntrail,1080p/Maximum,fps,Sapphire RX 7600 XT Pulse,1H26,109.6,88.0,,ok,109.7
+FFXIV Dawntrail,1080p/Maximum,fps,Sparkle Arc B570 Guardian,1H26,108.5,85.1,,ok,108.4
+FFXIV Dawntrail,1080p/Maximum,fps,DIY Steam Machine 9060 XT,,107.9,80.1,,ok,107.9
+FFXIV Dawntrail,1080p/Maximum,fps,ASUS RX 7650 GRE ATS,1H26,107.0,86.0,,ok,107.0
+FFXIV Dawntrail,1080p/Maximum,fps,AMD RX 7600 Ref,1H26,106.6,85.0,,ok,106.6
+FFXIV Dawntrail,1080p/Maximum,fps,Intel Arc A750 Ref,1H26,102.5,76.3,,ok,102.2
+FFXIV Dawntrail,1080p/Maximum,fps,Gigabyte RTX 5050 Gaming OC,1H26,101.1,80.2,,ok,100.9
+FFXIV Dawntrail,1080p/Maximum,fps,DIY Steam Machine,1H26,98.5,77.1,,ok,98.3
+FFXIV Dawntrail,1080p/Maximum,fps,Sapphire RX 5700 XT Nitro,1H26,97.7,,,lows: verified 0 of 1,97.8
+FFXIV Dawntrail,1080p/Maximum,fps,EVGA RTX 2070 XC Ultra,1H26,97.1,77.1,,ok,97.4
+FFXIV Dawntrail,1080p/Maximum,fps,EVGA RTX 3060 XC Black,1H26,90.2,72.0,,ok,90.0
+FFXIV Dawntrail,1080p/Maximum,fps,Steam Machine 2x16GB RAM,1H26,87.1,66.2,,ok,86.9
+FFXIV Dawntrail,1080p/Maximum,fps,Steam Machine,1H26,86.3,66.0,,ok,86.0
+FFXIV Dawntrail,1080p/Maximum,fps,XFX RX 6600 Core,1H26,85.5,68.3,,ok,85.6
+FFXIV Dawntrail,1080p/Maximum,fps,MSI RX 5700 Evoke GP OC,1H26,85.0,66.8,,ok,85.2
+FFXIV Dawntrail,1080p/Maximum,fps,EVGA RTX 2060 KO,1H26,81.5,64.8,,ok,81.7
+FFXIV Dawntrail,1080p/Maximum,fps,EVGA RTX 3050 XC Black,1H26,65.4,52.4,,ok,65.5
+FFXIV Dawntrail,1440p/Maximum,fps,NVIDIA RTX 5090 FE,1H26,310.8,193.2,,avg from crop OCR only,310.3
+FFXIV Dawntrail,1440p/Maximum,fps,NVIDIA RTX 4090 Cybertank,1H26,274.6,177.5,,avg from crop OCR only,274.3
+FFXIV Dawntrail,1440p/Maximum,fps,NVIDIA RTX 5080 FE,1H26,211.3,142.3,,ok,210.7
+FFXIV Dawntrail,1440p/Maximum,fps,NVIDIA RTX 4080 Super FE,1H26,203.1,140.2,,ok,202.8
+FFXIV Dawntrail,1440p/Maximum,fps,NVIDIA RTX 4080 FE,1H26,195.9,136.0,,ok,195.5
+FFXIV Dawntrail,1440p/Maximum,fps,ASUS RTX 5070 Ti Prime,1H26,188.8,132.9,,ok,188.3
+FFXIV Dawntrail,1440p/Maximum,fps,PowerColor RX 7900 XT Hellhound,1H26,171.3,126.7,,ok,170.8
+FFXIV Dawntrail,1440p/Maximum,fps,ASUS RTX 4070 Ti Super TUF,1H26,168.5,122.4,,ok,168.2
+FFXIV Dawntrail,1440p/Maximum,fps,Sapphire RX 9070 XT Pulse,1H26,167.5,124.8,,ok,166.9
+FFXIV Dawntrail,1440p/Maximum,fps,EVGA RTX 3090 Ti FTW3 Ultra,1H26,155.5,115.2,,ok,155.0
+FFXIV Dawntrail,1440p/Maximum,fps,Sapphire RX 9070 Pulse,1H26,153.1,117.5,,ok,152.7
+FFXIV Dawntrail,1440p/Maximum,fps,NVIDIA RTX 5070 FE,1H26,151.8,113.5,,ok,151.4
+FFXIV Dawntrail,1440p/Maximum,fps,Sapphire RX 6950 XT Nitro,1H26,149.7,113.9,,ok,149.1
+FFXIV Dawntrail,1440p/Maximum,fps,ASUS RTX 4070 Ti TUF,1H26,149.3,111.9,,ok,148.7
+FFXIV Dawntrail,1440p/Maximum,fps,Gigabyte Aorus RTX 3090 Master,1H26,139.7,106.4,,ok,139.2
+FFXIV Dawntrail,1440p/Maximum,fps,AMD RX 6900 XT Ref,1H26,137.6,106.8,,ok,137.2
+FFXIV Dawntrail,1440p/Maximum,fps,Sapphire RX 6800 XT Nitro,1H26,132.4,104.3,,ok,131.9
+FFXIV Dawntrail,1440p/Maximum,fps,EVGA RTX 3080 FTW3 Ultra,1H26,129.0,101.5,,ok,128.6
+FFXIV Dawntrail,1440p/Maximum,fps,AMD RX 7800 XT Ref,1H26,121.5,97.8,,ok,121.0
+FFXIV Dawntrail,1440p/Maximum,fps,Intel Arc Pro B70,1H26,120.7,93.2,,ok,120.4
+FFXIV Dawntrail,1440p/Maximum,fps,Yeston RX 9070 GRE,1H26,119.5,98.1,,ok,119.0
+FFXIV Dawntrail,1440p/Maximum,fps,NVIDIA RTX 4070 FE,1H26,116.8,93.8,,ok,116.4
+FFXIV Dawntrail,1440p/Maximum,fps,AMD RX 6800 Ref,1H26,108.4,88.1,,ok,107.8
+FFXIV Dawntrail,1440p/Maximum,fps,NVIDIA RTX 3070 Ti FE,1H26,107.9,87.4,,ok,107.2
+FFXIV Dawntrail,1440p/Maximum,fps,PNY RTX 5060 Ti,1H26,102.5,85.2,,ok,101.9
+FFXIV Dawntrail,1440p/Maximum,fps,EVGA RTX 2080 Ti XC Ultra,1H26,100.1,80.4,,ok,99.6
+FFXIV Dawntrail,1440p/Maximum,fps,XFX RX 7700 XT Black,1H26,98.3,82.1,,ok,97.6
+FFXIV Dawntrail,1440p/Maximum,fps,Colorful RTX 3070 BiliBili,1H26,96.8,79.3,,ok,96.3
+FFXIV Dawntrail,1440p/Maximum,fps,Intel Arc B580 Ref,1H26,87.3,72.1,,ok,86.7
+FFXIV Dawntrail,1440p/Maximum,fps,Gigabyte RTX 5060 Eagle OC,1H26,87.3,72.3,,ok,86.7
+FFXIV Dawntrail,1440p/Maximum,fps,XFX RX 6700 XT MERC Black,1H26,86.4,71.1,,ok,85.7
+FFXIV Dawntrail,1440p/Maximum,fps,Sapphire RX 9060 XT Pulse,1H26,84.9,71.2,,ok,84.4
+FFXIV Dawntrail,1440p/Maximum,fps,EVGA RTX 2080 XC Ultra,1H26,79.9,65.1,,ok,79.5
+FFXIV Dawntrail,1440p/Maximum,fps,Acer Arc A770 BiFrost,1H26,78.7,65.2,,ok,78.2
+FFXIV Dawntrail,1440p/Maximum,fps,EVGA RTX 2070 Super XC Ultra,1H26,76.9,62.9,,ok,76.5
+FFXIV Dawntrail,1440p/Maximum,fps,Sparkle Arc B570 Guardian,1H26,75.6,65.2,,ok,75.2
+FFXIV Dawntrail,1440p/Maximum,fps,ASUS RTX 4060 Dual,1H26,72.3,59.2,,ok,71.6
+FFXIV Dawntrail,1440p/Maximum,fps,Intel Arc A750 Ref,1H26,71.2,56.2,,ok,70.6
+FFXIV Dawntrail,1440p/Maximum,fps,EVGA RTX 2070 XC Ultra,1H26,67.0,54.4,,ok,66.3
+FFXIV Dawntrail,1440p/Maximum,fps,Gigabyte RTX 5050 Gaming OC,1H26,66.6,55.3,,ok,66.0
+FFXIV Dawntrail,1440p/Maximum,fps,Sapphire RX 7600 XT Pulse,1H26,66.6,55.6,,ok,66.0
+FFXIV Dawntrail,1440p/Maximum,fps,AMD RX 7600 Ref,1H26,65.5,54.5,,ok,65.0
+FFXIV Dawntrail,1440p/Maximum,fps,ASUS RX 7650 GRE ATS,1H26,65.0,53.9,,ok,64.3
+FFXIV Dawntrail,1440p/Maximum,fps,Sapphire RX 5700 XT Nitro,1H26,64.5,52.3,,ok,64.0
+FFXIV Dawntrail,1440p/Maximum,fps,EVGA RTX 3060 XC Black,1H26,62.3,51.6,,ok,61.7
+FFXIV Dawntrail,1440p/Maximum,fps,MSI RX 5700 Evoke GP OC,1H26,56.6,45.5,,ok,56.1
+FFXIV Dawntrail,1440p/Maximum,fps,EVGA RTX 2060 KO,1H26,55.1,44.4,,ok,54.8
+FFXIV Dawntrail,1440p/Maximum,fps,EVGA RTX 3050 XC Black,1H26,44.4,35.9,,ok,43.9
+FFXIV Dawntrail,4K/Maximum,fps,NVIDIA RTX 5090 FE,1H26,179.4,128.8,,ok,179.2
+FFXIV Dawntrail,4K/Maximum,fps,NVIDIA RTX 4090 Cybertank,1H26,139.4,108.1,,ok,139.0
+FFXIV Dawntrail,4K/Maximum,fps,NVIDIA RTX 5080 FE,1H26,110.7,92.1,,ok,110.3
+FFXIV Dawntrail,4K/Maximum,fps,Sapphire RX 7900 XTX Nitro,1H26,104.4,88.3,,ok,104.1
+FFXIV Dawntrail,4K/Maximum,fps,NVIDIA RTX 4080 Super FE,1H26,100.0,84.4,,ok,99.8
+FFXIV Dawntrail,4K/Maximum,fps,ASUS RTX 5070 Ti Prime,1H26,97.1,82.6,,ok,96.7
+FFXIV Dawntrail,4K/Maximum,fps,NVIDIA RTX 4080 FE,1H26,96.1,81.5,,ok,95.7
+FFXIV Dawntrail,4K/Maximum,fps,EVGA RTX 3090 Ti FTW3 Ultra,1H26,87.7,73.3,,ok,87.3
+FFXIV Dawntrail,4K/Maximum,fps,ASUS RTX 4070 Ti Super TUF,1H26,85.1,71.4,,ok,84.7
+FFXIV Dawntrail,4K/Maximum,fps,Sapphire RX 9070 XT Pulse,1H26,82.4,70.3,,ok,82.0
+FFXIV Dawntrail,4K/Maximum,fps,PowerColor RX 7900 XT Hellhound,1H26,82.3,68.9,,ok,82.0
+FFXIV Dawntrail,4K/Maximum,fps,Gigabyte Aorus RTX 3090 Master,1H26,77.4,64.6,,ok,76.9
+FFXIV Dawntrail,4K/Maximum,fps,NVIDIA RTX 5070 FE,1H26,77.2,66.0,,ok,76.9
+FFXIV Dawntrail,4K/Maximum,fps,Sapphire RX 9070 Pulse,1H26,76.9,64.7,,ok,76.5
+FFXIV Dawntrail,4K/Maximum,fps,Sapphire RX 6950 XT Nitro,1H26,73.0,61.4,,ok,72.6
+FFXIV Dawntrail,4K/Maximum,fps,ASUS RTX 4070 Ti TUF,1H26,72.4,61.7,,ok,72.0
+FFXIV Dawntrail,4K/Maximum,fps,EVGA RTX 3080 FTW3 Ultra,1H26,71.2,60.0,,ok,70.8
+FFXIV Dawntrail,4K/Maximum,fps,AMD RX 6900 XT Ref,1H26,66.9,56.8,,ok,66.5
+FFXIV Dawntrail,4K/Maximum,fps,Intel Arc Pro B70,1H26,65.3,57.0,,ok,64.9
+FFXIV Dawntrail,4K/Maximum,fps,Sapphire RX 6800 XT Nitro,1H26,64.4,54.3,,ok,63.9
+FFXIV Dawntrail,4K/Maximum,fps,NVIDIA RTX 4070 FE,1H26,59.4,49.2,,ok,58.9
+FFXIV Dawntrail,4K/Maximum,fps,NVIDIA RTX 3070 Ti FE,1H26,58.6,48.9,,ok,58.1
+FFXIV Dawntrail,4K/Maximum,fps,AMD RX 7800 XT Ref,1H26,57.7,48.4,,ok,57.3
+FFXIV Dawntrail,4K/Maximum,fps,Yeston RX 9070 GRE,1H26,56.2,48.4,,ok,55.7
+FFXIV Dawntrail,4K/Maximum,fps,EVGA RTX 2080 Ti XC Ultra,1H26,53.7,43.0,,ok,53.2
+FFXIV Dawntrail,4K/Maximum,fps,AMD RX 6800 Ref,1H26,53.4,45.1,,ok,52.8
+FFXIV Dawntrail,4K/Maximum,fps,PNY RTX 5060 Ti,1H26,53.0,44.9,,ok,52.6
+FFXIV Dawntrail,4K/Maximum,fps,Colorful RTX 3070 BiliBili,1H26,52.1,43.9,,ok,51.6
+FFXIV Dawntrail,4K/Maximum,fps,Intel Arc B580 Ref,1H26,47.8,42.2,,ok,47.3
+FFXIV Dawntrail,4K/Maximum,fps,Gigabyte RTX 5060 Eagle OC,1H26,45.9,39.2,,ok,45.5
+FFXIV Dawntrail,4K/Maximum,fps,XFX RX 7700 XT Black,1H26,44.9,38.2,,ok,44.4
+FFXIV Dawntrail,4K/Maximum,fps,EVGA RTX 2080 XC Ultra,1H26,41.4,33.0,,ok,41.0
+FFXIV Dawntrail,4K/Maximum,fps,Sparkle Arc B570 Guardian,1H26,40.9,36.1,,ok,40.4
+FFXIV Dawntrail,4K/Maximum,fps,Sapphire RX 9060 XT Pulse,1H26,40.9,35.3,,ok,40.4
+FFXIV Dawntrail,4K/Maximum,fps,XFX RX 6700 XT MERC Black,1H26,40.9,34.8,,ok,40.4
+FFXIV Dawntrail,4K/Maximum,fps,Acer Arc A770 BiFrost,1H26,40.3,32.8,,ok,39.7
+FFXIV Dawntrail,4K/Maximum,fps,EVGA RTX 2070 Super XC Ultra,1H26,39.9,32.4,,ok,39.3
+FFXIV Dawntrail,4K/Maximum,fps,ASUS RTX 4060 Dual,1H26,36.8,30.8,,ok,36.3
+FFXIV Dawntrail,4K/Maximum,fps,Intel Arc A750 Ref,1H26,36.5,28.3,,ok,35.9
+FFXIV Dawntrail,4K/Maximum,fps,EVGA RTX 2070 XC Ultra,1H26,35.6,28.9,,ok,35.0
+FFXIV Dawntrail,4K/Maximum,fps,Gigabyte RTX 5050 Gaming OC,1H26,34.5,29.5,,ok,33.9
+FFXIV Dawntrail,4K/Maximum,fps,EVGA RTX 3060 XC Black,1H26,33.0,,,lows: verified 0 of 1,32.6
+FFXIV Dawntrail,4K/Maximum,fps,Sapphire RX 5700 XT Nitro,1H26,32.8,26.6,,ok,32.2
+FFXIV Dawntrail,4K/Maximum,fps,Sapphire RX 7600 XT Pulse,1H26,31.8,,,lows: verified 0 of 1,31.4
+FFXIV Dawntrail,4K/Maximum,fps,AMD RX 7600 Ref,1H26,31.4,,,lows: verified 0 of 1,31.0
+FFXIV Dawntrail,4K/Maximum,fps,ASUS RX 7650 GRE ATS,1H26,31.1,26.6,,ok,30.5
+FFXIV Dawntrail,4K/Maximum,fps,MSI RX 5700 Evoke GP OC,1H26,29.1,23.6,,ok,28.5
+FFXIV Dawntrail,4K/Maximum,fps,EVGA RTX 2060 KO,1H26,28.0,22.6,,ok,27.5
+FFXIV Dawntrail,4K/Maximum,fps,EVGA RTX 3050 XC Black,1H26,22.9,19.3,,ok,22.4
+Kingdom Come: Deliverance II,1080p/Ultra,fps,NVIDIA RTX 4090 Cybertank,1H26,171.3,,,lows: verified 1 of 2,169.7
+Kingdom Come: Deliverance II,1080p/Ultra,fps,NVIDIA RTX 5080 FE,1H26,162.4,,,lows: verified 1 of 2,160.9
+Kingdom Come: Deliverance II,1080p/Ultra,fps,NVIDIA RTX 4080 Super FE,1H26,148.5,,,lows: verified 1 of 2,147.2
+Kingdom Come: Deliverance II,1080p/Ultra,fps,ASUS RTX 5070 Ti Prime,1H26,142.6,,,lows: verified 1 of 2,141.6
+Kingdom Come: Deliverance II,1080p/Ultra,fps,ASUS RTX 4070 Ti Super TUF,1H26,130.4,,,lows: verified 1 of 2,129.1
+Kingdom Come: Deliverance II,1080p/Ultra,fps,Sapphire RX 9070 XT Pulse,1H26,122.9,,,lows: verified 0 of 2,122.1
+Kingdom Come: Deliverance II,1080p/Ultra,fps,NVIDIA RTX 5070 FE,1H26,119.7,,,lows: verified 1 of 2,117.8
+Kingdom Come: Deliverance II,1080p/Ultra,fps,EVGA RTX 3090 Ti FTW3 Ultra,1H26,118.7,,,lows: verified 1 of 2,117.6
+Kingdom Come: Deliverance II,1080p/Ultra,fps,PowerColor RX 7900 XT Hellhound,1H26,118.3,,,lows: verified 1 of 2,117.2
+Kingdom Come: Deliverance II,1080p/Ultra,fps,Sapphire RX 9070 Pulse,1H26,113.3,,,lows: verified 1 of 2,112.2
+Kingdom Come: Deliverance II,1080p/Ultra,fps,Yeston RX 9070 GRE,1H26,102.5,,,lows: verified 1 of 2,101.8
+Kingdom Come: Deliverance II,1080p/Ultra,fps,EVGA RTX 3080 FTW3 Ultra,1H26,98.5,,,lows: verified 1 of 2,97.8
+Kingdom Come: Deliverance II,1080p/Ultra,fps,PNY RTX 5060 Ti,1H26,89.0,,,lows: verified 1 of 2,88.0
+Kingdom Come: Deliverance II,1080p/Ultra,fps,Sapphire RX 6800 XT Nitro,1H26,87.4,,,lows: verified 1 of 2,86.6
+Kingdom Come: Deliverance II,1080p/Ultra,fps,Sapphire RX 9060 XT Pulse,1H26,80.6,,,lows: verified 1 of 2,80.1
+Kingdom Come: Deliverance II,1080p/Ultra,fps,Intel Arc Pro B70,1H26,79.8,,,lows: verified 1 of 2,78.9
+Kingdom Come: Deliverance II,1080p/Ultra,fps,DIY Steam Machine 9060 XT,,74.3,,,lows: verified 1 of 2,73.5
+Kingdom Come: Deliverance II,1080p/Ultra,fps,Gigabyte RTX 5060 Eagle OC,1H26,73.8,,,lows: verified 1 of 2,73.1
+Kingdom Come: Deliverance II,1080p/Ultra,fps,Intel Arc B580 Ref,1H26,61.7,,,lows: verified 1 of 2,61.3
+Kingdom Come: Deliverance II,1080p/Ultra,fps,Sapphire RX 7600 XT Pulse,1H26,61.1,,,lows: verified 1 of 2,60.4
+Kingdom Come: Deliverance II,1080p/Ultra,fps,AMD RX 7600 Ref,1H26,58.9,,,lows: verified 1 of 2,58.4
+Kingdom Come: Deliverance II,1080p/Ultra,fps,DIY Steam Machine,1H26,57.5,,,lows: verified 1 of 2,56.8
+Kingdom Come: Deliverance II,1080p/Ultra,fps,Sparkle Arc B570 Guardian,1H26,53.8,,,lows: verified 1 of 2,53.1
+Kingdom Come: Deliverance II,1080p/Ultra,fps,Steam Machine 2x16GB RAM,1H26,50.0,,,lows: verified 1 of 2,49.7
+Kingdom Come: Deliverance II,1080p/Ultra,fps,Steam Machine,1H26,49.7,,,lows: verified 1 of 2,49.4
+Kingdom Come: Deliverance II,1080p/Ultra,fps,XFX RX 6600 Core,1H26,45.3,,,lows: verified 0 of 2,45.1
+Kingdom Come: Deliverance II,1440p/Ultra,fps,NVIDIA RTX 4090 Cybertank,1H26,133.6,,,lows: verified 1 of 2,133.0
+Kingdom Come: Deliverance II,1440p/Ultra,fps,NVIDIA RTX 5080 FE,1H26,123.9,,,lows: verified 1 of 2,123.2
+Kingdom Come: Deliverance II,1440p/Ultra,fps,NVIDIA RTX 4080 Super FE,1H26,111.4,,,lows: verified 1 of 2,110.9
+Kingdom Come: Deliverance II,1440p/Ultra,fps,ASUS RTX 5070 Ti Prime,1H26,106.2,,,lows: verified 1 of 2,105.7
+Kingdom Come: Deliverance II,1440p/Ultra,fps,ASUS RTX 4070 Ti Super TUF,1H26,94.7,,,lows: verified 1 of 2,94.3
+Kingdom Come: Deliverance II,1440p/Ultra,fps,Sapphire RX 9070 XT Pulse,1H26,93.2,,,lows: verified 1 of 2,92.6
+Kingdom Come: Deliverance II,1440p/Ultra,fps,EVGA RTX 3090 Ti FTW3 Ultra,1H26,90.7,,,lows: verified 0 of 2,90.2
+Kingdom Come: Deliverance II,1440p/Ultra,fps,PowerColor RX 7900 XT Hellhound,1H26,88.0,,,lows: verified 1 of 2,87.5
+Kingdom Come: Deliverance II,1440p/Ultra,fps,NVIDIA RTX 5070 FE,1H26,87.4,,,lows: verified 1 of 2,86.9
+Kingdom Come: Deliverance II,1440p/Ultra,fps,Sapphire RX 9070 Pulse,1H26,84.2,,,lows: verified 1 of 2,83.6
+Kingdom Come: Deliverance II,1440p/Ultra,fps,Yeston RX 9070 GRE,1H26,74.4,,,avg from page OCR only; lows: verified 1 of 2,73.8
+Kingdom Come: Deliverance II,1440p/Ultra,fps,EVGA RTX 3080 FTW3 Ultra,1H26,73.3,,,lows: verified 1 of 2,72.7
+Kingdom Come: Deliverance II,1440p/Ultra,fps,Sapphire RX 6800 XT Nitro,1H26,64.9,,,lows: verified 1 of 2,64.6
+Kingdom Come: Deliverance II,1440p/Ultra,fps,PNY RTX 5060 Ti,1H26,63.4,,,lows: verified 1 of 2,62.9
+Kingdom Come: Deliverance II,1440p/Ultra,fps,Intel Arc Pro B70,1H26,59.7,,,lows: verified 1 of 2,59.3
+Kingdom Come: Deliverance II,1440p/Ultra,fps,Sapphire RX 9060 XT Pulse,1H26,57.2,,,lows: verified 1 of 2,56.8
+Kingdom Come: Deliverance II,1440p/Ultra,fps,Gigabyte RTX 5060 Eagle OC,1H26,52.8,,,lows: verified 0 of 2,52.2
+Kingdom Come: Deliverance II,1440p/Ultra,fps,Intel Arc B580 Ref,1H26,47.3,,,lows: verified 0 of 2,47.1
+Kingdom Come: Deliverance II,1440p/Ultra,fps,Sparkle Arc B570 Guardian,1H26,40.7,,,lows: verified 1 of 2,40.3
+Kingdom Come: Deliverance II,4K/Ultra,fps,NVIDIA RTX 4090 Cybertank,1H26,78.9,,,lows: verified 1 of 2,78.8
+Kingdom Come: Deliverance II,4K/Ultra,fps,NVIDIA RTX 5080 FE,1H26,71.9,,,lows: verified 1 of 2,71.7
+Kingdom Come: Deliverance II,4K/Ultra,fps,NVIDIA RTX 4080 Super FE,1H26,61.7,,,lows: verified 1 of 2,61.6
+Kingdom Come: Deliverance II,4K/Ultra,fps,ASUS RTX 5070 Ti Prime,1H26,60.4,,,lows: verified 1 of 2,60.2
+Kingdom Come: Deliverance II,4K/Ultra,fps,Sapphire RX 9070 XT Pulse,1H26,54.3,,,lows: verified 0 of 2,54.2
+Kingdom Come: Deliverance II,4K/Ultra,fps,EVGA RTX 3090 Ti FTW3 Ultra,1H26,52.9,,,lows: verified 1 of 2,52.8
+Kingdom Come: Deliverance II,4K/Ultra,fps,ASUS RTX 4070 Ti Super TUF,1H26,51.6,,,lows: verified 1 of 2,51.4
+Kingdom Come: Deliverance II,4K/Ultra,fps,Sapphire RX 9070 Pulse,1H26,49.1,,,lows: verified 0 of 2,49.0
+Kingdom Come: Deliverance II,4K/Ultra,fps,PowerColor RX 7900 XT Hellhound,1H26,48.9,,,lows: verified 0 of 2,48.7
+Kingdom Come: Deliverance II,4K/Ultra,fps,NVIDIA RTX 5070 FE,1H26,47.9,42.5,41.0,ok,47.9
+Kingdom Come: Deliverance II,4K/Ultra,fps,EVGA RTX 3080 FTW3 Ultra,1H26,41.4,,,lows: verified 1 of 2,41.3
+Kingdom Come: Deliverance II,4K/Ultra,fps,Yeston RX 9070 GRE,1H26,41.1,,,lows: verified 1 of 2,41.0
+Kingdom Come: Deliverance II,4K/Ultra,fps,Intel Arc Pro B70,1H26,37.6,,,lows: verified 0 of 2,37.5
+Kingdom Come: Deliverance II,4K/Ultra,fps,Sapphire RX 6800 XT Nitro,1H26,36.2,,,lows: verified 0 of 2,36.1
+Kingdom Come: Deliverance II,4K/Ultra,fps,PNY RTX 5060 Ti,1H26,34.5,,,lows: verified 0 of 2,34.2
+Kingdom Come: Deliverance II,4K/Ultra,fps,Sapphire RX 9060 XT Pulse,1H26,30.9,,,lows: verified 1 of 2,30.1
+Kingdom Come: Deliverance II,4K/Ultra,fps,Intel Arc B580 Ref,1H26,28.5,,,lows: verified 0 of 2,28.3
+Kingdom Come: Deliverance II,4K/Ultra,fps,Sparkle Arc B570 Guardian,1H26,24.4,,,avg from crop OCR only; lows: verified 0 of 2,23.9
+Kingdom Come: Deliverance II,4K/Ultra,fps,Gigabyte RTX 5060 Eagle OC,1H26,19.4,,,lows: verified 1 of 2,19.1
+Starfield,1080p/Ultra,fps,NVIDIA RTX 5090 FE,1H26,151.4,,,lows: verified 1 of 2,151.2
+Starfield,1080p/Ultra,fps,NVIDIA RTX 4090 Cybertank,1H26,130.9,,,lows: verified 1 of 2,130.7
+Starfield,1080p/Ultra,fps,Sapphire RX 7900 XTX Nitro,1H26,128.7,,,lows: verified 1 of 2,128.3
+Starfield,1080p/Ultra,fps,Sapphire RX 9070 XT Pulse,1H26,124.1,,,lows: verified 1 of 2,123.8
+Starfield,1080p/Ultra,fps,NVIDIA RTX 4080 Super FE,1H26,121.1,,,lows: verified 1 of 2,120.9
+Starfield,1080p/Ultra,fps,NVIDIA RTX 4080 FE,1H26,119.2,,,lows: verified 1 of 2,118.9
+Starfield,1080p/Ultra,fps,ASUS RTX 5070 Ti Prime,1H26,115.5,,,lows: verified 1 of 2,115.3
+Starfield,1080p/Ultra,fps,Sapphire RX 9070 Pulse,1H26,115.4,,,lows: verified 1 of 2,115.1
+Starfield,1080p/Ultra,fps,PowerColor RX 7900 XT Hellhound,1H26,114.8,,,lows: verified 1 of 2,114.6
+Starfield,1080p/Ultra,fps,ASUS RTX 4070 Ti Super TUF,1H26,109.1,,,lows: verified 1 of 2,109.1
+Starfield,1080p/Ultra,fps,ASUS RTX 4070 Ti TUF,1H26,103.7,,,lows: verified 1 of 2,103.5
+Starfield,1080p/Ultra,fps,Sapphire RX 6950 XT Nitro,1H26,96.5,,,lows: verified 1 of 2,96.3
+Starfield,1080p/Ultra,fps,Yeston RX 9070 GRE,1H26,95.3,,,lows: verified 1 of 2,95.1
+Starfield,1080p/Ultra,fps,NVIDIA RTX 5070 FE,1H26,94.1,,,lows: verified 1 of 2,93.9
+Starfield,1080p/Ultra,fps,EVGA RTX 3090 Ti FTW3 Ultra,1H26,93.9,,,lows: verified 1 of 2,93.7
+Starfield,1080p/Ultra,fps,AMD RX 6900 XT Ref,1H26,89.9,,,lows: verified 1 of 2,89.6
+Starfield,1080p/Ultra,fps,AMD RX 7800 XT Ref,1H26,88.7,,,lows: verified 1 of 2,88.4
+Starfield,1080p/Ultra,fps,NVIDIA RTX 4070 FE,1H26,86.9,,,lows: verified 1 of 2,86.7
+Starfield,1080p/Ultra,fps,Gigabyte Aorus RTX 3090 Master,1H26,86.1,,,lows: verified 1 of 2,85.7
+Starfield,1080p/Ultra,fps,Sapphire RX 6800 XT Nitro,1H26,83.9,,,lows: verified 1 of 2,83.6
+Starfield,1080p/Ultra,fps,EVGA RTX 3080 FTW3 Ultra,1H26,81.8,,,lows: verified 1 of 2,81.4
+Starfield,1080p/Ultra,fps,Sapphire RX 9060 XT Pulse,1H26,77.7,,,lows: verified 1 of 2,77.3
+Starfield,1080p/Ultra,fps,PNY RTX 5060 Ti,1H26,74.1,,,lows: verified 1 of 2,73.7
+Starfield,1080p/Ultra,fps,Intel Arc Pro B70,1H26,73.3,,,lows: verified 1 of 2,73.0
+Starfield,1080p/Ultra,fps,AMD RX 6800 Ref,1H26,71.3,,,lows: verified 1 of 2,71.1
+Starfield,1080p/Ultra,fps,NVIDIA RTX 3070 Ti FE,1H26,68.7,,,lows: verified 1 of 2,68.4
+Starfield,1080p/Ultra,fps,XFX RX 7700 XT Black,1H26,66.4,,,lows: verified 1 of 2,66.0
+Starfield,1080p/Ultra,fps,Colorful RTX 3070 BiliBili,1H26,65.7,,,lows: verified 1 of 2,65.5
+Starfield,1080p/Ultra,fps,DIY Steam Machine 9060 XT,,65.4,32.8,14.2,ok,65.0
+Starfield,1080p/Ultra,fps,Gigabyte RTX 5060 Eagle OC,1H26,63.8,,,lows: verified 1 of 2,63.6
+Starfield,1080p/Ultra,fps,Intel Arc B580 Ref,1H26,57.0,,,lows: verified 1 of 2,56.6
+Starfield,1080p/Ultra,fps,Sapphire RX 7600 XT Pulse,1H26,56.4,,,lows: verified 1 of 2,56.1
+Starfield,1080p/Ultra,fps,EVGA RTX 2080 Ti XC Ultra,1H26,56.2,,,lows: verified 1 of 2,55.9
+Starfield,1080p/Ultra,fps,ASUS RTX 4060 Dual,1H26,55.2,,,lows: verified 1 of 2,54.9
+Starfield,1080p/Ultra,fps,XFX RX 6700 XT MERC Black,1H26,55.2,,,lows: verified 1 of 2,54.9
+Starfield,1080p/Ultra,fps,Sparkle Arc B570 Guardian,1H26,51.3,,,lows: verified 0 of 2,51.1
+Starfield,1080p/Ultra,fps,ASUS RX 7650 GRE ATS,1H26,50.8,,,lows: verified 1 of 2,50.6
+Starfield,1080p/Ultra,fps,AMD RX 7600 Ref,1H26,49.8,,,lows: verified 1 of 2,49.6
+Starfield,1080p/Ultra,fps,Gigabyte RTX 5050 Gaming OC,1H26,49.6,,,lows: verified 1 of 2,49.4
+Starfield,1080p/Ultra,fps,EVGA RTX 2080 XC Ultra,1H26,47.4,,,lows: verified 1 of 2,47.0
+Starfield,1080p/Ultra,fps,DIY Steam Machine,1H26,46.8,,,lows: verified 1 of 2,46.5
+Starfield,1080p/Ultra,fps,Sapphire RX 5700 XT Nitro,1H26,45.9,,,lows: verified 0 of 2,45.5
+Starfield,1080p/Ultra,fps,EVGA RTX 3060 XC Black,1H26,45.2,,,lows: verified 1 of 2,44.8
+Starfield,1080p/Ultra,fps,Steam Machine 2x16GB RAM,1H26,42.9,,,lows: verified 0 of 2,42.7
+Starfield,1080p/Ultra,fps,Acer Arc A770 BiFrost,1H26,42.6,,,lows: verified 1 of 2,42.2
+Starfield,1080p/Ultra,fps,EVGA RTX 2070 Super XC Ultra,1H26,42.1,,,lows: verified 1 of 2,41.7
+Starfield,1080p/Ultra,fps,Steam Machine,1H26,41.4,,,lows: verified 0 of 2,41.2
+Starfield,1080p/Ultra,fps,EVGA RTX 2070 XC Ultra,1H26,40.5,,,lows: verified 1 of 2,40.2
+Starfield,1080p/Ultra,fps,MSI RX 5700 Evoke GP OC,1H26,39.6,,,lows: verified 1 of 2,39.3
+Starfield,1080p/Ultra,fps,Intel Arc A750 Ref,1H26,38.5,,,lows: verified 0 of 2,38.1
+Starfield,1080p/Ultra,fps,XFX RX 6600 Core,1H26,38.3,31.6,26.5,ok,38.1
+Starfield,1080p/Ultra,fps,EVGA RTX 2060 KO,1H26,35.6,,,lows: verified 1 of 2,35.2
+Starfield,1080p/Ultra,fps,EVGA RTX 3050 XC Black,1H26,33.9,,,lows: verified 1 of 2,33.5
+Starfield,1440p/Ultra,fps,NVIDIA RTX 5090 FE,1H26,133.8,,,lows: verified 1 of 2,133.2
+Starfield,1440p/Ultra,fps,NVIDIA RTX 4090 Cybertank,1H26,114.0,,,lows: verified 1 of 2,113.5
+Starfield,1440p/Ultra,fps,Sapphire RX 7900 XTX Nitro,1H26,110.3,,,lows: verified 1 of 2,109.7
+Starfield,1440p/Ultra,fps,Sapphire RX 9070 XT Pulse,1H26,103.6,,,lows: verified 1 of 2,103.0
+Starfield,1440p/Ultra,fps,NVIDIA RTX 4080 Super FE,1H26,101.3,,,lows: verified 1 of 2,100.8
+Starfield,1440p/Ultra,fps,NVIDIA RTX 5080 FE,1H26,101.0,,,lows: verified 1 of 2,100.3
+Starfield,1440p/Ultra,fps,NVIDIA RTX 4080 FE,1H26,99.3,,,lows: verified 1 of 2,98.8
+Starfield,1440p/Ultra,fps,PowerColor RX 7900 XT Hellhound,1H26,94.6,,,lows: verified 1 of 2,94.1
+Starfield,1440p/Ultra,fps,Sapphire RX 9070 Pulse,1H26,93.9,,,lows: verified 1 of 2,93.3
+Starfield,1440p/Ultra,fps,ASUS RTX 5070 Ti Prime,1H26,92.9,,,lows: verified 1 of 2,92.3
+Starfield,1440p/Ultra,fps,ASUS RTX 4070 Ti Super TUF,1H26,90.4,,,lows: verified 1 of 2,89.8
+Starfield,1440p/Ultra,fps,ASUS RTX 4070 TI TUF,1H26,85.1,,,lows: verified 1 of 2,84.5
+Starfield,1440p/Ultra,fps,EVGA RTX 3090 Ti FTW3 Ultra,1H26,79.0,,,lows: verified 1 of 2,78.4
+Starfield,1440p/Ultra,fps,Yeston RX 9070 GRE,1H26,78.7,,,lows: verified 1 of 2,78.2
+Starfield,1440p/Ultra,fps,Sapphire RX 6950 XT Nitro,1H26,78.6,,,lows: verified 1 of 2,78.1
+Starfield,1440p/Ultra,fps,NVIDIA RTX 5070 FE,1H26,77.4,,,lows: verified 1 of 2,76.8
+Starfield,1440p/Ultra,fps,AMD RX 6900 XT Ref,1H26,73.2,,,lows: verified 1 of 2,72.8
+Starfield,1440p/Ultra,fps,AMD RX 7800 XT Ref,1H26,71.8,,,lows: verified 1 of 2,71.4
+Starfield,1440p/Ultra,fps,Gigabyte Aorus RTX 3090 Master,1H26,71.2,,,lows: verified 1 of 2,70.7
+Starfield,1440p/Ultra,fps,NVIDIA RTX 4070 FE,1H26,70.2,,,lows: verified 1 of 2,69.6
+Starfield,1440p/Ultra,fps,Sapphire RX 6800 XT Nitro,1H26,68.1,,,lows: verified 1 of 2,67.6
+Starfield,1440p/Ultra,fps,EVGA RTX 3080 FTW3 Ultra,1H26,67.5,,,lows: verified 1 of 2,67.0
+Starfield,1440p/Ultra,fps,Sapphire RX 9060 XT Pulse,1H26,62.0,,,lows: verified 1 of 2,61.5
+Starfield,1440p/Ultra,fps,PNY RTX 5060 TI,1H26,60.4,,,lows: verified 1 of 2,59.9
+Starfield,1440p/Ultra,fps,AMD RX 6800 Ref,1H26,58.0,,,lows: verified 1 of 2,57.4
+Starfield,1440p/Ultra,fps,Intel Arc Pro B70,1H26,57.6,,,lows: verified 1 of 2,57.1
+Starfield,1440p/Ultra,fps,NVIDIA RTX 3070 TI FE,1H26,55.6,,,lows: verified 1 of 2,55.1
+Starfield,1440p/Ultra,fps,XFX RX 7700 XT Black,1H26,55.4,,,lows: verified 1 of 2,54.9
+Starfield,1440p/Ultra,fps,Colorful RTX 3070 BiliBili,1H26,52.4,,,lows: verified 1 of 2,51.9
+Starfield,1440p/Ultra,fps,Gigabyte RTX 5060 Eagle OC,1H26,50.9,,,lows: verified 1 of 2,50.4
+Starfield,1440p/Ultra,fps,EVGA RTX 2080 TI XC Ultra,1H26,46.5,,,lows: verified 1 of 2,46.1
+Starfield,1440p/Ultra,fps,Intel Arc B580 Ref,1H26,45.7,,,lows: verified 1 of 2,45.2
+Starfield,1440p/Ultra,fps,XFX RX 6700 XT MERC Black,1H26,45.0,,,lows: verified 1 of 2,44.6
+Starfield,1440p/Ultra,fps,Sapphire RX 7600 XT Pulse,1H26,44.4,,,lows: verified 0 of 2,44.0
+Starfield,1440p/Ultra,fps,ASUS RTX 4060 Dual,1H26,43.1,,,lows: verified 1 of 2,42.5
+Starfield,1440p/Ultra,fps,Sparkle Arc B570 Guardian,1H26,40.5,,,lows: verified 1 of 2,40.0
+Starfield,1440p/Ultra,fps,ASUS RX 7650 GRE ATS,1H26,40.4,,,lows: verified 1 of 2,40.0
+Starfield,1440p/Ultra,fps,AMD RX 7600 Ref,1H26,40.1,,,lows: verified 1 of 2,39.7
+Starfield,1440p/Ultra,fps,Gigabyte RTX 5050 Gaming OC,1H26,38.9,,,lows: verified 1 of 2,38.5
+Starfield,1440p/Ultra,fps,EVGA RTX 2080 XC Ultra,1H26,38.6,,,lows: verified 1 of 2,38.2
+Starfield,1440p/Ultra,fps,Sapphire RX 5700 XT Nitro,1H26,37.2,,,lows: verified 1 of 2,36.8
+Starfield,1440p/Ultra,fps,EVGA RTX 3060 XC Black,1H26,35.3,,,lows: verified 1 of 2,34.9
+Starfield,1440p/Ultra,fps,Acer Arc A770 BiFrost,1H26,35.3,25.8,22.2,ok,34.9
+Starfield,1440p/Ultra,fps,EVGA RTX 2070 Super XC Ultra,1H26,34.8,,,lows: verified 0 of 2,34.4
+Starfield,1440p/Ultra,fps,EVGA RTX 2070 XC Ultra,1H26,32.5,,,lows: verified 1 of 2,32.1
+Starfield,1440p/Ultra,fps,MSI RX 5700 Evoke GP OC,1H26,31.7,26.9,23.4,ok,31.3
+Starfield,1440p/Ultra,fps,Intel Arc A750 Ref,1H26,31.6,24.4,23.6,ok,31.1
+Starfield,1440p/Ultra,fps,EVGA RTX 2060 KO,1H26,28.2,24.5,23.5,ok,27.7
+Starfield,1440p/Ultra,fps,EVGA RTX 3050 XC Black,1H26,26.4,,,lows: verified 0 of 2,26.0
+Starfield,4K/Ultra,fps,NVIDIA RTX 5090 FE,1H26,102.4,,,lows: verified 1 of 2,102.5
+Starfield,4K/Ultra,fps,NVIDIA RTX 4090 Cybertank,1H26,83.8,,,lows: verified 1 of 2,83.8
+Starfield,4K/Ultra,fps,Sapphire RX 7900 XTX Nitro,1H26,75.4,,,lows: verified 1 of 2,75.4
+Starfield,4K/Ultra,fps,NVIDIA RTX 5080 FE,1H26,71.3,,,lows: verified 1 of 2,71.3
+Starfield,4K/Ultra,fps,NVIDIA RTX 4080 Super FE,1H26,69.6,,,lows: verified 1 of 2,69.6
+Starfield,4K/Ultra,fps,Sapphire RX 9070 XT Pulse,1H26,69.2,,,lows: verified 1 of 2,69.2
+Starfield,4K/Ultra,fps,NVIDIA RTX 4080 FE,1H26,68.1,,,lows: verified 1 of 2,68.0
+Starfield,4K/Ultra,fps,ASUS RTX 5070 Ti Prime,1H26,63.8,51.1,38.6,ok,63.9
+Starfield,4K/Ultra,fps,PowerColor RX 7900 XT Hellhound,1H26,62.3,,,lows: verified 1 of 2,62.3
+Starfield,4K/Ultra,fps,Sapphire RX 9070 Pulse,1H26,62.1,,,lows: verified 1 of 2,62.1
+Starfield,4K/Ultra,fps,ASUS RTX 4070 Ti Super TUF,1H26,60.5,,,lows: verified 1 of 2,60.5
+Starfield,4K/Ultra,fps,ASUS RTX 4070 Ti TUF,1H26,56.3,,,lows: verified 1 of 2,56.2
+Starfield,4K/Ultra,fps,EVGA RTX 3090 TI FTW3 Ultra,1H26,54.5,,,lows: verified 1 of 2,54.5
+Starfield,4K/Ultra,fps,Yeston RX 9070 GRE,1H26,51.4,,,lows: verified 1 of 2,51.3
+Starfield,4K/Ultra,fps,NVIDIA RTX 5070 FE,1H26,51.0,,,lows: verified 1 of 2,50.9
+Starfield,4K/Ultra,fps,Sapphire RX 6950 XT Nitro,1H26,49.5,,,lows: verified 1 of 2,49.4
+Starfield,4K/Ultra,fps,Gigabyte Aorus RTX 3090 Master,1H26,47.7,39.9,33.0,ok,47.6
+Starfield,4K/Ultra,fps,AMD RX 7800 XT Ref,1H26,46.7,38.3,27.7,ok,46.6
+Starfield,4K/Ultra,fps,AMD RX 6900 XT Ref,1H26,45.8,,,lows: verified 1 of 2,45.7
+Starfield,4K/Ultra,fps,EVGA RTX 3080 FTW3 Ultra,1H26,45.5,,,lows: verified 1 of 2,45.5
+Starfield,4K/Ultra,fps,NVIDIA RTX 4070 FE,1H26,44.5,,,lows: verified 1 of 2,44.4
+Starfield,4K/Ultra,fps,Sapphire RX 6800 XT Nitro,1H26,43.7,,,lows: verified 1 of 2,43.6
+Starfield,4K/Ultra,fps,Sapphire RX 9060 XT Pulse,1H26,39.3,,,lows: verified 1 of 2,39.3
+Starfield,4K/Ultra,fps,PNY RTX 5060 Ti,1H26,39.0,,,lows: verified 1 of 2,39.0
+Starfield,4K/Ultra,fps,Intel Arc Pro B70,1H26,38.0,28.1,24.2,ok,37.9
+Starfield,4K/Ultra,fps,AMD RX 6800 Ref,1H26,37.0,,,lows: verified 1 of 2,37.0
+Starfield,4K/Ultra,fps,XFX RX 7700 XT Black,1H26,36.6,,,lows: verified 1 of 2,36.5
+Starfield,4K/Ultra,fps,Gigabyte RTX 5060 Eagle OC,1H26,32.6,,,lows: verified 1 of 2,32.5
+Starfield,4K/Ultra,fps,EVGA RTX 2080 TI XC Ultra,1H26,31.2,25.7,23.3,ok,31.1
+Starfield,4K/Ultra,fps,Intel Arc B580 Ref,1H26,29.6,,,lows: verified 1 of 2,29.5
+Starfield,4K/Ultra,fps,XFX RX 6700 XT MERC Black,1H26,28.4,,,lows: verified 0 of 2,28.4
+Starfield,4K/Ultra,fps,Sapphire RX 7600 XT Pulse,1H26,27.1,,,lows: verified 1 of 2,27.1
+Starfield,4K/Ultra,fps,Sparkle Arc B570 Guardian,1H26,26.0,,,lows: verified 0 of 2,25.9
+Starfield,4K/Ultra,fps,ASUS RTX 4060 Dual,1H26,26.0,,,lows: verified 0 of 2,25.9
+Starfield,4K/Ultra,fps,EVGA RTX 2080 XC Ultra,1H26,25.6,,,lows: verified 0 of 2,25.5
+Starfield,4K/Ultra,fps,ASUS RX 7650 GRE ATS,1H26,25.1,21.4,18.7,ok,25.0
+Starfield,4K/Ultra,fps,Gigabyte RTX 5050 Gaming OC,1H26,24.0,,,lows: verified 1 of 2,23.9
+Starfield,4K/Ultra,fps,EVGA RTX 2070 Super XC Ultra,1H26,23.0,,,lows: verified 1 of 2,22.9
+Starfield,4K/Ultra,fps,EVGA RTX 3060 XC Black,1H26,21.9,,,lows: verified 0 of 2,21.9
+TES IV: Oblivion Remastered,1080p/Ultra Raster/Low SoftwareRT,fps,NVIDIA RTX 4090 Cybertank,1H26,95.2,,,lows: verified 1 of 2,95.2
+TES IV: Oblivion Remastered,1080p/Ultra Raster/Low SoftwareRT,fps,NVIDIA RTX 5080 FE,1H26,91.3,,,lows: verified 1 of 2,91.2
+TES IV: Oblivion Remastered,1080p/Ultra Raster/Low SoftwareRT,fps,ASUS RTX 5070 TI Prime,1H26,81.2,,,lows: verified 1 of 2,81.2
+TES IV: Oblivion Remastered,1080p/Ultra Raster/Low SoftwareRT,fps,NVIDIA RTX 4080 Super FE,1H26,79.2,,,lows: verified 1 of 2,79.1
+TES IV: Oblivion Remastered,1080p/Ultra Raster/Low SoftwareRT,fps,Sapphire RX 9070 XT Pulse,1H26,78.0,,,lows: verified 1 of 2,77.8
+TES IV: Oblivion Remastered,1080p/Ultra Raster/Low SoftwareRT,fps,Sapphire RX 9070 Pulse,1H26,70.0,,,lows: verified 1 of 2,69.9
+TES IV: Oblivion Remastered,1080p/Ultra Raster/Low SoftwareRT,fps,ASUS RTX 4070 Ti Super TUF,1H26,69.2,,,lows: verified 1 of 2,69.1
+TES IV: Oblivion Remastered,1080p/Ultra Raster/Low SoftwareRT,fps,PowerColor RX 7900 XT Hellhound,1H26,68.8,,,lows: verified 1 of 2,68.7
+TES IV: Oblivion Remastered,1080p/Ultra Raster/Low SoftwareRT,fps,NVIDIA RTX 5070 FE,1H26,65.3,,,lows: verified 1 of 2,65.3
+TES IV: Oblivion Remastered,1080p/Ultra Raster/Low SoftwareRT,fps,Yeston RX 9070 GRE,1H26,59.8,,,lows: verified 1 of 2,59.8
+TES IV: Oblivion Remastered,1080p/Ultra Raster/Low SoftwareRT,fps,EVGA RTX 3080 FTW3 Ultra,1H26,53.7,,,lows: verified 1 of 2,53.6
+TES IV: Oblivion Remastered,1080p/Ultra Raster/Low SoftwareRT,fps,PNY RTX 5060 Ti,1H26,49.9,,,lows: verified 1 of 2,49.8
+TES IV: Oblivion Remastered,1080p/Ultra Raster/Low SoftwareRT,fps,Sapphire RX 6800 XT Nitro,1H26,48.5,,,lows: verified 1 of 2,48.5
+TES IV: Oblivion Remastered,1080p/Ultra Raster/Low SoftwareRT,fps,Sapphire RX 9060 XT Pulse,1H26,45.7,,,lows: verified 1 of 2,45.6
+TES IV: Oblivion Remastered,1080p/Ultra Raster/Low SoftwareRT,fps,DIY Steam Machine 9060 XT,,45.2,,,lows: verified 1 of 2,45.2
+TES IV: Oblivion Remastered,1080p/Ultra Raster/Low SoftwareRT,fps,Gigabyte RTX 5060 Eagle OC,1H26,42.6,,,lows: verified 1 of 2,42.5
+TES IV: Oblivion Remastered,1080p/Ultra Raster/Low SoftwareRT,fps,Intel Arc B580 Ref,1H26,31.9,,,lows: verified 0 of 2,31.7
+TES IV: Oblivion Remastered,1080p/Ultra Raster/Low SoftwareRT,fps,Sapphire RX 7600 XT Pulse,1H26,31.3,,,lows: verified 1 of 2,31.2
+TES IV: Oblivion Remastered,1080p/Ultra Raster/Low SoftwareRT,fps,Steam Machine,1H26,27.0,,,lows: verified 0 of 2,26.8
+TES IV: Oblivion Remastered,1080p/Ultra Raster/Low SoftwareRT,fps,AMD RX 7600 Ref,1H26,26.5,,,lows: verified 1 of 2,26.5
+TES IV: Oblivion Remastered,1080p/Ultra Raster/Low SoftwareRT,fps,DIY Steam Machine,1H26,26.3,,,lows: verified 0 of 2,26.2
+TES IV: Oblivion Remastered,1080p/Ultra Raster/Low SoftwareRT,fps,Sparkle Arc B570 Guardian,1H26,26.3,,,lows: verified 1 of 2,26.2
+TES IV: Oblivion Remastered,1080p/Ultra Raster/Low SoftwareRT,fps,XFX RX 6600 Core,1H26,19.2,,,lows: verified 1 of 2,19.1
+TES IV: Oblivion Remastered,1440p/Ultra Raster/Low SoftwareRT,fps,NVIDIA RTX 4090 Cybertank,1H26,72.3,,,lows: verified 1 of 2,72.3
+TES IV: Oblivion Remastered,1440p/Ultra Raster/Low SoftwareRT,fps,NVIDIA RTX 5080 FE,1H26,68.8,,,lows: verified 1 of 2,68.9
+TES IV: Oblivion Remastered,1440p/Ultra Raster/Low SoftwareRT,fps,ASUS RTX 5070 Ti Prime,1H26,60.5,,,lows: verified 1 of 2,60.7
+TES IV: Oblivion Remastered,1440p/Ultra Raster/Low SoftwareRT,fps,NVIDIA RTX 4080 Super FE,1H26,57.6,,,lows: verified 1 of 2,57.4
+TES IV: Oblivion Remastered,1440p/Ultra Raster/Low SoftwareRT,fps,Sapphire RX 9070 XT Pulse,1H26,55.1,,,lows: verified 1 of 2,55.3
+TES IV: Oblivion Remastered,1440p/Ultra Raster/Low SoftwareRT,fps,ASUS RTX 4070 Ti Super TUF,1H26,50.7,,,lows: verified 1 of 2,50.5
+TES IV: Oblivion Remastered,1440p/Ultra Raster/Low SoftwareRT,fps,Sapphire RX 9070 Pulse,1H26,49.1,,,lows: verified 1 of 2,49.1
+TES IV: Oblivion Remastered,1440p/Ultra Raster/Low SoftwareRT,fps,PowerColor RX 7900 XT Hellhound,1H26,48.7,,,lows: verified 1 of 2,48.5
+TES IV: Oblivion Remastered,1440p/Ultra Raster/Low SoftwareRT,fps,NVIDIA RTX 5070 FE,1H26,47.1,,,lows: verified 1 of 2,47.2
+TES IV: Oblivion Remastered,1440p/Ultra Raster/Low SoftwareRT,fps,Yeston RX 9070 GRE,1H26,41.4,,,lows: verified 1 of 2,41.6
+TES IV: Oblivion Remastered,1440p/Ultra Raster/Low SoftwareRT,fps,EVGA RTX 3080 FTW3 Ultra,1H26,40.2,,,lows: verified 1 of 2,40.3
+TES IV: Oblivion Remastered,1440p/Ultra Raster/Low SoftwareRT,fps,PNY RTX 5060 Ti,1H26,34.5,,,lows: verified 1 of 2,34.3
+TES IV: Oblivion Remastered,1440p/Ultra Raster/Low SoftwareRT,fps,Sapphire RX 6800 XT Nitro,1H26,33.4,,,lows: verified 1 of 2,33.2
+TES IV: Oblivion Remastered,1440p/Ultra Raster/Low SoftwareRT,fps,Sapphire RX 9060 XT Pulse,1H26,30.9,,,lows: verified 1 of 2,30.9
+TES IV: Oblivion Remastered,1440p/Ultra Raster/Low SoftwareRT,fps,Intel Arc Pro B70,1H26,30.4,,,lows: verified 1 of 2,30.4
+TES IV: Oblivion Remastered,1440p/Ultra Raster/Low SoftwareRT,fps,Gigabyte RTX 5060 Eagle OC,1H26,28.5,,,lows: verified 1 of 2,28.7
+TES IV: Oblivion Remastered,1440p/Ultra Raster/Low SoftwareRT,fps,Intel Arc B580 Ref,1H26,22.6,,,lows: verified 1 of 2,22.9
+TES IV: Oblivion Remastered,1440p/Ultra Raster/Low SoftwareRT,fps,Sparkle Arc B570 Guardian,1H26,18.9,,,lows: verified 0 of 2,18.8
+TES IV: Oblivion Remastered,4K/Ultra Raster/Low SoftwareRT,fps,NVIDIA RTX 4090 Cybertank,1H26,45.9,,,lows: verified 1 of 2,45.6
+TES IV: Oblivion Remastered,4K/Ultra Raster/Low SoftwareRT,fps,NVIDIA RTX 5080 FE,1H26,40.9,,,lows: verified 1 of 2,40.9
+TES IV: Oblivion Remastered,4K/Ultra Raster/Low SoftwareRT,fps,NVIDIA RTX 4080 Super FE,1H26,35.5,,,lows: verified 1 of 2,35.4
+TES IV: Oblivion Remastered,4K/Ultra Raster/Low SoftwareRT,fps,ASUS RTX 5070 Ti Prime,1H26,34.7,,,lows: verified 1 of 2,34.7
+TES IV: Oblivion Remastered,4K/Ultra Raster/Low SoftwareRT,fps,Sapphire RX 9070 XT Pulse,1H26,32.3,,,lows: verified 1 of 2,32.3
+TES IV: Oblivion Remastered,4K/Ultra Raster/Low SoftwareRT,fps,PowerColor RX 7900 XT Hellhound,1H26,29.7,24.3,20.8,ok,29.5
+TES IV: Oblivion Remastered,4K/Ultra Raster/Low SoftwareRT,fps,ASUS RTX 4070 Ti Super TUF,1H26,29.6,,,lows: verified 1 of 2,29.5
+TES IV: Oblivion Remastered,4K/Ultra Raster/Low SoftwareRT,fps,Sapphire RX 9070 Pulse,1H26,28.7,,,lows: verified 1 of 2,28.8
+TES IV: Oblivion Remastered,4K/Ultra Raster/Low SoftwareRT,fps,NVIDIA RTX 5070 FE,1H26,26.6,,,lows: verified 1 of 2,26.3
+TES IV: Oblivion Remastered,4K/Ultra Raster/Low SoftwareRT,fps,Yeston RX 9070 GRE,1H26,23.6,,,lows: verified 1 of 2,23.5
+TES IV: Oblivion Remastered,4K/Ultra Raster/Low SoftwareRT,fps,EVGA RTX 3080 FTW3 Ultra,1H26,23.3,,,lows: verified 1 of 2,23.0
+TES IV: Oblivion Remastered,4K/Ultra Raster/Low SoftwareRT,fps,Sapphire RX 6800 XT Nitro,1H26,19.6,,,lows: verified 0 of 2,19.5
+TES IV: Oblivion Remastered,4K/Ultra Raster/Low SoftwareRT,fps,PNY RTX 5060 Ti,1H26,19.2,,,lows: verified 0 of 2,19.2
+TES IV: Oblivion Remastered,4K/Ultra Raster/Low SoftwareRT,fps,Intel Arc Pro B70,1H26,18.1,,,lows: verified 0 of 2,18.1
+TES IV: Oblivion Remastered,4K/Ultra Raster/Low SoftwareRT,fps,Sapphire RX 9060 XT Pulse,1H26,17.5,,,lows: verified 0 of 2,17.2
+TES IV: Oblivion Remastered,4K/Ultra Raster/Low SoftwareRT,fps,Intel Arc B580 Ref,1H26,13.6,,,lows: verified 0 of 2,13.5
+TES IV: Oblivion Remastered,4K/Ultra Raster/Low SoftwareRT,fps,Sparkle Arc B570 Guardian,1H26,11.4,,,lows: verified 0 of 2,11.2
+TES IV: Oblivion Remastered,4K/Ultra Raster/Low SoftwareRT,fps,Gigabyte RTX 5060 Eagle OC,1H26,8.6,,,lows: verified 0 of 2,8.4
+The Outer Worlds 2,1080p/Very High/SoftwareRT,fps,NVIDIA RTX 4090 Cybertank,1H26,89.7,,,lows: verified 1 of 2,89.5
+The Outer Worlds 2,1080p/Very High/SoftwareRT,fps,NVIDIA RTX 4080 Super FE,1H26,73.7,,,lows: verified 1 of 2,73.5
+The Outer Worlds 2,1080p/Very High/SoftwareRT,fps,NVIDIA RTX 5080 FE,1H26,72.6,,,lows: verified 1 of 2,72.3
+The Outer Worlds 2,1080p/Very High/SoftwareRT,fps,Sapphire RX 9070 XT Pulse,1H26,67.6,,,lows: verified 1 of 2,67.4
+The Outer Worlds 2,1080p/Very High/SoftwareRT,fps,ASUS RTX 5070 Ti Prime,1H26,66.7,,,lows: verified 1 of 2,66.5
+The Outer Worlds 2,1080p/Very High/SoftwareRT,fps,ASUS RTX 4070 Ti Super TUF,1H26,64.8,,,lows: verified 1 of 2,64.6
+The Outer Worlds 2,1080p/Very High/SoftwareRT,fps,ASUS RTX 4070 Ti TUF,1H26,61.9,,,lows: verified 1 of 2,61.6
+The Outer Worlds 2,1080p/Very High/SoftwareRT,fps,Sapphire RX 9070 Pulse (,1H26,61.0,,,lows: verified 1 of 2,60.8
+The Outer Worlds 2,1080p/Very High/SoftwareRT,fps,EVGA RTX 3090 TI FTW3 Ultra,1H26,57.2,,,lows: verified 1 of 2,57.0
+The Outer Worlds 2,1080p/Very High/SoftwareRT,fps,Yeston RX 9070 GRE,1H26,55.2,,,lows: verified 1 of 2,55.0
+The Outer Worlds 2,1080p/Very High/SoftwareRT,fps,NVIDIA RTX 5070 FE,1H26,54.4,,,lows: verified 1 of 2,54.2
+The Outer Worlds 2,1080p/Very High/SoftwareRT,fps,AMD RX 7800 XT Ref,1H26,50.8,,,lows: verified 1 of 2,50.6
+The Outer Worlds 2,1080p/Very High/SoftwareRT,fps,NVIDIA RTX 4070 FE,1H26,49.7,,,lows: verified 1 of 2,49.6
+The Outer Worlds 2,1080p/Very High/SoftwareRT,fps,EVGA RTX 3080 FTW3 Ultra,1H26,48.2,,,lows: verified 1 of 2,48.1
+The Outer Worlds 2,1080p/Very High/SoftwareRT,fps,Sapphire RX 6800 XT Nitro,1H26,45.9,,,lows: verified 1 of 2,45.7
+The Outer Worlds 2,1080p/Very High/SoftwareRT,fps,XFX RX 7700 XT Black,1H26,43.9,,,lows: verified 1 of 2,43.7
+The Outer Worlds 2,1080p/Very High/SoftwareRT,fps,PNY RTX 5060 Ti,1H26,43.3,,,lows: verified 1 of 2,43.1
+The Outer Worlds 2,1080p/Very High/SoftwareRT,fps,Sapphire RX 9060 XT Pulse,1H26,41.7,,,lows: verified 1 of 2,41.5
+The Outer Worlds 2,1080p/Very High/SoftwareRT,fps,Intel Arc Pro B70,1H26,40.6,,,lows: verified 1 of 2,40.4
+The Outer Worlds 2,1080p/Very High/SoftwareRT,fps,AMD RX 6800 Ref,1H26,39.7,,,lows: verified 1 of 2,39.5
+The Outer Worlds 2,1080p/Very High/SoftwareRT,fps,NVIDIA RTX 3070 TI FE,1H26,38.4,,,lows: verified 1 of 2,38.3
+The Outer Worlds 2,1080p/Very High/SoftwareRT,fps,Gigabyte RTX 5060 Eagle OC,1H26,36.6,,,lows: verified 1 of 2,36.4
+The Outer Worlds 2,1080p/Very High/SoftwareRT,fps,Intel Arc B580 Ref,1H26,29.9,,,lows: verified 1 of 2,29.7
+The Outer Worlds 2,1080p/Very High/SoftwareRT,fps,ASUS RTX 4060 Dual,1H26,29.9,,,lows: verified 1 of 2,29.7
+The Outer Worlds 2,1080p/Very High/SoftwareRT,fps,AMD RX 7600 Ref,1H26,29.9,,,lows: verified 1 of 2,29.7
+The Outer Worlds 2,1080p/Very High/SoftwareRT,fps,ASUS RX 7650 GRE ATS,1H26,29.8,,,lows: verified 1 of 2,29.7
+The Outer Worlds 2,1080p/Very High/SoftwareRT,fps,DIY Steam Machine,1H26,29.2,,,lows: verified 1 of 2,28.9
+The Outer Worlds 2,1080p/Very High/SoftwareRT,fps,Gigabyte RTX 5050 Gaming OC,1H26,27.0,,,lows: verified 1 of 2,26.8
+The Outer Worlds 2,1080p/Very High/SoftwareRT,fps,Sapphire RX 5700 XT Nitro,1H26,26.6,,,lows: verified 0 of 2,26.4
+The Outer Worlds 2,1080p/Very High/SoftwareRT,fps,Steam Machine 2x16GB RAM,1H26,26.6,,,lows: verified 0 of 2,26.4
+The Outer Worlds 2,1080p/Very High/SoftwareRT,fps,Steam Machine,1H26,26.1,,,lows: verified 1 of 2,25.8
+The Outer Worlds 2,1080p/Very High/SoftwareRT,fps,Sparkle Arc B570 Guardian,1H26,26.0,,,lows: verified 1 of 2,25.8
+The Outer Worlds 2,1080p/Very High/SoftwareRT,fps,EVGA RTX 3060 XC Black,1H26,24.1,,,lows: verified 1 of 2,23.8
+The Outer Worlds 2,1080p/Very High/SoftwareRT,fps,Acer Arc A770 BiFrost,1H26,23.6,,,lows: verified 1 of 2,23.4
+The Outer Worlds 2,1080p/Very High/SoftwareRT,fps,MSI RX 5700 Evoke GP OC,1H26,22.1,18.2,17.8,ok,21.9
+The Outer Worlds 2,1080p/Very High/SoftwareRT,fps,Intel Arc A750 Ref,1H26,21.6,17.4,16.9,ok,21.3
+The Outer Worlds 2,1080p/Very High/SoftwareRT,fps,EVGA RTX 2070 XC Ultra,1H26,16.6,14.0,13.8,ok,16.3
+The Outer Worlds 2,1080p/Very High/SoftwareRT,fps,EVGA RTX 2060 KO,1H26,12.8,,,lows: verified 1 of 2,12.7
+The Outer Worlds 2,1440p/Very High/SoftwareRT,fps,NVIDIA RTX 4090 Cybertank,1H26,67.7,,,lows: verified 1 of 2,67.5
+The Outer Worlds 2,1440p/Very High/SoftwareRT,fps,NVIDIA RTX 5080 FE,1H26,53.9,,,lows: verified 1 of 2,53.7
+The Outer Worlds 2,1440p/Very High/SoftwareRT,fps,NVIDIA RTX 4080 Super FE,1H26,52.8,,,lows: verified 1 of 2,52.6
+The Outer Worlds 2,1440p/Very High/SoftwareRT,fps,ASUS RTX 5070 TI Prime,1H26,48.6,,,lows: verified 1 of 2,48.4
+The Outer Worlds 2,1440p/Very High/SoftwareRT,fps,Sapphire RX 9070 XT Pulse,1H26,47.2,,,lows: verified 1 of 2,47.0
+The Outer Worlds 2,1440p/Very High/SoftwareRT,fps,ASUS RTX 4070 Ti Super TUF,1H26,45.9,,,lows: verified 0 of 2,45.7
+The Outer Worlds 2,1440p/Very High/SoftwareRT,fps,ASUS RTX 4070 Ti TUF,1H26,42.8,,,lows: verified 1 of 2,42.6
+The Outer Worlds 2,1440p/Very High/SoftwareRT,fps,Sapphire RX 9070 Pulse,1H26,42.0,,,lows: verified 1 of 2,41.8
+The Outer Worlds 2,1440p/Very High/SoftwareRT,fps,EVGA RTX 3090 TIFTW3 Ultra,1H26,41.9,,,lows: verified 1 of 2,41.6
+The Outer Worlds 2,1440p/Very High/SoftwareRT,fps,NVIDIA RTX 5070 FE,1H26,38.5,,,lows: verified 1 of 2,38.2
+The Outer Worlds 2,1440p/Very High/SoftwareRT,fps,Yeston RX 9070 GRE,1H26,37.6,,,lows: verified 1 of 2,37.4
+The Outer Worlds 2,1440p/Very High/SoftwareRT,fps,AMD RX 7800 XT Ref,1H26,34.5,,,lows: verified 1 of 2,34.3
+The Outer Worlds 2,1440p/Very High/SoftwareRT,fps,EVGA RTX 3080 FTW3 Ultra,1H26,34.2,,,lows: verified 1 of 2,34.0
+The Outer Worlds 2,1440p/Very High/SoftwareRT,fps,NVIDIA RTX 4070 FE,1H26,33.7,,,lows: verified 1 of 2,33.5
+The Outer Worlds 2,1440p/Very High/SoftwareRT,fps,Sapphire RX 6800 XT Nitro,1H26,30.8,20.3,19.9,ok,30.6
+The Outer Worlds 2,1440p/Very High/SoftwareRT,fps,XFX RX 7700 XT Black,1H26,29.8,,,lows: verified 1 of 2,29.5
+The Outer Worlds 2,1440p/Very High/SoftwareRT,fps,PNY RTX 5060 TI,1H26,29.6,,,lows: verified 1 of 2,29.4
+The Outer Worlds 2,1440p/Very High/SoftwareRT,fps,AMD RX 6800 Ref,1H26,26.7,,,lows: verified 1 of 2,26.6
+The Outer Worlds 2,1440p/Very High/SoftwareRT,fps,NVIDIA RTX 3070 TI FE,1H26,26.2,,,lows: verified 1 of 2,26.0
+The Outer Worlds 2,1440p/Very High/SoftwareRT,fps,Sapphire RX 9060 XT Pulse,1H26,26.0,22.4,21.8,ok,25.8
+The Outer Worlds 2,1440p/Very High/SoftwareRT,fps,Gigabyte RTX 5060 Eagle OC,1H26,24.4,,,lows: verified 1 of 2,24.2
+The Outer Worlds 2,1440p/Very High/SoftwareRT,fps,Intel Arc B580 Ref,1H26,20.5,,,lows: verified 1 of 2,20.4
+The Outer Worlds 2,1440p/Very High/SoftwareRT,fps,ASUS RTX 4060 Dual,1H26,19.3,,,lows: verified 1 of 2,19.1
+The Outer Worlds 2,1440p/Very High/SoftwareRT,fps,ASUS RX 7650 GRE ATS,1H26,18.5,,,lows: verified 0 of 2,18.3
+The Outer Worlds 2,1440p/Very High/SoftwareRT,fps,AMD RX 7600 Ref,1H26,18.3,,,lows: verified 1 of 2,18.1
+The Outer Worlds 2,1440p/Very High/SoftwareRT,fps,Gigabyte RTX 5050 Gaming OC,1H26,18.0,,,lows: verified 1 of 2,17.7
+The Outer Worlds 2,1440p/Very High/SoftwareRT,fps,Sparkle Arc B570 Guardian,1H26,17.8,,,lows: verified 1 of 2,17.5
+The Outer Worlds 2,1440p/Very High/SoftwareRT,fps,Acer Arc A770 BiFrost,1H26,17.6,,,lows: verified 1 of 2,17.4
+The Outer Worlds 2,1440p/Very High/SoftwareRT,fps,Sapphire RX 5700 XT Nitro,1H26,17.5,,,lows: verified 1 of 2,17.3
+The Outer Worlds 2,1440p/Very High/SoftwareRT,fps,EVGA RTX 3060 XC Black,1H26,16.0,,,lows: verified 0 of 2,15.8
+The Outer Worlds 2,1440p/Very High/SoftwareRT,fps,Intel Arc A750 Ref,1H26,15.0,,,lows: verified 0 of 2,14.8
+The Outer Worlds 2,1440p/Very High/SoftwareRT,fps,MSI RX 5700 Evoke GP OC,1H26,14.1,,,lows: verified 0 of 2,13.8
+The Outer Worlds 2,1440p/Very High/SoftwareRT,fps,EVGA RTX 2070 XC Ultra,1H26,12.2,,,lows: verified 0 of 2,12.0
+The Outer Worlds 2,1440p/Very High/SoftwareRT,fps,EVGA RTX 2060 KO,1H26,8.8,,,lows: verified 0 of 2,8.5
+The Outer Worlds 2,4K/Very High/SoftwareRT,fps,NVIDIA RTX 4090 Cybertank,1H26,40.5,,,lows: verified 1 of 2,40.5
+The Outer Worlds 2,4K/Very High/SoftwareRT,fps,NVIDIA RTX 5080 FE,1H26,31.7,,,lows: verified 1 of 2,31.7
+The Outer Worlds 2,4K/Very High/SoftwareRT,fps,NVIDIA RTX 4080 Super FE,1H26,29.9,,,lows: verified 1 of 2,29.9
+The Outer Worlds 2,4K/Very High/SoftwareRT,fps,ASUS RTX 5070 Ti Prime,1H26,27.4,,,lows: verified 1 of 2,27.4
+The Outer Worlds 2,4K/Very High/SoftwareRT,fps,ASUS RTX 4070 Ti Super TUF,1H26,25.1,,,lows: verified 1 of 2,25.1
+The Outer Worlds 2,4K/Very High/SoftwareRT,fps,Sapphire RX 9070 XT Pulse,1H26,25.1,,,lows: verified 1 of 2,25.0
+The Outer Worlds 2,4K/Very High/SoftwareRT,fps,EVGA RTX 3090 Ti FTW3 Ultra,1H26,24.1,,,lows: verified 1 of 2,24.1
+The Outer Worlds 2,4K/Very High/SoftwareRT,fps,ASUS RTX 4070 Ti TUF,1H26,23.1,,,lows: verified 1 of 2,23.0
+The Outer Worlds 2,4K/Very High/SoftwareRT,fps,Sapphire RX 9070 Pulse,1H26,22.3,,,lows: verified 1 of 2,22.1
+The Outer Worlds 2,4K/Very High/SoftwareRT,fps,NVIDIA RTX 5070 FE,1H26,20.9,,,lows: verified 1 of 2,20.8
+The Outer Worlds 2,4K/Very High/SoftwareRT,fps,Yeston RX 9070 GRE,1H26,19.4,,,lows: verified 1 of 2,19.3
+The Outer Worlds 2,4K/Very High/SoftwareRT,fps,EVGA RTX 3080 FTW3 Ultra,1H26,19.2,,,lows: verified 1 of 2,19.1
+The Outer Worlds 2,4K/Very High/SoftwareRT,fps,AMD RX 7800 XT Ref,1H26,18.3,,,lows: verified 1 of 2,18.3
+The Outer Worlds 2,4K/Very High/SoftwareRT,fps,NVIDIA RTX 4070 FE,1H26,17.9,,,lows: verified 1 of 2,17.8
+The Outer Worlds 2,4K/Very High/SoftwareRT,fps,Sapphire RX 6800 XT Nitro,1H26,16.0,,,lows: verified 1 of 2,16.0
+The Outer Worlds 2,4K/Very High/SoftwareRT,fps,PNY RTX 5060 Ti,1H26,15.9,,,lows: verified 1 of 2,15.9
+The Outer Worlds 2,4K/Very High/SoftwareRT,fps,XFX RX 7700 XT Black,1H26,15.3,12.7,11.7,ok,15.4
+The Outer Worlds 2,4K/Very High/SoftwareRT,fps,AMD RX 6800 Ref,1H26,14.0,,,lows: verified 1 of 2,13.9
+The Outer Worlds 2,4K/Very High/SoftwareRT,fps,Sapphire RX 9060 XT Pulse,1H26,12.8,,,lows: verified 1 of 2,12.7
+The Outer Worlds 2,4K/Very High/SoftwareRT,fps,Intel Arc B580 Ref,1H26,11.2,,,lows: verified 0 of 2,11.0
+The Outer Worlds 2,4K/Very High/SoftwareRT,fps,Acer Arc A770 BiFrost,1H26,10.3,,,lows: verified 1 of 2,10.2
+The Outer Worlds 2,4K/Very High/SoftwareRT,fps,NVIDIA RTX 3070 Ti FE,1H26,9.7,,,lows: verified 0 of 2,9.6
+The Outer Worlds 2,4K/Very High/SoftwareRT,fps,EVGA RTX 3060 XC Black,1H26,8.7,,,lows: verified 0 of 2,8.7
+The Outer Worlds 2,4K/Very High/SoftwareRT,fps,Gigabyte RTX 5050 Gaming OC,1H26,7.8,,,lows: verified 0 of 2,7.8
+The Outer Worlds 2,4K/Very High/SoftwareRT,fps,ASUS RTX 4060 Dual,1H26,7.7,,,lows: verified 1 of 2,7.7
+The Outer Worlds 2,4K/Very High/SoftwareRT,fps,Sapphire RX 5700 XT Nitro,1H26,7.6,,,lows: verified 0 of 2,7.3
+The Outer Worlds 2,4K/Very High/SoftwareRT,fps,ASUS RX 7650 GRE ATS,1H26,7.4,,,lows: verified 0 of 2,7.1
+The Outer Worlds 2,4K/Very High/SoftwareRT,fps,Gigabyte RTX 5060 Eagle OC,1H26,7.3,,,lows: verified 0 of 2,7.3

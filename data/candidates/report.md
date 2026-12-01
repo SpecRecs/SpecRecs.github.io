@@ -59,6 +59,92 @@ Each CPU's FPS relative to the `ryzen-7-9800x3d` in the same chart, averaged per
 - **Variant rows skipped:** AMD R7 9850X3D DDR5-4800; DIY Steam Machine; DIY Steam Machine 9060 XT; Intel Core Ultra 5 250K Plus w/ PPP; Intel Core Ultra 7 270K Plus w/ PPP; Intel Ultra 9 285K DDR5-8000 C38; Steam Machine; Steam Machine 2x16GB RAM; [Stock Validation] Steam Machine
 - **Labels the mapping doesn't know:** none
 
+## GPU FPS (GamersNexus and the GPU sheet)
+
+**GN value:** at each resolution, each GPU's FPS relative to the `rtx-5090` in the same chart, averaged per game then across games (geometric means), then scaled so the `rtx-5090` keeps its GPU sheet value. Games marked † leave out the `rtx-5090`; there each GPU is compared with the `rtx-4090`, times the `rtx-4090`'s ratio to the `rtx-5090` in the other games. GN's test system is a Ryzen 7 9800X3D.
+
+**FPS used:** the weighted geometric mean of the sheet value (an average over many games, weighted as 10 games) and the GN value (weighted by its game count). With one source, that source alone (GN alone needs 3 games).
+
+| Resolution | Games | RTX 5090: sheet (anchor) | RTX 5090: GN's own FPS (its games) |
+|---|---|---|---|
+| 1080p | 10: Black Myth: Wukong Benchmark, Crimson Desert Benchmark, Cyberpunk 2077: Phantom Liberty, Dragon's Dogma 2, Dying Light 2, FFXIV Dawntrail, Kingdom Come: Deliverance II †, Starfield, TES IV: Oblivion Remastered †, The Outer Worlds 2 † | 240 | 218.3 |
+| 1440p | 10: Black Myth: Wukong Benchmark, Crimson Desert Benchmark, Cyberpunk 2077: Phantom Liberty, Dragon's Dogma 2, Dying Light 2, FFXIV Dawntrail, Kingdom Come: Deliverance II †, Starfield, TES IV: Oblivion Remastered †, The Outer Worlds 2 † | 206 | 184.1 |
+| 4K | 11: Baldur's Gate 3, Black Myth: Wukong Benchmark, Crimson Desert Benchmark, Cyberpunk 2077: Phantom Liberty, Dragon's Dogma 2, Dying Light 2, FFXIV Dawntrail, Kingdom Come: Deliverance II †, Starfield, TES IV: Oblivion Remastered †, The Outer Worlds 2 † | 139 | 121.2 |
+
+Each cell: **FPS used** (sheet / GN value × GN games). *Italics*: sheet only. GN/sheet compares the two sources.
+
+| GPU family | 1080p | 1440p | 4K | GN/sheet (1080p / 1440p / 4K) |
+|---|---|---|---|---|
+| `rtx-5090` | **240** (240 / 240 × 7) | **206** (206 / 206 × 7) | **139** (139 / 139 × 8) | 1.00 / 1.00 / 1.00 |
+| `rtx-4090` | **213** (215 / 210 × 9) | **170** (172 / 169 × 10) | **107** (106 / 108 × 11) | 0.98 / 0.98 / 1.02 |
+| `rtx-5080` | **188** (188 / 189 × 9) | **148** (149 / 146 × 10) | **92** (92 / 93 × 11) | 1.00 / 0.98 / 1.01 |
+| `rx-7900-xtx` | **179** (174 / 187 × 6) | **138** (135 / 142 × 6) | **84** (81 / 89 × 8) | 1.08 / 1.05 / 1.10 |
+| `rtx-4080` | **180** (180 / 179 × 6) | **137** (139 / 133 × 6) | **82** (81 / 84 × 6) | 0.99 / 0.95 / 1.03 |
+| `rtx-4080-super` | **180** (180 / 180 × 8) | **137** (139 / 135 × 9) | **81** (81 / 81 × 9) | 1.00 / 0.97 / 1.00 |
+| `rtx-5070-ti` | **171** (172 / 171 × 10) | **131** (133 / 130 × 10) | **80** (80 / 81 × 11) | 0.99 / 0.97 / 1.01 |
+| `rx-9070-xt` | **167** (172 / 163 × 10) | **128** (133 / 123 × 10) | **78** (80 / 76 × 11) | 0.95 / 0.93 / 0.95 |
+| `rtx-4070-ti-super` | **157** (158 / 157 × 9) | **118** (119 / 116 × 9) | **70** (69 / 70 × 10) | 0.99 / 0.98 / 1.02 |
+| `rx-9070` | **151** (152 / 149 × 10) | **116** (120 / 112 × 10) | **70** (72 / 68 × 11) | 0.98 / 0.93 / 0.95 |
+| `rx-7900-xt` | **154** (155 / 154 × 9) | **116** (117 / 115 × 9) | **70** (69 / 71 × 10) | 0.99 / 0.98 / 1.02 |
+| `rtx-3090-ti` | **145** (148 / 142 × 8) | **112** (115 / 109 × 8) | **70** (70 / 71 × 9) | 0.96 / 0.95 / 1.01 |
+| `rtx-4070-ti` | **148** (148 / 148 × 7) | **109** (110 / 107 × 7) | **63** (63 / 64 × 8) | 1.00 / 0.97 / 1.01 |
+| `rtx-5070` | **143** (144 / 142 × 10) | **106** (106 / 106 × 10) | **63** (63 / 63 × 11) | 0.99 / 1.00 / 1.01 |
+| `rx-6950-xt` | **140** (145 / 133 × 7) | **105** (110 / 99 × 7) | **61** (62 / 60 × 8) | 0.92 / 0.90 / 0.97 |
+| `rtx-3090` | **134** (139 / 126 × 6) | **103** (108 / 95 × 6) | **64** (66 / 62 × 7) | 0.91 / 0.88 / 0.93 |
+| `rtx-4070-super` | *139* | *103* | *58* | – / – / – |
+| `rtx-3080-ti` | *132* | *100* | *60* | – / – / – |
+| `rx-7900-gre` | *133* | *99* | *57* | – / – / – |
+| `rtx-3080-12gb` | *130* | *98* | *59* | – / – / – |
+| `rx-9070-gre` | **130** (133 / 128 × 10) | **97** (100 / 93 × 10) | **58** (60 / 56 × 11) | 0.96 / 0.93 / 0.93 |
+| `rx-6900-xt` | **129** (132 / 125 × 6) | **96** (98 / 93 × 6) | **56** (55 / 57 × 6) | 0.95 / 0.95 / 1.04 |
+| `rtx-3080-10gb` | **120** (122 / 119 × 10) | **91** (92 / 90 × 10) | **56** (55 / 57 × 11) | 0.97 / 0.98 / 1.03 |
+| `rx-7800-xt` | **121** (121 / 120 × 8) | **89** (90 / 88 × 8) | **52** (52 / 52 × 9) | 0.99 / 0.97 / 1.01 |
+| `rtx-4070` | **121** (123 / 119 × 8) | **87** (88 / 85 × 8) | **51** (51 / 50 × 9) | 0.96 / 0.96 / 0.98 |
+| `rx-6800-xt` | **117** (118 / 117 × 8) | **87** (89 / 86 × 9) | **51** (51 / 51 × 10) | 0.99 / 0.96 / 1.01 |
+| `rtx-5060-ti-16gb` | **108** (108 / 108 × 9) | **78** (77 / 78 × 10) | **45** (44 / 47 × 11) | 1.00 / 1.01 / 1.06 |
+| `rx-6800` | **103** (104 / 101 × 6) | **76** (77 / 74 × 7) | **44** (43 / 44 × 8) | 0.97 / 0.96 / 1.03 |
+| `rtx-5060-ti-8gb` | *106* | *75* | *39* | – / – / – |
+| `rx-7700-xt` | **103** (104 / 102 × 8) | **75** (77 / 73 × 8) | **43** (43 / 43 × 9) | 0.98 / 0.95 / 1.01 |
+| `rx-9060-xt-8gb` | *97* | *72* | *36* | – / – / – |
+| `rx-9060-xt-16gb` | **100** (100 / 100 × 10) | **72** (74 / 71 × 10) | **41** (41 / 41 × 11) | 1.00 / 0.95 / 1.01 |
+| `rtx-3070-ti` | **98** (98 / 98 × 7) | **71** (71 / 72 × 7) | **39** (39 / 41 × 3) | 1.00 / 1.01 / 1.04 |
+| `rtx-2080-ti` | **95** (98 / 91 × 6) | **69** (71 / 66 × 7) | **40** (39 / 41 × 8) | 0.93 / 0.93 / 1.05 |
+| `rtx-3070` | **96** (98 / 92 × 7) | **69** (71 / 67 × 7) | **40** (39 / 44 × 3) | 0.94 / 0.94 / 1.13 |
+| `rtx-4060-ti-16gb` | *95* | *68* | *37* | – / – / – |
+| `rx-6750-xt` | *84* | *67* | *30* | – / – / – |
+| `rtx-5060` | **93** (94 / 92 × 10) | **66** (66 / 66 × 10) | **34** (34 / 34 × 11) | 0.98 / 0.99 / 0.99 |
+| `rtx-4060-ti-8gb` | **94** (94 / 96 × 1) | **65** (65 / 67 × 1) | **35** (35 / 38 × 1) | 1.02 / 1.03 / 1.08 |
+| `rx-6700-xt` | **83** (84 / 81 × 7) | **63** (67 / 59 × 7) | **32** (30 / 35 × 8) | 0.96 / 0.88 / 1.16 |
+| `arc-b580` | **76** (76 / 75 × 9) | **62** (67 / 57 × 9) | **35** (35 / 36 × 10) | 0.99 / 0.85 / 1.02 |
+| `rtx-2080-super` | *84* | *61* | *33* | – / – / – |
+| `rtx-3060-ti` | *84* | *61* | *34* | – / – / – |
+| `rx-7600-xt` | **75** (76 / 74 × 8) | **59** (63 / 52 × 6) | **30** (30 / 30 × 7) | 0.98 / 0.82 / 1.01 |
+| `rtx-2080` | **77** (80 / 72 × 6) | **56** (58 / 52 × 6) | **32** (32 / 32 × 7) | 0.90 / 0.90 / 0.99 |
+| `arc-b570` | **66** (67 / 65 × 9) | **55** (60 / 49 × 9) | **31** (31 / 31 × 9) | 0.97 / 0.82 / 1.01 |
+| `rx-6700` | *66* | *55* | *26* | – / – / – |
+| `rx-7600` | **69** (69 / 70 × 9) | **52** (55 / 49 × 7) | **25** (24 / 28 × 6) | 1.01 / 0.89 / 1.17 |
+| `rtx-2070-super` | **71** (74 / 67 × 6) | **52** (54 / 48 × 6) | **29** (29 / 30 × 6) | 0.90 / 0.90 / 1.02 |
+| `rtx-4060` | **74** (74 / 74 × 8) | **52** (53 / 51 × 8) | **28** (28 / 29 × 9) | 1.00 / 0.96 / 1.02 |
+| `rtx-5050` | **71** (72 / 70 × 8) | **50** (51 / 49 × 8) | **27** (26 / 28 × 9) | 0.98 / 0.97 / 1.08 |
+| `arc-a770-16gb` | **66** (68 / 64 × 7) | **50** (50 / 50 × 7) | **31** (30 / 32 × 7) | 0.94 / 1.00 / 1.06 |
+| `rx-6600-xt` | **65** (65 / 64 × 1) | *49* | *24* | 0.99 / – / – |
+| `rx-6650-xt` | *65* | *49* | *24* | – / – / – |
+| `rx-5700-xt` | **66** (67 / 64 × 7) | **47** (48 / 46 × 7) | **25** (24 / 27 × 3) | 0.96 / 0.96 / 1.13 |
+| `rtx-3060-12gb` | **63** (64 / 61 × 8) | **46** (48 / 44 × 8) | **26** (27 / 26 × 9) | 0.95 / 0.91 / 0.96 |
+| `arc-a750` | **59** (60 / 59 × 7) | **46** (46 / 45 × 7) | **29** (28 / 31 × 2) | 0.98 / 0.98 / 1.12 |
+| `rtx-2060-super` | *63* | *45* | *25* | – / – / – |
+| `rtx-2070` | **61** (65 / 57 × 8) | **44** (47 / 42 × 8) | **27** (26 / 31 × 2) | 0.88 / 0.88 / 1.20 |
+| `rx-5700` | **59** (61 / 55 × 7) | **42** (44 / 39 × 7) | **24** (23 / 27 × 2) | 0.90 / 0.89 / 1.19 |
+| `arc-a580` | *55* | *41* | *25* | – / – / – |
+| `rtx-3060-8gb` | *54* | *40* | *23* | – / – / – |
+| `rx-6600` | **55** (55 / 55 × 7) | *40* | *21* | 1.00 / – / – |
+| `rtx-3050-8gb` | **44** (44 / 45 × 6) | **33** (33 / 32 × 6) | **19** (18 / 22 × 2) | 1.02 / 0.96 / 1.20 |
+| `rx-5500-xt` | *42* | *30* | *15* | – / – / – |
+
+- **On the charts but not in the catalog:** `gtx-1060`, `gtx-1070`, `gtx-1080-ti`, `rtx-2060`, `rx-7650-gre`
+- **Rows skipped** (systems, workstation cards, other settings): * NVIDIA RTX 5090 FE MAX SETTINGS; Arc Pro B70; DIY Steam Machine; DIY Steam Machine 9060 XT; Intel Arc Pro B70; Steam Machine; Steam Machine 2x16GB RAM
+- **Labels the mapping doesn't know** (mostly OCR-garbled names): EVGA 2080 Ultra; PNY RT 5060; Sapphire Rx /900 X x eNitro
+
 ## Comparison-only GPU families
 
 These have scores but no variant, so they can stand in for a user's current card but are never recommended:

@@ -72,20 +72,23 @@ def axis(words):
     return (lambda x: mv + slope * (x - mx)), mx - mv / slope, max(xs), row[0]["cy"], resid
 
 
-def bar_end(im, x0, x1, y_lo, y_hi, color, win=30, fill=0.85):
+def bar_end(im, x0, x1, y_lo, y_hi, color, win=30, fill=0.85, run_min=6):
     """Furthest x in [x0, x1] where >= `fill` of the preceding `win` pixels are bar-coloured: bridges a
-    label drawn across the bar, ignores anti-aliased text. Median over the bar's pixel rows."""
+    label drawn across the bar, ignores anti-aliased text. Median over the bar's pixel rows. A solid
+    run of >= `run_min` bar pixels also counts, for a bar whose end shows only a short stub past a
+    label (GPU charts: the 1% low label sits on the average bar when the two values are close)."""
     ends = []
     for y in range(max(0, int(y_lo)), min(im.height, int(y_hi))):
         if sum(close(im.getpixel((x0 + d, y)), color) for d in range(3, 40)) < 30:
             continue
         hits = [close(im.getpixel((x, y)), color) for x in range(x0, x1)]
-        run, last = 0, None
+        run, solid, last = 0, 0, None
         for i, h in enumerate(hits):
             run += h
+            solid = solid + 1 if h else 0
             if i >= win:
                 run -= hits[i - win]
-            if h and i >= win and run >= fill * win:
+            if h and ((i >= win and run >= fill * win) or solid >= run_min):
                 last = x0 + i
         if last:
             ends.append(last)
@@ -122,7 +125,7 @@ def row_numbers(words, to_val, cy=0.0, pitch=1.0):
         cs = candidates(w["text"])
         for k, (v, rep) in enumerate(cs):
             pos = to_val(w["r"]) - v if k == len(cs) - 1 else None
-            out.append({"v": v, "rep": rep, "word": i, "last": k == len(cs) - 1, "pos": pos, "dy": (w["cy"] - cy) / pitch})
+            out.append({"v": v, "rep": rep, "word": i, "last": k == len(cs) - 1, "pos": pos, "dy": (w["cy"] - cy) / pitch, "r": w["r"]})
     return out
 
 
@@ -130,11 +133,24 @@ def extract(path):
     im = Image.open(path).convert("RGB")
     words = ocr(path)
     lines = lines_of(words)
-    title = next(t for t, _ in lines if t.startswith("GN CPU Benchmark"))
-    parts = [p.strip() for p in title.split("|")]
-    game, res = parts[1], (parts[2] if len(parts) > 2 and "GamersNexus" not in parts[2] else "")
+    # Title: every word on the "GN CPU/GPU Benchmark" row (Vision sometimes splits it into several lines).
+    gn = next(w for w in words if w["text"] == "GN" and any(
+        n["text"] in ("CPU", "GPU") and n["x"] > w["x"] and abs(n["cy"] - w["cy"]) < w["h"] / 2 for n in words))
+    title_row = sorted((w for w in words if abs(w["cy"] - gn["cy"]) < gn["h"] * 0.6), key=lambda w: w["x"])
+    title = " ".join(w["text"] for w in title_row)
+    parts = [p.strip() for p in title.split("|") if p.strip() and not re.search(r"Gamers\w*exus", p)]
+    if len(parts) < 2:  # a lost "|": fall back to the file name, where "_" stands for "|", ":" and "/"
+        parts = [p.strip() for p in path.split("/")[-1].split(" _ ")[:-1]]
+        parts = parts[:1] + [parts[1].replace("_ ", ": ").replace("_", "/")] + [p.replace("_", "/") for p in parts[2:]]
+    game, res = parts[1], " | ".join(parts[2:])
+    # GPU charts put the settings in parentheses after the game: "Starfield (1440p/Ultra) | NO FSR/DLSS".
+    m = re.match(r"(.*?)\s*\(([^()]*\d+[pK][^()]*)\)$", game)
+    if m:
+        game, res = m.group(1), " | ".join(p for p in (m.group(2), res) if p)
     to_val, zero_x, max_x, tick_y, resid = axis(words)
-    subtitle_y = next(statistics.median(w["cy"] for w in ws) for t, ws in lines if t.startswith("RTX"))
+    # The test-system subtitle is the text row under the title (CPU charts: "RTX 5090 ...", GPU: "AMD 9800X3D ...").
+    below = [w for w in words if w["cy"] > gn["cy"] + gn["h"]]
+    subtitle_y = min(w["cy"] for w in below)
 
     # Legend: top-right words; its colour squares sit left of the words, so stop scans well before them.
     legend = [w for w in words if w["x"] > zero_x and w["cy"] < tick_y * 0.25 and w["text"] in ("AVG", "FPS", "LOW", "1%", "0.1%", "Simulation", "Time")]
@@ -156,9 +172,11 @@ def extract(path):
     for r, cy in zip(label_rows, cys):
         text = " ".join(w["text"] for w in r)
         lo, hi = cy - pitch / 2, cy + pitch / 2
-        m = re.match(r"(.*?)\s*\[?(\d+/\d+|\dH\d+)\]?\s*(.*)$", text)
+        m = re.match(r"(.*?)\s*[\[(]?(\d+/\d+|\dH\d+)[\])]?\s*(.*)$", text)
         cpu, tested = ((m.group(1) + (" " + m.group(3) if m.group(3) else "")), m.group(2)) if m else (text, "")
-        in_plot = lambda w: zero_x < w["x"] and w["r"] < legend_x + 5 and lo <= w["cy"] < hi
+        # A box much taller than a text line is Vision merging an error-bar tick with the next row's
+        # label ("1 123.2" spanning two rows); it belongs to neither row.
+        in_plot = lambda w: zero_x < w["x"] and w["r"] < legend_x + 5 and lo <= w["cy"] < hi and w["h"] < 1.6 * h
         sources = {
             "page": row_numbers([w for w in words if in_plot(w)], to_val, cy, pitch),
             "crop": row_numbers([w for w in ocr(path, im, (zero_x - 5, lo, legend_x, hi)) if in_plot(w)], to_val, cy, pitch),

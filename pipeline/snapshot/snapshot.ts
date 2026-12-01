@@ -16,7 +16,7 @@ import { fileURLToPath } from "node:url";
 import gateDefaults from "../../config/snapshot.json" with { type: "json" };
 import { CATALOG_FILES, type Catalog, type CatalogFile, type Manifest, type Price, type Snapshot } from "../../src/types/catalog.ts";
 import { assertValid, num, obj } from "../../src/types/validate.ts";
-import { validateCatalog } from "../../src/types/validators.ts";
+import { gameFps, validateCatalog } from "../../src/types/validators.ts";
 import { PART_FILES } from "../specs/candidates.ts";
 import { parseCsv } from "../specs/sources.ts";
 
@@ -38,6 +38,7 @@ export const SOURCES: Manifest["sources"] = [
   { name: "SpecRecs curated candidate sheets", url: null, license: null },
   { name: "SpecRecs GPU gaming sheet (data/source/gpu-data.csv)", url: null, license: null },
   { name: "GamersNexus CPU benchmarks", url: "https://gamersnexus.net/", license: null },
+  { name: "GamersNexus GPU benchmarks", url: "https://gamersnexus.net/", license: null },
   { name: "PassMark single-thread chart", url: "https://www.cpubenchmark.net/single-thread/", license: null },
   { name: "Blender Open Data", url: "https://opendata.blender.org/", license: "public domain" },
   { name: "Prices collected by hand via Pangoly and retailer listings", url: "https://pangoly.com/", license: null },
@@ -247,6 +248,13 @@ function main() {
   mkdirSync(tmp, { recursive: true });
   for (const f of CATALOG_FILES) writeFileSync(join(tmp, `${f}.json`), toJson(snapshot[f]));
   writeFileSync(join(tmp, "manifest.json"), `${JSON.stringify(snapshot.manifest, null, 2)}\n`);
+  // Per-game FPS for the results page (display only, so not part of the catalog or its version).
+  const games = join(ROOT, CANDIDATES, "game_fps.json");
+  if (existsSync(games)) {
+    const data: unknown = JSON.parse(readFileSync(games, "utf8"));
+    assertValid(gameFps, data, `${CANDIDATES}/game_fps.json`);
+    writeFileSync(join(tmp, "game_fps.json"), `${JSON.stringify(data)}\n`);
+  }
   rmSync(old, { recursive: true, force: true });
   if (existsSync(out)) renameSync(out, old);
   renameSync(tmp, out);

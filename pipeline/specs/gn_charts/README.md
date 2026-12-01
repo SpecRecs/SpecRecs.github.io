@@ -1,12 +1,20 @@
 # GamersNexus chart extractor
 
-Turns GN CPU benchmark chart images (`data/cpu_game_perf/*.png`) into `data/cpu_game_perf/gn_cpu_benchmarks.csv`.
-macOS only: OCR uses the built-in Vision framework.
+Turns GN benchmark chart images into CSVs. macOS only: OCR uses the built-in Vision framework.
+
+| Charts | Images (gitignored) | Output |
+|---|---|---|
+| CPU | `data/cpu_game_perf/*.png` | `data/cpu_game_perf/gn_cpu_benchmarks.csv` |
+| GPU | `data/gn_gpu_perf/*.png` | `data/gn_gpu_perf/gn_gpu_benchmarks.csv` |
 
 ```
 swiftc -O -o /tmp/gn_ocr pipeline/specs/gn_charts/ocr.swift
 python3 -I pipeline/specs/gn_charts/extract.py /tmp/gn_ocr out.csv data/cpu_game_perf/*.png
+python3 -I pipeline/specs/gn_charts/extract.py /tmp/gn_ocr out.csv data/gn_gpu_perf/*.png
 ```
+
+The extractor always names the label column `cpu_label`; the committed GPU CSV renames it to `gpu_label`
+and keeps only the columns the CPU CSV has (`gn.ts` reads either).
 
 How a value is accepted:
 
@@ -15,8 +23,18 @@ How a value is accepted:
   pixels against the axis. Averages must follow the chart's sorted order.
 - **1% / 0.1% lows**: kept only if the label sits where that value falls on the axis (within 3% of the average),
   or both OCR passes read it identically; the smaller is the 0.1% low. Unverified lows are left blank.
-- Rows that fail get a `REVIEW` status. The extractor's output then needs a manual pass: the one row in the
-  current CSV that OCR couldn't read (Dragon's Dogma 2, i7-14700K, 117.4) was entered by hand and says so in
-  `status`.
+- Rows that fail get a `REVIEW` status. The extractor's output then needs a manual pass: rows OCR couldn't
+  read were entered by hand from the image and say so in `status` (`manual: ...`).
 
-Checked against 136 hand-read averages (Cyberpunk 1080p/Medium, F1 25, Stellaris, Baldur's Gate 3): all exact.
+GPU charts differ from CPU charts in ways the extractor handles: settings in parentheses in the title
+("Starfield (1440p/Ultra)"), a test-system subtitle that starts with the CPU, "(1H26)" test dates, and
+averages close to the 1% low, where only a short stub of the blue bar shows past the 1% low label.
+
+Checked against hand-read values:
+
+- CPU: 136 averages (Cyberpunk 1080p/Medium, F1 25, Stellaris, Baldur's Gate 3), all exact; one row entered
+  by hand (Dragon's Dogma 2, i7-14700K, 117.4).
+- GPU: all 49 averages of Cyberpunk 1440p/Ultra, all exact after the fix for merged OCR boxes; 7 rows
+  entered by hand (Baldur's Gate 3 4K ×4, Wukong 1440p and 4K, Cyberpunk 1440p). Dragon's Dogma 2
+  1080p lists 97.7 below 97.5 in GN's own chart; the row is kept as printed.
+- Re-running the current extractor on the CPU images reproduces every committed CPU average.

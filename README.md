@@ -33,7 +33,7 @@ npm test           # unit and scenario tests (node --test)
 | `data/source/candidates/` | Curated candidate sheets: the parts the engine may recommend. Edit these; see its README |
 | `pipeline/specs/`, `data/candidates/` | Candidate import (`npm run candidates`) and its output: validated candidate files plus `report.md` |
 | `data/cpu_single/`, `pipeline/specs/passmark.ts` | PassMark single-thread marks for the catalog's CPUs (the source of CPU `single`). Refresh with `npm run passmark` |
-| `data/cpu_game_perf/`, `pipeline/specs/gn_charts/` | GamersNexus CPU benchmark charts, their extracted numbers (`gn_cpu_benchmarks.csv`, the source of CPU `gaming_fps`) and the macOS-only extractor |
+| `data/cpu_game_perf/`, `data/gn_gpu_perf/`, `pipeline/specs/gn_charts/` | GamersNexus CPU and GPU benchmark charts, their extracted numbers (`gn_cpu_benchmarks.csv` for CPU `gaming_fps`, `gn_gpu_benchmarks.csv` for GPU FPS) and the macOS-only extractor. The chart images are gitignored |
 | `test/types/`, `test/compatibility/`, `test/recommendation/`, `test/pages/`, `test/pipeline/`, `test/snapshot/` | Validator, fixture, compatibility, engine, results-page, import and snapshot tests |
 | `test/scenarios/` | End-to-end recommendation scenarios |
 | `test/coverage.mjs` | Search coverage test (`npm run coverage -- <label>`); see `docs/coverage.md` |

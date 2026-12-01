@@ -1,6 +1,6 @@
 // Runtime validators for every shared entity, plus validateCatalog() for cross-file checks.
 // The pipeline runs these before publishing (agent-plan §6, M5); tests run them on the fixtures.
-import type { Catalog, Manifest, Price } from "./catalog.ts";
+import type { Catalog, GameFps, GameFpsChart, Manifest, Price } from "./catalog.ts";
 import { CATALOG_FILES } from "./catalog.ts";
 import {
   BOARD_FORM_FACTORS, MEMORY_TYPES, PART_CATEGORIES, POWER_CONNECTORS, PSU_FORM_FACTORS, SIZE_CLASSES, SOCKETS, STYLE_TAGS,
@@ -140,6 +140,14 @@ export const price = obj<Price>({
   regular_price_usd: optional(positive()),
   discount_ends: optional(isoDate()),
   promo_code: optional(str()),
+});
+
+const gameFpsChart = obj<GameFpsChart>({ settings: str(), fps: arr(obj<GameFpsChart["fps"][number]>({ id: id(), fps: positive() })) });
+export const gameFps = obj<GameFps>({
+  source: str(),
+  gpu_test_system: str(),
+  cpu_test_system: str(),
+  games: arr(obj<GameFps["games"][number]>({ name: str(), gpu: record(RESOLUTIONS, gameFpsChart), cpu: nullable(gameFpsChart) })),
 });
 
 export const manifest = obj<Manifest>({

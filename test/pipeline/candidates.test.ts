@@ -3,8 +3,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
-import { buildCandidates, PART_FILES, type Inputs } from "../../pipeline/specs/candidates.ts";
-import { gnCpuId, gnGamingFps, readGnCsv, type GnRow } from "../../pipeline/specs/gn.ts";
+import { blendFps, buildCandidates, PART_FILES, SHEET_WEIGHT, type Inputs } from "../../pipeline/specs/candidates.ts";
+import { gnCpuId, gnGamingFps, gnGpuFps, gnGpuId, readGnCsv, type GnRow } from "../../pipeline/specs/gn.ts";
 import { readPassmarkCsv, readPassmarkPage, writePassmarkCsv } from "../../pipeline/specs/passmark.ts";
 import { normalizeIndex, parseCsv, readBlenderCpus, readGpuSheet } from "../../pipeline/specs/sources.ts";
 
@@ -56,6 +56,7 @@ describe("buildCandidates", () => {
     gpuSheetCsv: read("data/source/gpu-data.csv"),
     bench: JSON.parse(read("public/data/bench.json")),
     gnCsv: read("data/cpu_game_perf/gn_cpu_benchmarks.csv"),
+    gnGpuCsv: read("data/gn_gpu_perf/gn_gpu_benchmarks.csv"),
     passmarkCsv: read("data/cpu_single/passmark_single_thread.csv"),
   };
 
@@ -72,10 +73,53 @@ describe("buildCandidates", () => {
     assert.deepEqual([cpu("ryzen-5-5600x").single, cpu("ryzen-5-5600x").multi], [100, 100]);
     assert.ok(cpu("core-ultra-7-265k").single! > cpu("ryzen-7-9800x3d").single! && cpu("ryzen-7-9800x3d").single! > 100);
     assert.deepEqual(report.cpuWithoutSingle, []);
-    const b580 = catalog.gpu_families.find((g) => g.id === "arc-b580")!;
-    assert.deepEqual([b580.perf.r1080_fps, b580.perf.r1440_fps, b580.perf.r4k_fps, b580.upscaler], [76, 67, 35, "XeSS 3"]);
-    const ti16 = catalog.gpu_families.find((g) => g.id === "rtx-5060-ti-16gb")!;
-    assert.equal(ti16.perf.r4k_fps, 44); // the 16 GB row, not the 8 GB one
+    const family = (id: string) => catalog.gpu_families.find((g) => g.id === id)!;
+    assert.equal(family("arc-b580").upscaler, "XeSS 3");
+    // Not on GN's charts: every FPS comes from the 8 GB sheet row, not the 16 GB one.
+    const row8 = readGpuSheet(real.gpuSheetCsv).find((r) => r.name === "GeForce RTX 5060 Ti" && r.vram_gb === 8)!;
+    const ti8 = family("rtx-5060-ti-8gb").perf;
+    assert.deepEqual([ti8.r1080_fps, ti8.r1440_fps, ti8.r4k_fps], [row8.r1080_fps, row8.r1440_fps, row8.r4k_fps]);
+    assert.ok(!ti8.source.includes("GamersNexus"));
+  });
+
+  it("blends GPU sheet and GamersNexus FPS on one scale", () => {
+    const { catalog, report } = buildCandidates(real);
+    const sheet = readGpuSheet(real.gpuSheetCsv);
+    const perf = (id: string) => catalog.gpu_families.find((g) => g.id === id)!.perf;
+    const r5090 = sheet.find((r) => r.name === "GeForce RTX 5090" && r.vram_gb === 32)!;
+    assert.deepEqual([perf("rtx-5090").r1080_fps, perf("rtx-5090").r1440_fps, perf("rtx-5090").r4k_fps], [r5090.r1080_fps, r5090.r1440_fps, r5090.r4k_fps], "the anchor keeps its sheet values");
+    assert.ok(perf("rtx-4090").r4k_fps! < perf("rtx-5090").r4k_fps! && perf("rtx-5080").r4k_fps! < perf("rtx-4090").r4k_fps!);
+    // Every used value is the blend of the two reported inputs, and lies between them.
+    for (const row of report.gnGpu.rows) for (const { used, sheet: s, gn, games } of Object.values(row.fps)) {
+      assert.equal(used, blendFps(s, gn, games), row.id);
+      if (s !== null && gn !== null) assert.ok(used! >= Math.min(s, Math.round(gn)) && used! <= Math.max(s, Math.round(gn)), row.id);
+    }
+    assert.match(perf("rx-9070-xt").source, /gpu-data\.csv line \d+ .*\+ GamersNexus GPU charts \(games: 1080p \d+, 1440p \d+, 4K \d+;.*weighted geometric mean/);
+    // CPU caps stay anchored to the same 1080p value.
+    assert.equal(catalog.cpus.find((c) => c.id === "ryzen-7-9800x3d")!.perf.gaming_fps, perf("rtx-5090").r1080_fps);
+    assert.ok(report.gnGpu.byRes.r4k_fps.games.length >= 3);
+  });
+
+  it("collects GN's per-game FPS for the results page", () => {
+    const { gameFps } = buildCandidates(real);
+    const game = (name: string) => gameFps.games.find((g) => g.name === name)!;
+    // CPU and GPU charts name the game differently ("FFXIV: Dawntrail Benchmark" / "FFXIV Dawntrail").
+    assert.ok(game("FFXIV Dawntrail").cpu?.fps.some((e) => e.id === "ryzen-7-9800x3d"));
+    assert.equal(game("Black Myth: Wukong").cpu, null, "not in GN's CPU charts");
+    // Crimson Desert has a 6-card "Cinematic" chart too; the main chart is kept.
+    assert.match(game("Crimson Desert").gpu["1440p"]!.settings, /Ultra\/NoRT/);
+    // Cyberpunk has CPU charts at High and Medium; the heavier (High) one is kept.
+    assert.equal(game("Cyberpunk 2077: Phantom Liberty").cpu!.settings, "1080p/High");
+    assert.equal(game("Cyberpunk 2077: Phantom Liberty").gpu["1440p"]!.fps.find((e) => e.id === "rx-7900-xtx")!.fps, 123.6);
+    assert.ok(gameFps.games.every((g) => Object.values(g.gpu).every((c) => c.fps.every((e) => !e.id.startsWith("gtx-")))), "catalog families only");
+  });
+
+  it("weights the sheet as SHEET_WEIGHT games and GN by its game count", () => {
+    assert.equal(blendFps(100, 100 * 1.21, SHEET_WEIGHT), 110, "equal weights: geometric mean");
+    assert.equal(blendFps(100, 50, 0), 100, "no GN games: sheet");
+    assert.ok(blendFps(100, 200, 1)! < 110, "one GN game barely moves it");
+    assert.equal(blendFps(null, 80.4, 3), 80, "GN alone with enough games");
+    assert.equal(blendFps(null, 80, 2), null, "GN alone with too few games");
   });
 
   it("strips the sheet-only keys and gives every record a source", () => {
@@ -124,8 +168,8 @@ describe("GamersNexus CPU charts", () => {
     }
   });
 
-  const row = (game: string, cpu_label: string, avg: number, extra: Partial<GnRow> = {}): GnRow =>
-    ({ game, res_settings: "1080p/High", metric: "fps", cpu_label, avg, status: "ok", ...extra });
+  const row = (game: string, label: string, avg: number, extra: Partial<GnRow> = {}): GnRow =>
+    ({ game, res_settings: "1080p/High", metric: "fps", label, avg, status: "ok", ...extra });
 
   it("averages ratios to the reference per game, then across games (geometric means)", () => {
     const g = gnGamingFps([
@@ -156,6 +200,59 @@ describe("GamersNexus CPU charts", () => {
     const rows = readGnCsv(read("data/cpu_game_perf/gn_cpu_benchmarks.csv"));
     assert.ok(rows.length > 400);
     assert.ok(rows.every((r) => r.avg === null || Number.isFinite(r.avg)));
+  });
+});
+
+describe("GamersNexus GPU charts", () => {
+  it("maps GN labels to family IDs, including OCR slips and VRAM splits", () => {
+    const cases: [string, string][] = [
+      ["NVIDIA RTX 5090 FE", "rtx-5090"],
+      ["ASUS RTX 4070 TI Super TUF", "rtx-4070-ti-super"],
+      ["EVGA RTX 3090 TIFTW3 Ultra", "rtx-3090-ti"],
+      ["ASUS RTX 5070 TI", "rtx-5070-ti"],
+      ["Sapphire RX 7900 XTX Nitro", "rx-7900-xtx"],
+      ["PowerColor RX 7900 ХТ Hellhound", "rx-7900-xt"], // Cyrillic ХТ
+      ["Yeston RX 9070 GRE", "rx-9070-gre"],
+      ["Sapphire RX 9070 Pulse (", "rx-9070"],
+      ["Intel Arc B580 Ref", "arc-b580"],
+      ["PNY RTX 5060 Ti", "rtx-5060-ti-16gb"],
+      ["NVIDIA RTX 4060 Ti 8GB", "rtx-4060-ti-8gb"],
+      ["EVGA RTX 3060 XC Black", "rtx-3060-12gb"],
+      ["Acer Arc A770 BiFrost", "arc-a770-16gb"],
+    ];
+    for (const [label, id] of cases) assert.equal(gnGpuId(label), id, label);
+    for (const v of ["Steam Machine 2x16GB RAM", "DIY Steam Machine 9060 XT", "Intel Arc Pro B70", "* NVIDIA RTX 5090 FE MAX SETTINGS", "Sapphire Rx /900 X x eNitro"]) {
+      assert.equal(gnGpuId(v), null, v);
+    }
+  });
+
+  const row = (game: string, res: string, label: string, avg: number): GnRow => ({ game, res_settings: res, metric: "fps", label, avg, status: "ok" });
+
+  it("scores each resolution separately against the reference", () => {
+    const g = gnGpuFps([
+      row("A", "1080p/Ultra", "NVIDIA RTX 5090 FE", 200), row("A", "1080p/Ultra", "NVIDIA RTX 5070 FE", 150),
+      row("A", "1440p/Ultra", "NVIDIA RTX 5090 FE", 160), row("A", "1440p/Ultra", "NVIDIA RTX 5070 FE", 80),
+      row("A", "4K/Ultra", "NVIDIA RTX 5090 FE", 100), row("A", "4K/Ultra", "NVIDIA RTX 5070 FE", 40),
+    ], "rtx-5090");
+    assert.deepEqual([g.r1080_fps, g.r1440_fps, g.r4k_fps].map((r) => r.byId.get("rtx-5070")!.ratio), [0.75, 0.5, 0.4]);
+  });
+
+  it("scores a chart without the reference through the bridge part", () => {
+    const rows = ["1080p", "1440p", "4K"].flatMap((res) => [
+      row("A", `${res}/Ultra`, "NVIDIA RTX 5090 FE", 100), row("A", `${res}/Ultra`, "NVIDIA RTX 4090 Cybertank", 80), // 4090 = 0.8
+      row("B", `${res}/Ultra`, "NVIDIA RTX 4090 Cybertank", 50), row("B", `${res}/Ultra`, "NVIDIA RTX 5070 FE", 25), // 5070 = 0.5 × 0.8
+    ]);
+    const g = gnGpuFps(rows, "rtx-5090", "rtx-4090").r4k_fps;
+    assert.deepEqual([g.games, g.bridgedGames], [["A", "B"], ["B"]]);
+    assert.ok(Math.abs(g.byId.get("rtx-5070")!.ratio - 0.4) < 1e-12);
+    assert.ok(Math.abs(g.byId.get("rtx-4090")!.ratio - 0.8) < 1e-12, "the bridge's own ratio isn't changed by its bridged charts");
+    assert.equal(gnGpuFps(rows, "rtx-5090").r4k_fps.byId.has("rtx-5070"), false, "no bridge: chart B is skipped");
+  });
+
+  it("reads the extracted CSV", () => {
+    const rows = readGnCsv(read("data/gn_gpu_perf/gn_gpu_benchmarks.csv"));
+    assert.ok(rows.length > 1000);
+    assert.ok(rows.every((r) => r.avg !== null && Number.isFinite(r.avg) && !r.status.startsWith("REVIEW")));
   });
 });
 
