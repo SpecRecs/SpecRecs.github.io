@@ -8,7 +8,7 @@ Needs Node 22.18 or later.
 
 ```
 npm install
-npm run dev        # dev server at http://localhost:5173 (open /build.html for the "My PC" page)
+npm run dev        # dev server at http://localhost:5173
 npm run build      # type-check, then build to dist/
 npm run preview    # serve the built dist/ locally
 npm run typecheck  # type-check the site, fixtures and tests
@@ -19,11 +19,12 @@ npm test           # unit and scenario tests (node --test)
 
 | Path | What it is |
 |---|---|
-| `index.html`, `build.html` | Pages (Vite entry points) |
+| `index.html`, `survey.html`, `results.html`, `saved.html`, `about.html`, `build.html` | Pages (Vite entry points): home, survey, results, saved builds, about, and My PC. The React pages share a header and footer (`src/ui/Layout.tsx`); `build.html` mounts the same header and footer around its own content |
 | `src/types/` | Shared types and runtime validators: the contracts every module builds against (`docs/agent-plan.md` §5) |
 | `src/compatibility/` | Compatibility engine: `checkBuild()` and per-pair helpers. Tunables in `config/compatibility.json` |
 | `src/recommendation/`, `src/explanations/` | Recommendation engine (`recommend()`) and reason templates (`explain()`). Weights and thresholds in `config/` |
 | `src/pages/questionnaire/`, `src/pages/results/` | Home page (React): the questionnaire, then the recommendations. Results load the published snapshot from `public/data/catalog/` |
+| `src/pages/home/`, `src/pages/saved/`, `src/pages/about/`, `src/saved/`, `src/ui/` | Home, Saved builds and About pages; saved builds and share links (`src/saved/store.ts`, browser storage only); shared header, footer and light/dark theme |
 | `fixtures/` | Hand-written test catalog and sample requests |
 | `src/build/` | "My PC" page: `sources.ts` (data sources and mappers), `search.ts` (search, no DOM), `main.ts` (UI) |
 | `public/data/` | Lookup datasets for the My PC page, served as `/data/*.json`. Rebuild with `npm run data` |

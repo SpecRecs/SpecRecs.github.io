@@ -1,0 +1,9 @@
+.saved-section { margin-bottom: 28px; }
+.saved-section h2 { font-size: 1.15rem; margin: 0 0 12px; }
+.saved-meta { color: var(--muted); font-size: 0.85rem; margin: 0; }
+.price-change { margin: 0 0 4px; font-size: 0.9rem; }
+.price-change.up { color: var(--accent); }
+.price-change.down { color: var(--sale); }
+.price-gone { color: var(--accent); }
+.mypc { max-width: 520px; }
+.empty p { margin: 0 0 12px; }

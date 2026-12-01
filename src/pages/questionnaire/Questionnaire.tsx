@@ -1,28 +1,41 @@
 import { useEffect, useRef, useState } from "react";
 import type { UserRequest } from "../../types/request.ts";
-import { Results } from "../results/Results.tsx";
 import { clean, labelFor, stepError, visibleSteps, type Step } from "./flow.ts";
 import { clearRequest, loadRequest, saveRequest } from "./store.ts";
 
-// Where upgraders enter their current parts. New builds never go there.
+// Where upgraders enter their current parts (new builds never go there), and where everyone ends up.
 const MY_PC_PAGE = "build.html";
+const RESULTS_PAGE = "results.html";
+
+// survey.html?restart=1 starts a fresh search (the home page's "Start a new search").
+function initialRequest(): UserRequest {
+  if (new URLSearchParams(window.location.search).get("restart")) {
+    clearRequest();
+    window.history.replaceState(null, "", window.location.pathname);
+    return {};
+  }
+  return loadRequest();
+}
 
 export function Questionnaire() {
-  const [request, setRequest] = useState<UserRequest>(loadRequest);
+  const [request, setRequest] = useState<UserRequest>(initialRequest);
   const steps = visibleSteps(request);
   const reviewIndex = steps.length - 1;
-  // A returning user who already finished lands on the results. Upgraders finish here, then enter
-  // their parts on the My PC page, whose "See recommendations" link brings them back.
+  // A returning user who already finished (e.g. "Edit answers" on the results page) lands on the review
+  // step. Upgraders finish here, then enter their parts on the My PC page, which links to the results.
   const [index, setIndex] = useState(() => (request.completed_at ? reviewIndex : 0));
-  const [done, setDone] = useState(() => !!request.completed_at);
   const [showError, setShowError] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
 
   const step = steps[Math.min(index, reviewIndex)];
   const error = stepError(step, request);
 
-  // Results focuses its own heading.
-  useEffect(() => { if (!done) heading.current?.focus(); }, [index, done]);
+  // Focus the step heading when the step changes (not on first load, so the page starts at the top).
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) { first.current = false; return; }
+    heading.current?.focus();
+  }, [index]);
 
   function update(patch: Partial<UserRequest>) {
     const next = clean({ ...request, ...patch });
@@ -43,19 +56,7 @@ export function Questionnaire() {
     const finished = { ...request, completed_at: new Date().toISOString() };
     saveRequest(finished);
     setRequest(finished);
-    if (finished.mode === "upgrade") window.location.href = MY_PC_PAGE;
-    else setDone(true);
-  }
-
-  function startOver() {
-    clearRequest();
-    setRequest({});
-    setDone(false);
-    goTo(0);
-  }
-
-  if (done) {
-    return <Results request={request} onStartOver={startOver} onEditAnswers={() => { setDone(false); goTo(reviewIndex); }} />;
+    window.location.href = finished.mode === "upgrade" ? MY_PC_PAGE : RESULTS_PAGE;
   }
 
   return (

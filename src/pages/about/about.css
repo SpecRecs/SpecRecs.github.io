@@ -1,0 +1,16 @@
+.about section { margin-top: 28px; }
+.about h2 { font-size: 1.2rem; margin: 0 0 10px; }
+.about p, .about li { color: var(--text); }
+.about ul, .about ol { padding-left: 20px; display: grid; gap: 8px; }
+.authors { list-style: none; padding: 0 !important; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.authors li {
+  display: flex; align-items: center; gap: 12px; padding: 12px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow);
+}
+.authors div { display: grid; }
+.authors span:not(.avatar) { color: var(--muted); font-size: 0.9rem; }
+.avatar {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  background: color-mix(in srgb, var(--brand) 22%, var(--card)); color: var(--brand); font-weight: 700;
+}
+.about .actions { margin-top: 32px; justify-content: center; }

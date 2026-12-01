@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import { loadBuild } from "../../build/store.ts";
+import { addSaved, buildKey, loadSaved, shareUrl, toSaved } from "../../saved/store.ts";
 import { date, pct, usd } from "../../explanations/index.ts";
 import { DEFAULT_ENGINE_CONFIG, explain, explainWarning, recommend } from "../../recommendation/index.ts";
 import type { GameFps, Snapshot } from "../../types/catalog.ts";
@@ -52,7 +53,7 @@ export function Results({ request, onEditAnswers, onStartOver }: Props) {
   if (!snapshot) {
     return (
       <section className="recs-page">
-        <h2 ref={heading} tabIndex={-1}>{title}</h2>
+        <h1 ref={heading} tabIndex={-1}>{title}</h1>
         {error ? (
           <div className="panel lead" role="alert">
             <p>We couldn't load the parts catalog. Check your connection and try again.</p>
@@ -92,7 +93,7 @@ function Picks({ snapshot, request, title, heading, actions }: {
 
   return (
     <section className="recs-page">
-      <h2 ref={heading} tabIndex={-1}>{title}</h2>
+      <h1 ref={heading} tabIndex={-1}>{title}</h1>
       <p className="notice">
         Prices were checked at US retailers on {date(checked)} and may have changed. Check the store before buying.
       </p>
@@ -104,7 +105,7 @@ function Picks({ snapshot, request, title, heading, actions }: {
           <div className="recs">
             {recs.map((r) => (
               <Card key={r.parts.map((p) => p.part_id).join("|")} rec={r} request={request} nameOf={nameOf} saleOf={saleOf}
-                perGame={perGameOf(r)} />
+                perGame={perGameOf(r)} actions={<CardActions rec={r} request={request} nameOf={nameOf} />} />
             ))}
           </div>
         )}
@@ -133,9 +134,9 @@ function CurrentParts({ matched, unmatched }: { matched: string[]; unmatched: st
   );
 }
 
-function Card({ rec, request, nameOf, saleOf, perGame }: {
+function Card({ rec, request, nameOf, saleOf, perGame, actions }: {
   rec: Recommendation; request: UserRequest; nameOf: (id: string) => string; saleOf: ReturnType<typeof discounts>;
-  perGame: ReturnType<typeof perGameFps> | null;
+  perGame: ReturnType<typeof perGameFps> | null; actions: ReactNode;
 }) {
   const gaming = rec.perf_estimate.gaming;
   const { single, multi } = rec.perf_estimate;
@@ -184,6 +185,7 @@ function Card({ rec, request, nameOf, saleOf, perGame }: {
           <ul className="warnings">{rec.warnings.map((w, i) => <li key={i}>{explainWarning(w, nameOf)}</li>)}</ul>
         </>
       )}
+      {actions}
     </article>
   );
 }
@@ -224,6 +226,32 @@ function GamingFps({ fps, resolution, limitedBy, perGame }: {
         {gpuOnly && <> * GamersNexus didn't test this CPU in that game, so it shows the GPU result.</>}
       </p>
     </details>
+  );
+}
+
+// Save this build (to the Saved page) or copy a link that opens it for someone else.
+function CardActions({ rec, request, nameOf }: { rec: Recommendation; request: UserRequest; nameOf: (id: string) => string }) {
+  const key = buildKey(rec);
+  const [saved, setSaved] = useState(() => loadSaved().some((b) => b.key === key));
+  const [copied, setCopied] = useState(false);
+  const snapshot = () => toSaved(rec, request, nameOf, new Date().toISOString());
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(shareUrl(snapshot(), window.location.origin));
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      window.prompt("Copy this link:", shareUrl(snapshot(), window.location.origin));
+    }
+  };
+  return (
+    <div className="card-actions">
+      {saved
+        ? <a className="button saved" href="saved.html">✓ Saved</a>
+        : <button type="button" onClick={() => { addSaved(snapshot()); setSaved(true); }}>Save build</button>}
+      <button type="button" onClick={() => void copy()}>Copy link</button>
+      <span className="toast" role="status">{copied ? "Link copied" : ""}</span>
+    </div>
   );
 }
 

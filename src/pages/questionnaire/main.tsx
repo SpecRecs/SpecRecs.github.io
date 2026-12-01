@@ -1,11 +1,13 @@
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
+import { mountPage } from "../../ui/Layout.tsx";
 import { Questionnaire } from "./Questionnaire.tsx";
 import "./questionnaire.css";
-import "../results/results.css";
 
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
+mountPage("survey", (
+  <main className="page page-narrow">
+    <div className="page-head">
+      <h1>Find your build</h1>
+      <p className="lead">A few questions. Your answers stay in this browser.</p>
+    </div>
     <Questionnaire />
-  </StrictMode>
-);
+  </main>
+));

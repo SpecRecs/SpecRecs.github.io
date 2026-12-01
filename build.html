@@ -3,31 +3,42 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SpecRecs My PC</title>
+  <title>My PC · SpecRecs</title>
+  <meta name="description" content="List the parts in your current PC so SpecRecs can recommend upgrades that build on what you have.">
+  <!-- Link previews (Discord, Slack, iMessage, social sites) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SpecRecs">
+  <meta property="og:title" content="My PC · SpecRecs">
+  <meta property="og:description" content="List the parts in your current PC so SpecRecs can recommend upgrades that build on what you have.">
+  <meta property="og:url" content="https://specrecs.github.io/build.html">
+  <meta property="og:image" content="https://specrecs.github.io/android-chrome-512x512.png">
+  <meta property="og:image:alt" content="SpecRecs logo: a chip inside a gear">
+  <meta name="twitter:card" content="summary">
+  <!-- Icons -->
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#0d0d12">
+  <meta name="theme-color" content="#0d0d12" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+  <!-- Apply a saved light/dark choice before first paint (see src/ui/theme.ts) -->
+  <script>try{var t=localStorage.getItem("specrecs.theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Monoton&display=swap" rel="stylesheet">
 </head>
 <body>
-  <header>
-    <h1><a href="./" title="Back to your answers">SpecRecs</a></h1>
-    <p class="tagline">Tell us what's in your PC.</p>
+  <div id="site-header"></div>
+  <div class="page mypc-head" id="main">
+    <h1>My PC</h1>
+    <p class="lead">Tell us what's in your PC, so upgrade recommendations build on what you have.</p>
     <div id="summary" class="summary" aria-live="polite"></div>
-  </header>
-  <main id="categories"></main>
-  <nav class="next"><a href="./">See recommendations</a></nav>
-  <footer>
-    GPU, CPU and storage data from <a href="https://www.techpowerup.com/database-licensing/" target="_blank" rel="noopener">TechPowerUp</a>,
-    with offline GPU data from <a href="https://gpuark.com/" target="_blank" rel="noopener">GPU Ark</a> (CC BY 4.0).
-    CPU, storage, RAM, motherboard and PSU data from <a href="https://github.com/docyx/pc-part-dataset" target="_blank" rel="noopener">docyx/pc-part-dataset</a> (MIT).
-    Render scores from <a href="https://opendata.blender.org/" target="_blank" rel="noopener">Blender Open Data</a> (public domain).
-  </footer>
+  </div>
+  <main id="categories" tabindex="-1"></main>
+  <nav class="next"><a class="button primary large" href="results.html">See recommendations</a></nav>
+  <div id="site-footer"></div>
   <script type="module" src="/src/build/main.ts"></script>
+  <script type="module" src="/src/ui/chrome.tsx"></script>
 </body>
 </html>

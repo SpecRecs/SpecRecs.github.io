@@ -1,13 +1,6 @@
-@import "../../styles/base.css";
-
-main { max-width: 560px; margin: 0 auto; padding: 16px; }
-.panel {
-  background: var(--card); border: 1px solid var(--line);
-  border-radius: 10px; padding: 20px 16px;
-}
+/* Survey page. Shared styles (panel, buttons, colours) are in src/styles/base.css. */
 .panel h2 { margin: 0 0 14px; font-size: 1.25rem; }
-.panel h2:focus { outline: none; }
-.lead { color: var(--muted); margin: 0 0 14px; }
+.lead { margin: 0 0 14px; }
 
 .progress { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; }
 .progress > div { height: 100%; background: var(--accent); transition: width 0.2s; }
@@ -36,11 +29,4 @@ main { max-width: 560px; margin: 0 auto; padding: 16px; }
 .summary-row dd { margin: 0; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
 
 .error { color: var(--accent); font-size: 0.9rem; margin: 12px 0 0; }
-.actions { display: flex; justify-content: space-between; gap: 8px; margin-top: 18px; }
-.actions button { font-size: 0.95rem; padding: 8px 16px; }
-.actions .primary { margin-left: auto; }
 
-.sr-only {
-  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
-}
