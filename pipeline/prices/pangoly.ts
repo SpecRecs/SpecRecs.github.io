@@ -164,6 +164,8 @@ async function fetchPage(slug: string): Promise<string> {
   const res = await fetch(SITE + slug, { headers: { "user-agent": USER_AGENT, accept: "text/html" } });
   const html = await res.text();
   if (isChallenge(html)) throw new Error(`${slug}: Cloudflare challenge (HTTP ${res.status}); try again later or use prices_manual.csv`);
+  // Cloudflare refuses some networks outright (e.g. GitHub Actions' data centers, 2026-12-01).
+  if (res.status === 403) throw new Error(`${slug}: blocked by Cloudflare (HTTP 403); run npm run prices from another network`);
   if (!res.ok) throw new Error(`${slug}: HTTP ${res.status}`);
   return html;
 }
@@ -201,7 +203,7 @@ async function main() {
     if (failures.some((f) => /Cloudflare/.test(f))) break;
     const row = pickOffer(productId, pages, checked);
     if (row) rows.push(row);
-    else failures.push(`${productId}: no offers on its page`);
+    else if (pages.length) failures.push(`${productId}: no offers on its page`); // (an unreadable page is already listed)
     process.stdout.write(".");
   }
   process.stdout.write("\n");
