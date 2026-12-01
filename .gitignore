@@ -40,3 +40,5 @@ dist/
 data/raw/
 
 *.png
+# Site icons are served from public/
+!public/*.png
