@@ -33,8 +33,10 @@ export interface EngineConfig {
   imbalance_ratio: number;
   // Prices older than this, relative to the newest price in the catalog, get a price_stale warning.
   stale_price_days: number;
-  // New builds get the cheapest drive at least this big.
-  min_storage_gb: number;
+  // Storage for new builds: at least min_gb, raised to the largest tier whose cheapest drive costs at
+  // most that tier's max_budget_share of the budget (same idea as memory, one ladder for every
+  // purpose). The first tier is the recommended size (below it, a storage_below_preferred warning).
+  storage: { min_gb: number; tiers: MemoryTier[] };
   // Memory for new purchases: at least min_gb, raised to the largest of the purpose's tiers whose
   // cheapest kit (for the platform's memory type) costs at most that tier's max_budget_share of the
   // budget. Tiers are per purpose (gaming gains nothing past 32 GB; productivity does) and in ascending
@@ -60,7 +62,7 @@ assertValid(
     min_gain_pct: num({ min: 0 }),
     imbalance_ratio: num({ min: 1 }),
     stale_price_days: num({ min: 0 }),
-    min_storage_gb: num({ min: 0 }),
+    storage: obj<EngineConfig["storage"]>({ min_gb: num({ min: 0 }), tiers }),
     memory: obj<EngineConfig["memory"]>({
       min_gb: num({ min: 0 }),
       tiers: obj<Record<Purpose, MemoryTier[]>>(Object.fromEntries(PURPOSES.map((p) => [p, tiers])) as Shape<Record<Purpose, MemoryTier[]>>),

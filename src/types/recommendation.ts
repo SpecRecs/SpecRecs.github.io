@@ -42,7 +42,9 @@ export type Reason =
   | { type: "platform_change"; requires: PartCategory[]; cost_usd: number }
   | { type: "keep_part"; component: PartCategory; part_name: string }
   | { type: "budget_fit"; total_cost_usd: number; budget_max_usd: number }
-  | { type: "preference_match"; preference: "size" | "style"; component: PartCategory; value: string };
+  | { type: "preference_match"; preference: "size" | "style"; component: PartCategory; value: string }
+  // The build uses the cooler that ships with its new CPU instead of buying one.
+  | { type: "bundled_cooler"; cpu_name: string };
 
 export type ReasonType = Reason["type"];
 
@@ -55,7 +57,9 @@ export type Warning =
   | { type: "price_stale"; product_id: Id; last_checked: IsoDate }
   // New memory below the preferred size because that size costs more than its share of the budget
   // (EngineConfig.memory). preferred_price_usd: the cheapest kit at the preferred size, if any is priced.
-  | { type: "memory_below_preferred"; capacity_gb: number; preferred_gb: number; preferred_price_usd: number | null };
+  | { type: "memory_below_preferred"; capacity_gb: number; preferred_gb: number; preferred_price_usd: number | null }
+  // The same for the new build's drive (EngineConfig.storage).
+  | { type: "storage_below_preferred"; capacity_gb: number; preferred_gb: number; preferred_price_usd: number | null };
 
 // recommend() returns only distinct builds (1-3). A build that wins several categories is returned
 // once, with every category it won, in best_fit, best_value, performance order.

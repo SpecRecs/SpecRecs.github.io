@@ -36,6 +36,8 @@ export interface Cpu extends PartBase {
   threads: number;
   tdp_w: number | null;
   integrated_graphics: boolean | null;
+  // Ships with a cooler in the box (e.g. AMD Wraith Stealth, Intel Laminar), so a build needs no other.
+  bundled_cooler: boolean | null;
   release_year: number | null;
   perf: CpuPerf;
 }

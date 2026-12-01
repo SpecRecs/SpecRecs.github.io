@@ -152,6 +152,9 @@ export function toRecommendation(ctx: Context, s: Scored, categories: Recommenda
     if (slot?.price) reasons.push({ type: "price_performance", component, metric: primaryMetric, value: s.primary, price_usd: slot.price.price_usd });
   }
   if (Number.isFinite(ctx.budget)) reasons.push({ type: "budget_fit", total_cost_usd: c.cost_usd, budget_max_usd: ctx.budget });
+  if (c.cpu?.price && c.cpu.part.bundled_cooler === true && !has("cooler") && (!upgrade || !current.cooler)) {
+    reasons.push({ type: "bundled_cooler", cpu_name: c.cpu.part.name });
+  }
   if (c.case?.price && request.size_pref && request.size_pref !== "none" && c.case.part.size_class === request.size_pref) {
     reasons.push({ type: "preference_match", preference: "size", component: "case", value: request.size_pref });
   }
@@ -183,7 +186,9 @@ function warnings(ctx: Context, s: Scored, has: (k: PartCategory) => boolean): W
     if (!cur.gpu) out.push({ type: "missing_info", component: "gpu", field: "model" });
     if (!cur.motherboard && cpuChanged) out.push({ type: "missing_info", component: "motherboard", field: "socket" });
     if (!cur.memory && (cpuChanged || has("motherboard"))) out.push({ type: "missing_info", component: "memory", field: "memory_type" });
-    if (!cur.cooler && cpuChanged) out.push({ type: "missing_info", component: "cooler", field: "supported_sockets" });
+    // A new CPU with a box cooler brings its own, so the old cooler's socket support doesn't matter.
+    const boxed = cpuChanged && c.cpu?.part.bundled_cooler === true;
+    if (!cur.cooler && cpuChanged && !boxed) out.push({ type: "missing_info", component: "cooler", field: "supported_sockets" });
     if (!cur.psu && (cpuChanged || has("gpu"))) out.push({ type: "missing_info", component: "psu", field: "wattage_w" });
     if (!cur.case && (has("gpu") || has("motherboard"))) out.push({ type: "missing_info", component: "case", field: "max_gpu_length_mm" });
   }
@@ -199,6 +204,11 @@ function warnings(ctx: Context, s: Scored, has: (k: PartCategory) => boolean): W
   if (kit && kit.capacity_gb < recommended) {
     const target = ctx.memory.get(kit.memory_type);
     out.push({ type: "memory_below_preferred", capacity_gb: kit.capacity_gb, preferred_gb: recommended, preferred_price_usd: target?.preferred_price_usd ?? null });
+  }
+
+  const drive = c.storage?.price ? c.storage.part : undefined;
+  if (drive && drive.capacity_gb < ctx.config.storage.tiers[0].gb) {
+    out.push({ type: "storage_below_preferred", capacity_gb: drive.capacity_gb, preferred_gb: ctx.config.storage.tiers[0].gb, preferred_price_usd: ctx.storage.preferred_price_usd });
   }
 
   const preferred = ctx.request.budget_preferred_usd;

@@ -12,8 +12,9 @@ const cpu = (
   id: string, name: string, manufacturer: string, socket: Cpu["socket"], memory_types: Cpu["memory_types"],
   cores: number, threads: number, tdp_w: number, release_year: number, gaming_fps: number, single: number, multi: number,
   integrated_graphics = false,
+  bundled_cooler = false,
 ): Cpu => ({
-  id, name, manufacturer, socket, memory_types, cores, threads, tdp_w, integrated_graphics, release_year,
+  id, name, manufacturer, socket, memory_types, cores, threads, tdp_w, integrated_graphics, bundled_cooler, release_year,
   perf: { gaming_fps, single, multi, source: SOURCE },
   source: SOURCE,
 });

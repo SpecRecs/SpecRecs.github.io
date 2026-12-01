@@ -40,6 +40,8 @@ export function explain(reason: Reason): string {
       return `Uses ${usd(reason.total_cost_usd)} of your ${usd(reason.budget_max_usd)} budget.`;
     case "preference_match":
       return `The ${PART[reason.component]} matches your ${reason.preference} preference (${reason.value}).`;
+    case "bundled_cooler":
+      return `Uses the cooler that comes in the box with the ${reason.cpu_name}, so there's no cooler to buy.`;
   }
 }
 
@@ -65,6 +67,9 @@ const FIELD: Record<string, string> = {
   supported_sockets: "socket support", max_gpu_length_mm: "GPU clearance",
 };
 
+// Drive sizes: 500 GB, 1 TB, 2 TB.
+const size = (gb: number) => (gb >= 1000 ? `${gb / 1000} TB` : `${gb} GB`);
+
 // nameOf turns a product ID into a display name; by default the ID is shown.
 export function explainWarning(warning: Warning, nameOf: (id: string) => string = (id) => id): string {
   switch (warning.type) {
@@ -82,6 +87,8 @@ export function explainWarning(warning: Warning, nameOf: (id: string) => string 
       return `Costs ${usd(warning.total_cost_usd)}, more than your preferred ${usd(warning.budget_preferred_usd)}.`;
     case "price_stale":
       return `The ${nameOf(warning.product_id)} price was last checked ${date(warning.last_checked)}, so it may have changed.`;
+    case "storage_below_preferred":
+      return `A ${size(warning.capacity_gb)} drive holds the operating system and a few large games.${warning.preferred_price_usd !== null ? ` ${size(warning.preferred_gb)} drives cost ${usd(warning.preferred_price_usd)} right now, so this build puts that money toward the rest of the PC.` : ""} A second drive is easy to add later.`;
     case "memory_below_preferred":
       return `${warning.capacity_gb} GB of memory runs most games well.${warning.preferred_price_usd !== null ? ` ${warning.preferred_gb} GB kits cost ${usd(warning.preferred_price_usd)} right now, so this build puts that money toward the rest of the PC.` : ""} Some newer games and heavy multitasking use more, and you can add memory later.`;
   }

@@ -1,5 +1,5 @@
 {
-  "version": "7d16fe895cf5",
+  "version": "d57e86bb35b9",
   "built_at": "2026-12-01",
   "counts": {
     "cpus": 24,
@@ -10,8 +10,8 @@
     "psus": 5,
     "cases": 5,
     "coolers": 5,
-    "storage": 5,
-    "prices": 91
+    "storage": 29,
+    "prices": 112
   },
   "sources": [
     {

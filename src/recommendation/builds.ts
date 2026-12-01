@@ -42,6 +42,8 @@ export interface Context {
   cache: Map<string, unknown>;
   // Per memory type: the capacity new kits must have, and the cheapest kit at the preferred size.
   memory: Map<string, MemoryTarget>;
+  // The capacity a new build's drive must have, and the cheapest drive at the preferred size.
+  storage: MemoryTarget;
 }
 
 export interface MemoryTarget {
@@ -83,6 +85,7 @@ export function makeContext(request: UserRequest, catalog: Catalog, config: Engi
     current: mode === "upgrade" ? resolveCurrent(request, catalog, families) : { storage: [] },
     cache: new Map(),
     memory: memoryTargets(catalog.memory, prices, request.budget_max_usd ?? Infinity, memoryRule(config, request.purpose ?? config.default_purpose)),
+    storage: sizeTarget(catalog.storage, prices, request.budget_max_usd ?? Infinity, config.storage),
   };
 }
 
@@ -98,19 +101,23 @@ export const memoryRule = (config: EngineConfig, purpose: Purpose): MemoryRule =
 // tier's max_budget_share of the budget, else min_gb.
 export function memoryTargets(kits: Memory[], prices: Map<Id, Price>, budget: number, rule: MemoryRule): Map<string, MemoryTarget> {
   const out = new Map<string, MemoryTarget>();
-  for (const type of new Set(kits.map((k) => k.memory_type))) {
-    const cheapest = (gb: number) => {
-      const p = kits.filter((k) => k.memory_type === type && k.capacity_gb >= gb && prices.has(k.id)).map((k) => prices.get(k.id)!.price_usd);
-      return p.length ? Math.min(...p) : null;
-    };
-    let gb = rule.min_gb;
-    for (const tier of rule.tiers) {
-      const price = cheapest(tier.gb);
-      if (price !== null && price <= tier.max_budget_share * budget) gb = Math.max(gb, tier.gb);
-    }
-    out.set(type, { gb, preferred_price_usd: cheapest(rule.tiers[0].gb) });
-  }
+  for (const type of new Set(kits.map((k) => k.memory_type))) out.set(type, sizeTarget(kits.filter((k) => k.memory_type === type), prices, budget, rule));
   return out;
+}
+
+// The size rule shared by memory and storage: the largest tier whose cheapest priced part of at least
+// that size costs at most the tier's max_budget_share of the budget, else min_gb.
+export function sizeTarget(parts: { id: Id; capacity_gb: number }[], prices: Map<Id, Price>, budget: number, rule: MemoryRule): MemoryTarget {
+  const cheapest = (gb: number) => {
+    const p = parts.filter((x) => x.capacity_gb >= gb && prices.has(x.id)).map((x) => prices.get(x.id)!.price_usd);
+    return p.length ? Math.min(...p) : null;
+  };
+  let gb = rule.min_gb;
+  for (const tier of rule.tiers) {
+    const price = cheapest(tier.gb);
+    if (price !== null && price <= tier.max_budget_share * budget) gb = Math.max(gb, tier.gb);
+  }
+  return { gb, preferred_price_usd: cheapest(rule.tiers[0].gb) };
 }
 
 // A current part is usable when it maps to a candidate; its specs fill or override that record.
@@ -179,13 +186,16 @@ interface Primary {
 // the minimum. candidates() uses the first cap that yields any build within budget, so a memory step-up
 // never leaves a budget with no build at all.
 function memoryCaps(ctx: Context): number[] {
-  const rule = memoryRule(ctx.config, ctx.purpose);
-  const top = Math.max(...[...ctx.memory.values()].map((t) => t.gb));
-  return [Infinity, ...[...new Set([...rule.tiers.map((t) => t.gb), rule.min_gb])].filter((gb) => gb < top).sort((a, b) => b - a)];
+  return capsBelow(memoryRule(ctx.config, ctx.purpose), Math.max(...[...ctx.memory.values()].map((t) => t.gb)));
 }
+function storageCaps(ctx: Context): number[] {
+  return capsBelow(ctx.config.storage, ctx.storage.gb);
+}
+const capsBelow = (rule: MemoryRule, top: number) =>
+  [Infinity, ...[...new Set([...rule.tiers.map((t) => t.gb), rule.min_gb])].filter((gb) => gb < top).sort((a, b) => b - a)];
 
-function solve(ctx: Context, p: Primary, styleOnly: boolean, memoryCap = Infinity): Candidate | null {
-  const { request, catalog, config } = ctx;
+function solve(ctx: Context, p: Primary, styleOnly: boolean, memoryCap = Infinity, storageCap = Infinity): Candidate | null {
+  const { request, catalog } = ctx;
   const cpu = p.cpu?.part;
   const gpu = p.gpu?.part;
   const size = request.size_pref && request.size_pref !== "none" ? request.size_pref : null;
@@ -198,7 +208,8 @@ function solve(ctx: Context, p: Primary, styleOnly: boolean, memoryCap = Infinit
     options(ctx, "case", catalog.cases, (c) => (!size || c.size_class === size) && (!styleOnly || c.style_tags.includes(style!))));
   const coolers = memo(ctx, "opts:cooler", () => options(ctx, "cooler", catalog.coolers));
   const psus = memo(ctx, "opts:psu", () => options(ctx, "psu", catalog.psus));
-  const drives = memo(ctx, "opts:storage", () => (ctx.mode === "new" ? priced(ctx, catalog.storage.filter((s) => s.capacity_gb >= config.min_storage_gb)) : []));
+  const drives = memo(ctx, `opts:storage:${storageCap}`, () =>
+    (ctx.mode === "new" ? priced(ctx, catalog.storage.filter((s) => s.capacity_gb >= Math.min(ctx.storage.gb, storageCap))) : []));
   const keptStorage = ctx.current.storage;
 
   const base = cost(p.cpu) + cost(p.gpu);
@@ -207,7 +218,7 @@ function solve(ctx: Context, p: Primary, styleOnly: boolean, memoryCap = Infinit
     const motherboard = board?.part;
     if (base + cost(board) > ctx.budget) continue;
     // Board, memory and storage depend only on the CPU.
-    const platformParts = memo(ctx, `platform:${idOf(cpu)}|${idOf(motherboard)}|${memoryCap}`, () => {
+    const platformParts = memo(ctx, `platform:${idOf(cpu)}|${idOf(motherboard)}|${memoryCap}|${storageCap}`, () => {
       if (!fits({ cpu, motherboard })) return null;
       const memory = first(kits, (m) => fits({ cpu, motherboard, memory: m }));
       if (memory === undefined) return null;
@@ -223,7 +234,10 @@ function solve(ctx: Context, p: Primary, styleOnly: boolean, memoryCap = Infinit
       if (platform + cost(pcCase) > ctx.budget) continue;
       if (!memo(ctx, `case:${idOf(motherboard)}|${idOf(gpu)}|${idOf(c)}`, () => fits({ motherboard, gpu, case: c }))) continue;
       const socket = cpu?.socket ?? motherboard?.socket ?? "-";
-      const cooler = memo(ctx, `cooler:${socket}|${idOf(c)}`, () => first(coolers, (k) => fits({ cooler: k, cpu, motherboard, case: c })));
+      // A new CPU with a cooler in the box needs no other in a new build: "keep the box cooler" is free.
+      const boxed = ctx.mode === "new" && !!p.cpu?.price && cpu?.bundled_cooler === true;
+      const cooler = boxed ? null
+        : memo(ctx, `cooler:${socket}|${idOf(c)}`, () => first(coolers, (k) => fits({ cooler: k, cpu, motherboard, case: c })));
       const psu = memo(ctx, `psu:${cpu ? cpu.tdp_w : "-"}|${idOf(gpu)}|${idOf(c)}`, () => first(psus, (s) => fits({ psu: s, cpu, gpu, case: c })));
       if (cooler === undefined || psu === undefined) continue;
       const total = platform + cost(pcCase) + cost(cooler) + cost(psu);
@@ -260,9 +274,11 @@ export function candidates(ctx: Context): Candidate[] {
       ? buyGpu.map((g) => ({ gpu: g, family: familyOf(g.part) }))
       : [{ gpu: null, family: current.gpu }, ...buyGpu.map((g) => ({ gpu: g, family: familyOf(g.part) }))];
 
-  // The memory target applies to every build; only when no build at all fits the budget with it does
-  // the search try the next smaller memory size (see memoryCaps).
-  for (const cap of memoryCaps(ctx)) {
+  // The memory and storage targets apply to every build; only when no build at all fits the budget
+  // with them does the search try smaller sizes: storage first (a second drive is the easier part to
+  // add later), then memory (see memoryCaps, storageCaps).
+  const caps = memoryCaps(ctx).flatMap((m) => storageCaps(ctx).map((s) => [m, s] as const));
+  for (const [cap, storageCap] of caps) {
     const out = new Map<string, Candidate>();
     for (const cpu of cpuChoices) {
       for (const { gpu, family } of gpuChoices) {
@@ -270,7 +286,7 @@ export function candidates(ctx: Context): Candidate[] {
         if (cost(cpu) + cost(gpu) > ctx.budget) continue;
         const primary = { cpu, gpu, gpuFamily: family };
         const style = ctx.request.style_pref;
-        const c = (style && style !== "none" && solve(ctx, primary, true, cap)) || solve(ctx, primary, false, cap);
+        const c = (style && style !== "none" && solve(ctx, primary, true, cap, storageCap)) || solve(ctx, primary, false, cap, storageCap);
         if (c && !out.has(c.key)) out.set(c.key, c);
       }
     }

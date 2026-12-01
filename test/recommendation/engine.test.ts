@@ -5,7 +5,7 @@ import { describe, it } from "node:test";
 import { fixtureCatalog } from "../../fixtures/catalog.ts";
 import { newBuild1080p, upgrade5600x3060 } from "../../fixtures/requests.ts";
 import { DEFAULT_ENGINE_CONFIG, explain, explainWarning, recommend } from "../../src/recommendation/index.ts";
-import { memoryRule, memoryTargets } from "../../src/recommendation/builds.ts";
+import { memoryRule, memoryTargets, sizeTarget } from "../../src/recommendation/builds.ts";
 import type { Catalog } from "../../src/types/catalog.ts";
 import type { Reason, Recommendation } from "../../src/types/recommendation.ts";
 import type { UserRequest } from "../../src/types/request.ts";
@@ -73,6 +73,81 @@ describe("recommend", () => {
     }
     // Once any 32 GB build fits, every build gets 32 GB: a pricier GPU can't squeeze in by dropping to 16 GB.
     for (const r of recommend({ ...newBuild1080p, budget_max_usd: 1100 }, fixtureCatalog, always32)) assert.equal(memoryGb(r), 32);
+  });
+
+  describe("storage size", () => {
+    // The fixture plus a $40 500 GB drive (1 TB drives: $64, $79, $89; 2 TB: $169).
+    const withSmallDrive = (): Catalog => {
+      const c = catalog();
+      c.storage.push({ id: "test-500gb", name: "Test 500GB", manufacturer: "Test", interface: "NVMe", form_factor: "M.2-2280", capacity_gb: 500, pcie_gen: 4, read_mb_s: 3500, source: "test" });
+      c.prices.push({ product_id: "test-500gb", price_usd: 40, retailer: "Test", condition: "new", last_checked: c.prices[0].last_checked, url: null, source: "test" });
+      return c;
+    };
+    const driveGb = (c: Catalog, r: Recommendation) => c.storage.find((s) => s.id === partId(r, "storage"))!.capacity_gb;
+
+    it("steps up by budget share: 500 GB, then 1 TB at 12%, 2 TB at 10%", () => {
+      const c = withSmallDrive();
+      const prices = new Map(c.prices.map((p) => [p.product_id, p]));
+      const at = (budget: number) => sizeTarget(c.storage, prices, budget, DEFAULT_ENGINE_CONFIG.storage).gb;
+      assert.deepEqual([at(500), at(534), at(1000), at(1690), at(5000)], [500, 1000, 1000, 2000, 2000]);
+      for (const r of recommend({ ...newBuild1080p, budget_max_usd: 1700 }, c)) assert.equal(driveGb(c, r), 2000);
+    });
+
+    it("drops storage before memory when nothing fits, and says so", () => {
+      // 1 TB at any share. Cheapest builds: $922 (32 GB + 1 TB), $898 (32 GB + 500 GB), $878 (16 GB + 500 GB).
+      const c = withSmallDrive();
+      const always1tb = { ...DEFAULT_ENGINE_CONFIG, storage: { min_gb: 500, tiers: [{ gb: 1000, max_budget_share: 1 }] } };
+      const at = (budget: number) => recommend({ ...newBuild1080p, budget_max_usd: budget }, c, always1tb);
+      const [mid] = at(900);
+      assert.deepEqual([memoryGb(mid), driveGb(c, mid)], [32, 500], "storage gives way first");
+      const w = mid.warnings.find((x) => x.type === "storage_below_preferred");
+      assert.deepEqual(w, { type: "storage_below_preferred", capacity_gb: 500, preferred_gb: 1000, preferred_price_usd: 64 });
+      assert.match(explainWarning(w!), /A 500 GB drive holds the operating system and a few large games\. 1 TB drives cost \$64/);
+      const [low] = at(880);
+      assert.deepEqual([memoryGb(low), driveGb(c, low)], [16, 500], "then memory");
+      for (const r of at(925)) assert.equal(driveGb(c, r), 1000);
+    });
+  });
+
+  describe("box coolers", () => {
+    // The fixture with its Ryzen 5 5600X shipping a cooler in the box.
+    const boxed = (): Catalog => {
+      const c = catalog();
+      c.cpus.find((x) => x.id === "ryzen-5-5600x")!.bundled_cooler = true;
+      return c;
+    };
+
+    it("buys no cooler for a new CPU that ships with one, and says so", () => {
+      const c = boxed();
+      const recs = recommend({ ...newBuild1080p, budget_max_usd: 1500 }, c);
+      const with5600x = recs.filter((r) => partId(r, "cpu") === "ryzen-5-5600x");
+      assert.ok(with5600x.length > 0);
+      for (const r of with5600x) {
+        assert.equal(partId(r, "cooler"), undefined);
+        const reason = r.reasons.find((x) => x.type === "bundled_cooler");
+        assert.deepEqual(reason, { type: "bundled_cooler", cpu_name: "AMD Ryzen 5 5600X" });
+        assert.equal(explain(reason!), "Uses the cooler that comes in the box with the AMD Ryzen 5 5600X, so there's no cooler to buy.");
+      }
+      for (const r of recs.filter((x) => partId(x, "cpu") !== "ryzen-5-5600x")) assert.ok(partId(r, "cooler"), "other CPUs still get a cooler");
+    });
+
+    it("saves the cooler's price: the cheapest build gets cheaper", () => {
+      const cheapest = (c: Catalog) => Math.min(...recommend({ ...newBuild1080p, budget_max_usd: 5000 }, c).map((r) => r.total_cost_usd));
+      const plain = recommend({ ...newBuild1080p, budget_max_usd: 1000 }, catalog());
+      const box = recommend({ ...newBuild1080p, budget_max_usd: 1000 }, boxed());
+      assert.ok(Math.min(...box.map((r) => r.total_cost_usd)) < Math.min(...plain.map((r) => r.total_cost_usd)));
+      assert.ok(cheapest(boxed()) <= cheapest(catalog()));
+    });
+
+    it("doesn't ask about the old cooler's socket when an upgrade's new CPU brings its own", () => {
+      const c = boxed();
+      const request: UserRequest = structuredClone(upgrade5600x3060);
+      request.current_system!.cpu = { name: "AMD Ryzen 5 3600", lookup_id: null, candidate_id: null, specs: {} };
+      delete request.current_system!.cooler;
+      const swaps = recommend({ ...request, budget_max_usd: 1500 }, c).filter((r) => partId(r, "cpu") === "ryzen-5-5600x");
+      assert.ok(swaps.length > 0);
+      for (const r of swaps) assert.ok(!r.warnings.some((w) => w.type === "missing_info" && w.component === "cooler"));
+    });
   });
 
   it("top performance breaks FPS ties only on terms the purpose weighs", () => {

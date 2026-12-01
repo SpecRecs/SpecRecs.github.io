@@ -4,7 +4,19 @@
   "min_gain_pct": 15,
   "imbalance_ratio": 1.25,
   "stale_price_days": 14,
-  "min_storage_gb": 1000,
+  "storage": {
+    "min_gb": 500,
+    "tiers": [
+      {
+        "gb": 1000,
+        "max_budget_share": 0.12
+      },
+      {
+        "gb": 2000,
+        "max_budget_share": 0.1
+      }
+    ]
+  },
   "memory": {
     "min_gb": 16,
     "tiers": {
