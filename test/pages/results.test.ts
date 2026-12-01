@@ -83,6 +83,12 @@ describe("view", () => {
     assert.equal(saleOf({ part_id: "ryzen-5-9600x", retailer: "Amazon", price_usd: 199 }), undefined); // a regular price
   });
 
+  it("names parts from a published snapshot, which also carries its manifest", () => {
+    // The results page passes the whole Snapshot; the manifest once crashed the page ("not iterable").
+    const snapshot = { ...fixtureCatalog, manifest: { version: "x", built_at: "2026-11-30", counts: {}, sources: [] } };
+    assert.equal(partNames(snapshot as unknown as typeof fixtureCatalog)("arc-b580--limited-edition"), "Intel Arc B580 Limited Edition");
+  });
+
   it("names every part, including GPU variants", () => {
     const nameOf = partNames(fixtureCatalog);
     assert.equal(nameOf("arc-b580--limited-edition"), "Intel Arc B580 Limited Edition");

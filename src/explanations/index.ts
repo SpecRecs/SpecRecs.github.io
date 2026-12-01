@@ -15,7 +15,9 @@ const METRIC: Record<PerfMetric, string> = {
   rt: "ray-tracing score",
 };
 
-export const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
+// Whole dollars stay whole ("$972"); anything with cents shows both digits ("$34.90", not "$34.9").
+export const usd = (n: number) =>
+  `$${n.toLocaleString("en-US", Number.isInteger(n) ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 // "2026-11-20" -> "Nov 20, 2026". Read as UTC so the day doesn't shift with the viewer's time zone.
 export const date = (iso: string) =>
   new Date(`${iso.slice(0, 10)}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });

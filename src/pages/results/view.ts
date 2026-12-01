@@ -1,6 +1,6 @@
 // Labels and lookups for the results page. Display only: every number shown comes from recommend().
 import type { EngineConfig } from "../../recommendation/index.ts";
-import type { Catalog, Price } from "../../types/catalog.ts";
+import { CATALOG_FILES, type Catalog, type Price } from "../../types/catalog.ts";
 import type { PartCategory } from "../../types/common.ts";
 import type { RecommendationCategory } from "../../types/recommendation.ts";
 import type { Resolution, UserRequest } from "../../types/request.ts";
@@ -20,10 +20,13 @@ export const RESOLUTION_LABEL: Record<Resolution, string> = { "1080p": "1080p", 
 export const isGaming = (r: UserRequest) => r.purpose === "gaming" || r.purpose === "gaming_streaming";
 
 // Product ID -> display name, for every part in the catalog. Unknown IDs fall back to the ID.
+// Reads only the part files by name: a published Snapshot also carries its manifest, which isn't a list.
 export function partNames(catalog: Catalog): (id: string) => string {
   const names = new Map<string, string>();
-  const { prices: _, ...lists } = catalog;
-  for (const list of Object.values(lists)) for (const p of list) names.set(p.id, p.name);
+  for (const file of CATALOG_FILES) {
+    if (file === "prices") continue;
+    for (const p of catalog[file]) names.set(p.id, p.name);
+  }
   return (id) => names.get(id) ?? id;
 }
 
