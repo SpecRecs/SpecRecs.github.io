@@ -233,8 +233,8 @@ describe("cheapest budget", () => {
 });
 
 describe("budget preset hints", () => {
-  it("names the best-fit GPU and FPS for gaming, the CPU otherwise, and null when nothing fits", () => {
-    assert.match(presetHint({ purpose: "gaming", resolution: "1080p" }, fixtureCatalog, 2000)!, /^.+ · about \d+ FPS at 1080p$/);
+  it("gives FPS to the nearest 10 for gaming, the CPU otherwise, and null when nothing fits", () => {
+    assert.match(presetHint({ purpose: "gaming", resolution: "1080p" }, fixtureCatalog, 2000)!, /^About \d*0 FPS at 1080p$/);
     assert.match(presetHint({ purpose: "gaming" }, fixtureCatalog, 2000)!, /at 1440p$/, "1440p until resolution is answered");
     assert.ok(!/FPS/.test(presetHint({ purpose: "productivity" }, fixtureCatalog, 2000)!));
     assert.equal(presetHint({ purpose: "gaming" }, fixtureCatalog, 300), null);

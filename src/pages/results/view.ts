@@ -178,8 +178,8 @@ export function cheapestBudget(request: UserRequest, catalog: Catalog, ceiling =
 // A round budget at or above a total, for the "Show builds at $X" button: the next $50.
 export const roundBudgetUp = (total: number) => Math.ceil(total / 50) * 50;
 
-// What a budget preset buys, for the survey's budget step: the top-performance build's GPU and FPS
-// (gaming), or its CPU: the most that budget gets. null when nothing fits that budget.
+// What a budget preset buys, for the survey's budget step: the top-performance build's FPS, rounded
+// to the nearest 10 (gaming), or its CPU: the most that budget gets. null when nothing fits.
 export function presetHint(request: UserRequest, catalog: Catalog, budget: number): string | null {
   const gaming = isGaming(request);
   const resolution = request.resolution ?? "1440p";
@@ -188,11 +188,9 @@ export function presetHint(request: UserRequest, catalog: Catalog, budget: numbe
   if (!best) return null;
   const nameOf = partNames(catalog);
   const part = (c: string) => best.parts.find((p) => p.component === c)?.part_id;
+  // Gaming: just the frame rate, rounded to the nearest 10 (it's an estimate; part names come later).
   if (gaming && best.perf_estimate.gaming) {
-    const variant = part("gpu");
-    const family = variant ? catalog.gpu_variants.find((v) => v.id === variant)?.family_id : undefined;
-    const gpuName = family ? catalog.gpu_families.find((f) => f.id === family)?.name.replace(/^(NVIDIA GeForce|AMD Radeon|Intel Arc) /, "") : undefined;
-    return `${gpuName ?? "GPU"} · about ${best.perf_estimate.gaming.fps} FPS at ${RESOLUTION_LABEL[resolution]}`;
+    return `About ${Math.round(best.perf_estimate.gaming.fps / 10) * 10} FPS at ${RESOLUTION_LABEL[resolution]}`;
   }
   const cpu = part("cpu");
   return cpu ? nameOf(cpu).replace(/^(AMD|Intel) /, "") : null;

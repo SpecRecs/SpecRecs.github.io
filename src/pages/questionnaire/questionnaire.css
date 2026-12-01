@@ -40,3 +40,4 @@
 .preset.selected { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 .preset-amount { font-weight: 700; font-size: 1rem; }
 .preset-hint { color: var(--muted); font-size: 0.78rem; line-height: 1.3; }
+.presets-note { margin: 6px 0 0; }

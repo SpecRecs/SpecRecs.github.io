@@ -154,15 +154,23 @@ function BudgetPresets({ request, pick }: { request: UserRequest; pick: (n: numb
     () => (catalog && newBuild ? PRESETS.map((b) => presetHint(request, catalog, b)) : []),
     [catalog, newBuild, request.purpose, request.resolution],
   );
+  const gaming = request.purpose === "gaming" || request.purpose === "gaming_streaming";
   return (
-    <div className="presets" role="group" aria-label="Common budgets">
-      {PRESETS.map((b, i) => (
-        <button key={b} type="button" className={`preset${request.budget_max_usd === b ? " selected" : ""}`}
-          aria-pressed={request.budget_max_usd === b} onClick={() => pick(b)}>
-          <span className="preset-amount">${b.toLocaleString("en-US")}</span>
-          {newBuild && <span className="preset-hint">{catalog ? (hints[i] ?? "Nothing fits yet") : "…"}</span>}
-        </button>
-      ))}
+    <div>
+      <div className="presets" role="group" aria-label="Common budgets">
+        {PRESETS.map((b, i) => (
+          <button key={b} type="button" className={`preset${request.budget_max_usd === b ? " selected" : ""}`}
+            aria-pressed={request.budget_max_usd === b} onClick={() => pick(b)}>
+            <span className="preset-amount">${b.toLocaleString("en-US")}</span>
+            {newBuild && <span className="preset-hint">{catalog ? (hints[i] ?? "Nothing fits yet") : "…"}</span>}
+          </button>
+        ))}
+      </div>
+      {newBuild && gaming && (
+        <p className="field-hint presets-note">
+          Estimated average frame rate in demanding AAA games, like Cyberpunk 2077 and Starfield, at high settings.
+        </p>
+      )}
     </div>
   );
 }
