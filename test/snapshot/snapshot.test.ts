@@ -169,8 +169,9 @@ describe("published snapshot (public/data/catalog/)", () => {
     const cases = (budget: number, style_pref: "showcase" | "rgb" | "none") =>
       new Set(recommend({ mode: "new", purpose: "gaming", budget_max_usd: budget, resolution: "1440p", style_pref }, snapshot).map((r) => r.parts.find((p) => p.component === "case")?.part_id));
     assert.deepEqual(cases(2500, "showcase"), new Set(["montech-xr"]));
-    assert.deepEqual(cases(3200, "showcase"), new Set(["montech-king-95-pro"]));
-    assert.ok(cases(5000, "showcase").has("antec-c8-argb"));
+    assert.deepEqual(cases(3200, "showcase"), new Set(["lian-li-lancool-217-inf"]));
+    assert.deepEqual(cases(3800, "showcase"), new Set(["montech-xr", "antec-c8-argb"]), "the C8 where it fits the budget");
+    assert.deepEqual(cases(5000, "showcase"), new Set(["be-quiet-light-base-600-lx"]));
     assert.deepEqual(cases(2500, "rgb"), new Set(["nzxt-h5-flow-rgb-2024"]), "lit fans, and cools well");
     assert.deepEqual(cases(2500, "none"), new Set(["nzxt-h5-flow-rgb-2024"]));
   });

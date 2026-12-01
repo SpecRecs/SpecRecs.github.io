@@ -1,5 +1,5 @@
 {
-  "version": "ca902a7ca0bf",
+  "version": "9ce90b68cb1d",
   "built_at": "2026-12-01",
   "counts": {
     "cpus": 24,
@@ -8,10 +8,10 @@
     "motherboards": 18,
     "memory": 42,
     "psus": 5,
-    "cases": 26,
+    "cases": 29,
     "coolers": 5,
     "storage": 29,
-    "prices": 132
+    "prices": 134
   },
   "sources": [
     {

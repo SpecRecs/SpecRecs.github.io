@@ -114,7 +114,7 @@ def architecture():
     s.text(1178, 428, "Versioned snapshot", size=21, weight=700, fill=INK)
     for i, t in enumerate(["public/data/catalog/", "+ manifest.json", "public/data/*.json"]):
         s.text(1178, 460 + 24 * i, t, size=16, fill=BODY, family=MONO)
-    s.text(1178, 548, "ca902a7ca0bf · Dec 1, 2026", size=15, fill=MUTED)
+    s.text(1178, 548, "9ce90b68cb1d · Dec 1, 2026", size=15, fill=MUTED)
     s.text(1178, 574, "Deployed to GitHub Pages", size=15, fill=MUTED)
     s.text(1178, 596, "on every push to main", size=15, fill=MUTED)
 
@@ -250,7 +250,7 @@ def status():
          ["Best fit · best value · top performance + reasons", "Memory/storage tiers, CPU headroom, AM5 longevity"],
          ["PSU quality tiers · Micro Center bundles", "Memory warning wording for non-gaming builds"]),
         ("M5", "Snapshot & validation", built,
-         ["Versioned snapshot + manifest (ca902a7ca0bf)", "Gates: invalid data, count drops, price swings"],
+         ["Versioned snapshot + manifest (9ce90b68cb1d)", "Gates: invalid data, count drops, price swings"],
          ["Price confidence and a maximum price age"]),
         ("M6", "Frontend UI", built,
          ["7 pages incl. My PC, results, saved builds", "Per-game FPS, share links, light/dark, step bar"],
