@@ -226,6 +226,16 @@ describe("recommend", () => {
       }
     });
 
+    it("gives an RGB build a bigger showcase case as the budget grows", () => {
+      // Two RGB cases: Lancool 216 ($109) and, tagged here, the North ($139). 4% of the budget is the allowance.
+      const c = catalog();
+      c.cases.find((x) => x.id === "fractal-design-north")!.style_tags.push("rgb");
+      const caseAt = (budget: number) => recommend({ ...newBuild1080p, budget_max_usd: budget, style_pref: "rgb" }, c).map(caseOf);
+      assert.deepEqual(new Set(caseAt(3000)), new Set(["lian-li-lancool-216"]), "$120 allowance: the $109 case");
+      assert.deepEqual(new Set(caseAt(3600)), new Set(["fractal-design-north"]), "$144 allowance: the $139 case");
+      assert.deepEqual(new Set(caseAt(2000)), new Set(["lian-li-lancool-216"]), "nothing within $80: the cheapest RGB case");
+    });
+
     it("puts the style preference ahead of airflow", () => {
       // "value" style: only the 4000D is tagged, so it's chosen despite its thermals.
       const recs = recommend({ ...newBuild1080p, budget_max_usd: 3000, style_pref: "value" }, withThermals());

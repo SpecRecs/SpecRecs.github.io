@@ -2,7 +2,7 @@
 import general from "../../config/recommendation.json" with { type: "json" };
 import workloads from "../../config/workload_weights.json" with { type: "json" };
 import platforms from "../../config/platforms.json" with { type: "json" };
-import { SOCKETS, type Socket } from "../types/common.ts";
+import { SOCKETS, STYLE_TAGS, type Socket, type StyleTag } from "../types/common.ts";
 import type { PerfMetric } from "../types/recommendation.ts";
 import type { Purpose, Resolution } from "../types/request.ts";
 import { arr, assertValid, bool, num, obj, oneOf, record, str, type Shape } from "../types/validate.ts";
@@ -56,6 +56,10 @@ export interface EngineConfig {
   // (CaseThermals) is at most this; 46 is about the best third of the cases GN has tested. Builds use
   // the cheapest such case that fits, and fall back to any case only when none does.
   case_airflow_max_c: number;
+  // For these styles, a case isn't just the cheapest that matches: the build gets the priciest matching
+  // case that costs at most this share of the budget (or the cheapest, if none does), so a bigger budget
+  // gets a bigger showcase case. RGB showcase cases differ a lot in size, glass and fans; others don't.
+  style_case_budget_share: Partial<Record<StyleTag, number>>;
   // Prices older than this, relative to the newest price in the catalog, get a price_stale warning.
   stale_price_days: number;
   // Storage for new builds: at least min_gb, raised to the largest tier whose cheapest drive costs at
@@ -89,6 +93,7 @@ assertValid(
     cpu_headroom: num({ min: 1 }),
     value_floor: num({ min: 0, max: 1 }),
     case_airflow_max_c: num({ min: 0 }),
+    style_case_budget_share: record(STYLE_TAGS, num({ min: 0, max: 1 })),
     stale_price_days: num({ min: 0 }),
     storage: obj<EngineConfig["storage"]>({ min_gb: num({ min: 0 }), tiers }),
     memory: obj<EngineConfig["memory"]>({

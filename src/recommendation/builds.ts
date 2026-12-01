@@ -203,7 +203,24 @@ export const coolsWell = (c: Case, maxC: number) => !!c.thermals && (c.thermals.
 const CASE_FILTERS = [
   { style: true, airflow: true }, { style: true, airflow: false }, { style: false, airflow: true }, { style: false, airflow: false },
 ] as const;
-type CaseFilter = (typeof CASE_FILTERS)[number];
+type CaseFilter = { style: boolean; airflow: boolean; only?: Id };
+
+// For a style in config.style_case_budget_share: the matching cases (in the size asked for) to try one
+// at a time, best first: the priciest within the share of the budget, then cheaper ones, then the ones
+// over it from cheapest up. Empty for other styles.
+function styleCaseOrder(ctx: Context): Id[] {
+  const pref = ctx.request.style_pref;
+  const style = pref && pref !== "none" ? pref : null;
+  const share = style ? ctx.config.style_case_budget_share[style] : undefined;
+  if (!style || share === undefined) return [];
+  const size = ctx.request.size_pref && ctx.request.size_pref !== "none" ? ctx.request.size_pref : null;
+  const allowance = share * ctx.budget;
+  const matching = priced(ctx, ctx.catalog.cases).filter((s) => s.part.style_tags.includes(style) && (!size || s.part.size_class === size));
+  const cost = (s: Slot<Case>) => s.price!.price_usd;
+  const within = matching.filter((s) => cost(s) <= allowance).sort((a, b) => cost(b) - cost(a));
+  const over = matching.filter((s) => cost(s) > allowance).sort((a, b) => cost(a) - cost(b));
+  return [...within, ...over].map((s) => s.part.id);
+}
 
 function solve(ctx: Context, p: Primary, filter: CaseFilter, memoryCap = Infinity, storageCap = Infinity): Candidate | null {
   const { request, catalog } = ctx;
@@ -216,8 +233,9 @@ function solve(ctx: Context, p: Primary, filter: CaseFilter, memoryCap = Infinit
   const kits = memo(ctx, `opts:memory:${memoryCap}`, () =>
     options(ctx, "memory", catalog.memory, (m) => m.capacity_gb >= Math.min(ctx.memory.get(m.memory_type)!.gb, memoryCap)));
   const maxC = ctx.config.case_airflow_max_c;
-  const cases = memo(ctx, `opts:case:${filter.style}:${filter.airflow}`, () =>
+  const cases = memo(ctx, `opts:case:${filter.style}:${filter.airflow}:${filter.only ?? ""}`, () =>
     options(ctx, "case", catalog.cases, (c) =>
+      (!filter.only || c.id === filter.only) &&
       (!size || c.size_class === size) && (!filter.style || c.style_tags.includes(style!)) && (!filter.airflow || coolsWell(c, maxC))));
   const coolers = memo(ctx, "opts:cooler", () => options(ctx, "cooler", catalog.coolers));
   const psus = memo(ctx, "opts:psu", () => options(ctx, "psu", catalog.psus));
@@ -299,7 +317,9 @@ export function candidates(ctx: Context): Candidate[] {
         if (cost(cpu) + cost(gpu) > ctx.budget) continue;
         const primary = { cpu, gpu, gpuFamily: family };
         const style = ctx.request.style_pref;
-        const filters = style && style !== "none" ? CASE_FILTERS : CASE_FILTERS.filter((f) => !f.style);
+        // A budget-scaled style tries its cases one by one (styleCaseOrder) before the usual filters.
+        const showcase: CaseFilter[] = styleCaseOrder(ctx).map((only) => ({ style: true, airflow: false, only }));
+        const filters = style && style !== "none" ? [...showcase, ...CASE_FILTERS] : CASE_FILTERS.filter((f) => !f.style);
         let c: Candidate | null = null;
         for (const f of filters) if ((c = solve(ctx, primary, f, cap, storageCap))) break;
         if (c && !out.has(c.key)) out.set(c.key, c);

@@ -44,7 +44,8 @@ export function About() {
             we add the cheapest motherboard, memory, storage, power supply, case and cooler that fit together:
             matching socket and memory type, enough slots, a case the card and cooler fit in, and a power
             supply with the wattage and connectors the card needs. For the case, we pick the cheapest one that
-            cooled well in GamersNexus's thermal tests, when one fits. Anything we can't confirm is flagged,
+            cooled well in GamersNexus's thermal tests, when one fits; if you ask for RGB, a showcase case
+            with big glass panels and RGB fans, bigger as your budget grows. Anything we can't confirm is flagged,
             never assumed.
           </li>
           <li>

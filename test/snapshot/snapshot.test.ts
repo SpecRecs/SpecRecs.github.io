@@ -163,6 +163,17 @@ describe("published snapshot (public/data/catalog/)", () => {
     for (const r of [fit, value]) assert.ok(r.reasons.some((x) => x.type === "case_airflow" && x.case_name === "NZXT H5 Flow RGB (2024)"));
   });
 
+  // RGB: a showcase case (large glass, ARGB fans) that grows with the budget; no preference: the cheapest
+  // case that cools well.
+  it("picks RGB showcase cases by budget, and the cheapest well-cooling case otherwise", () => {
+    const cases = (budget: number, style_pref: "rgb" | "none") =>
+      new Set(recommend({ mode: "new", purpose: "gaming", budget_max_usd: budget, resolution: "1440p", style_pref }, snapshot).map((r) => r.parts.find((p) => p.component === "case")?.part_id));
+    assert.deepEqual(cases(2500, "rgb"), new Set(["montech-xr"]));
+    assert.deepEqual(cases(3200, "rgb"), new Set(["montech-king-95-pro"]));
+    assert.ok(cases(5000, "rgb").has("antec-c8-argb"));
+    assert.deepEqual(cases(2500, "none"), new Set(["nzxt-h5-flow-rgb-2024"]));
+  });
+
   // The platform term is a small tilt: at 1440p and $2,000, AM5 would cost frame rate, so best fit stays AM4.
   it("doesn't trade frame rate for AM5", () => {
     const fit = recommend({ mode: "new", purpose: "gaming", budget_max_usd: 2000, resolution: "1440p" }, snapshot).find((r) => r.categories.includes("best_fit"))!;
