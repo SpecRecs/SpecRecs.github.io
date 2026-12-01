@@ -50,7 +50,7 @@ history at commit `2014391`.
 2. **What will you mostly use it for?** → **Gaming** → **Next**.
 3. **What's your budget?** → type `400` in **Maximum budget (USD)** → **Next**.
    - **Say:** "$400 is a deliberately small budget; watch what happens."
-   - (The $1,000 to $3,000 preset buttons show what each budget buys *for new builds*. For upgrades they
+   - (The $1,000 to $5,000 preset buttons show what each budget buys *for new builds*. For upgrades they
      can't, because the site doesn't know your parts yet.)
 4. **What resolution do you game at?** → **1440p** → **Next**.
 5. **How big should the PC be?** → **No preference** → **Next**.

@@ -388,6 +388,5 @@ What the original plan (`docs/plan.md`) calls for that isn't built yet, roughly 
 
 **UI follow-ups**
 
-- **Budget presets:** at 1440p, $2,000 and $3,000 both round to "About 130 FPS" (the next tier, the RTX 5080, starts near $3,360). Consider $3,500 as the top preset.
 - **Memory warning wording for non-gaming builds.** The `memory_below_preferred` text says "16 GB of memory runs most games well" for every purpose; productivity and general-use builds need their own sentence. (Productivity at $1,100 hits it: 32 GB DDR5 at $553.09 is $3 over its 50% share.)
 - **Ask for the GPU when it's missing.** An upgrade without a current GPU can't estimate gains; the results page could prompt for it up front instead of a warning on every card.
