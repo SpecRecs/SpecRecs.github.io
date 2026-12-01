@@ -54,11 +54,14 @@ export function About() {
           <li>
             <strong>We estimate performance.</strong> For games, the frame rate is the lower of what the graphics
             card can deliver at your resolution and what the CPU can keep up with, from independent benchmarks.
-            For other work, CPU benchmark scores.
+            For other work, CPU benchmark scores. When choosing a new gaming build, we want the CPU to have about
+            20% to spare over the graphics card, for CPU-heavy games and a future graphics card upgrade, so a
+            CPU that only just keeps up doesn't count as fully keeping up.
           </li>
           <li>
             <strong>You get up to three builds:</strong> <em>best fit</em> (the best balance for your answers),{" "}
-            <em>best value</em> (the most performance per dollar) and <em>top performance</em> (the fastest that
+            <em>best value</em> (the most performance per dollar; for new builds, among builds within 15% of
+            the fastest your budget allows) and <em>top performance</em> (the fastest that
             fits your budget), each with the reasons it was picked. For new builds, best fit leans slightly toward
             a platform that will get new CPUs (AMD's AM5 today), so you can upgrade the CPU later without
             replacing the motherboard and memory. Each card says whether its CPU has that upgrade path.

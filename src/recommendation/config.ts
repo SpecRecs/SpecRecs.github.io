@@ -44,6 +44,14 @@ export interface EngineConfig {
   min_gain_pct: number;
   // CPU cap below GPU FPS by this ratio or more gets an imbalance warning.
   imbalance_ratio: number;
+  // New gaming builds are ranked as if the CPU could only drive its average FPS cap divided by this, so
+  // a build only counts as reaching a frame rate when its CPU has this much headroom over it (for
+  // CPU-heavy games, 1% lows, and a later GPU upgrade). Cards still show the real estimate.
+  cpu_headroom: number;
+  // New builds: best value is the most performance per dollar among builds within this fraction of the
+  // best (ranked) performance the budget allows, so a big budget gets a near-top build for less, not
+  // the cheapest build in the catalog.
+  value_floor: number;
   // Prices older than this, relative to the newest price in the catalog, get a price_stale warning.
   stale_price_days: number;
   // Storage for new builds: at least min_gb, raised to the largest tier whose cheapest drive costs at
@@ -74,6 +82,8 @@ assertValid(
     default_resolution: oneOf(["1080p", "1440p", "4k"]),
     min_gain_pct: num({ min: 0 }),
     imbalance_ratio: num({ min: 1 }),
+    cpu_headroom: num({ min: 1 }),
+    value_floor: num({ min: 0, max: 1 }),
     stale_price_days: num({ min: 0 }),
     storage: obj<EngineConfig["storage"]>({ min_gb: num({ min: 0 }), tiers }),
     memory: obj<EngineConfig["memory"]>({

@@ -192,6 +192,36 @@ describe("recommend", () => {
     });
   });
 
+  describe("CPU headroom and the best value floor (new builds)", () => {
+    const withConfig = (patch: Partial<typeof DEFAULT_ENGINE_CONFIG>) => ({ ...DEFAULT_ENGINE_CONFIG, ...patch });
+    const card = (recs: Recommendation[], category: string) => recs.find((r) => r.categories.includes(category as never))!;
+    const cap = (r: Recommendation) => fixtureCatalog.cpus.find((x) => x.id === partId(r, "cpu"))!.perf.gaming_fps!;
+
+    it("ranks on FPS with headroom but shows the real estimate", () => {
+      // A huge margin makes the CPU's cap decide everything: top performance takes the fastest gaming CPU.
+      const recs = recommend({ ...newBuild1080p, budget_max_usd: 5000 }, catalog(), withConfig({ cpu_headroom: 10 }));
+      const fastest = Math.max(...fixtureCatalog.cpus.filter((x) => fixtureCatalog.prices.some((p) => p.product_id === x.id)).map((x) => x.perf.gaming_fps ?? 0));
+      assert.equal(cap(card(recs, "performance")), fastest);
+      for (const r of recs) {
+        const g = r.perf_estimate.gaming!;
+        assert.equal(g.fps, Math.min(g.cpu_cap_fps, g.gpu_cap_fps), "cards show the unadjusted estimate");
+      }
+    });
+
+    it("keeps best value within value_floor of the top frame rate", () => {
+      const at = (value_floor: number) => recommend({ ...newBuild1080p, budget_max_usd: 5000 }, catalog(), withConfig({ cpu_headroom: 1, value_floor }));
+      const top = card(at(1), "performance").perf_estimate.gaming!.fps;
+      assert.equal(card(at(1), "best_value").perf_estimate.gaming!.fps, top, "a floor of 1: value must match the top");
+      for (const floor of [0, 0.85]) assert.ok(card(at(floor), "best_value").perf_estimate.gaming!.fps >= floor * top);
+    });
+
+    it("leaves upgrades alone", () => {
+      const ids = (config: typeof DEFAULT_ENGINE_CONFIG) =>
+        recommend({ ...upgrade5600x3060, budget_max_usd: 1500 }, catalog(), config).map((r) => r.parts.map((p) => p.part_id).join("+"));
+      assert.deepEqual(ids(withConfig({ cpu_headroom: 10, value_floor: 1 })), ids(withConfig({ cpu_headroom: 1, value_floor: 0 })));
+    });
+  });
+
   it("top performance breaks FPS ties only on terms the purpose weighs", () => {
     // The RX 9070 XT and RTX 5070 Ti both reach the 5600X's cap here; the 5070 Ti wins on ray tracing (a
     // gaming term). No CPU is bought: a faster CPU's benchmark scores aren't gaming terms.

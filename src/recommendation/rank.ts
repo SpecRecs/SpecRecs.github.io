@@ -1,11 +1,14 @@
 // Scoring and selection. Each candidate gets a weighted score (config/workload_weights.json) whose
 // terms are normalized across the candidates, so 1 means "best of these". Then:
 //   best_fit     highest score
-//   best_value   most primary metric (new) or % gain (upgrade) per dollar
+//   best_value   most primary metric (new) or % gain (upgrade) per dollar; for new builds, only among
+//                builds within config.value_floor of the best ranked primary metric
 //   performance  highest primary metric within budget. Ties go to fewer unknown compatibility
 //                results, then to higher secondary scores (the purpose's other weighted terms, so a
 //                big gaming budget buys a faster RT or bigger-VRAM GPU even when FPS is capped, but no
 //                CPU that only scores better on a benchmark the purpose doesn't weigh), then to price.
+// New gaming builds are ranked on FPS with CPU headroom (config.cpu_headroom): the CPU's cap counts
+// for less, so a CPU that barely keeps up with its GPU doesn't rank as if it fully did.
 // Each unknown compatibility result costs a build config.unknown_penalty of its score and value.
 // Remaining ties go to the cheaper build, then to the sorted part IDs, so results are deterministic.
 import type { PartCategory } from "../types/common.ts";
@@ -17,7 +20,8 @@ import { gainPct, gamingEstimate, metric, perfEstimate, type System } from "./pe
 export interface Scored {
   c: Candidate;
   system: System;
-  primary: number;
+  primary: number; // shown on the card
+  rank: number; // what ranking uses: primary, or FPS with CPU headroom for new gaming builds
   baseline: number | null; // the current system's primary metric (upgrades)
   gain: number | null; // upgrades only
   value: number;
@@ -33,6 +37,14 @@ const ORDER: PartCategory[] = ["cpu", "gpu", "motherboard", "memory", "psu", "ca
 const upgradeable = (ctx: Context, socket: string | undefined) =>
   !!socket && ctx.config.platforms[socket as keyof typeof ctx.config.platforms]?.future_cpus === true;
 
+// New gaming builds: FPS as if the CPU's cap were config.cpu_headroom times lower. Upgrades keep the
+// plain estimate, so "keep your CPU, replace the GPU" is judged on what it actually delivers.
+function rankedPrimary(ctx: Context, system: System, primaryMetric: string, primary: number): number {
+  if (ctx.mode !== "new" || primaryMetric !== "gaming_fps") return primary;
+  const g = gamingEstimate(system, ctx.resolution);
+  return g ? Math.min(g.gpu_cap_fps, g.cpu_cap_fps / ctx.config.cpu_headroom) : primary;
+}
+
 export function score(ctx: Context, cands: Candidate[]): Scored[] {
   const { primary: primaryMetric, weights } = ctx.config.workloads[ctx.purpose];
   const baseline = ctx.mode === "upgrade" ? metric({ cpu: ctx.current.cpu, gpu: ctx.current.gpu }, primaryMetric, ctx.resolution) : null;
@@ -44,9 +56,10 @@ export function score(ctx: Context, cands: Candidate[]): Scored[] {
     if (primary === null) continue;
     const gain = ctx.mode === "upgrade" ? gainPct(baseline, primary) : null;
     if (gain !== null && gain < ctx.config.min_gain_pct) continue;
-    const value = (gain ?? primary) / c.cost_usd;
+    const rank = rankedPrimary(ctx, system, primaryMetric, primary);
+    const value = (gain ?? rank) / c.cost_usd;
     const raw: Record<Term, number> = {
-      primary,
+      primary: rank,
       value,
       rt: system.gpu?.perf.rt ?? 0,
       vram: system.gpu?.vram_gb ?? 0,
@@ -56,7 +69,7 @@ export function score(ctx: Context, cands: Candidate[]): Scored[] {
       // New builds only: in an upgrade, switching platforms just to be upgradeable later isn't worth paying for.
       platform: ctx.mode === "new" && upgradeable(ctx, system.cpu?.socket) ? 1 : 0,
     };
-    rows.push({ c, system, primary, baseline, gain, value, raw });
+    rows.push({ c, system, primary, rank, baseline, gain, value, raw });
   }
 
   const max = Object.fromEntries(TERMS.map((t) => [t, Math.max(0, ...rows.map((r) => r.raw[t]))])) as Record<Term, number>;
@@ -87,16 +100,19 @@ const by = (...cmps: Compare[]): Compare => (a, b) => {
 
 const PICKS: [RecommendationCategory, Compare][] = [
   ["best_fit", by(desc((s) => s.score), tieBreak)],
-  ["best_value", by(desc((s) => s.value), desc((s) => s.primary), tieBreak)],
-  ["performance", by(desc((s) => s.primary), (a, b) => a.unknowns - b.unknowns, desc((s) => s.secondary), tieBreak)],
+  ["best_value", by(desc((s) => s.value), desc((s) => s.rank), tieBreak)],
+  ["performance", by(desc((s) => s.rank), (a, b) => a.unknowns - b.unknowns, desc((s) => s.secondary), tieBreak)],
 ];
 
-// The winning build per category, merged when two categories pick the same build.
-export function select(scored: Scored[]): { s: Scored; categories: RecommendationCategory[] }[] {
+// The winning build per category, merged when two categories pick the same build. valueFloor: best
+// value only considers builds within this fraction of the best ranked primary metric (0: all builds).
+export function select(scored: Scored[], valueFloor = 0): { s: Scored; categories: RecommendationCategory[] }[] {
   if (scored.length === 0) return [];
+  const best = Math.max(...scored.map((s) => s.rank));
   const out: { s: Scored; categories: RecommendationCategory[] }[] = [];
   for (const [category, cmp] of PICKS) {
-    const winner = [...scored].sort(cmp)[0];
+    const pool = category === "best_value" ? scored.filter((s) => s.rank >= valueFloor * best) : scored;
+    const winner = [...pool].sort(cmp)[0];
     const existing = out.find((o) => o.s.c.key === winner.c.key);
     if (existing) existing.categories.push(category);
     else out.push({ s: winner, categories: [category] });

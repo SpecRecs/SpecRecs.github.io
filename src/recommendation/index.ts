@@ -15,5 +15,6 @@ export { DEFAULT_ENGINE_CONFIG, type EngineConfig } from "./config.ts";
 // budget (or, for upgrades, nothing beats the current system by config.min_gain_pct).
 export function recommend(request: UserRequest, catalog: Catalog, config: EngineConfig = DEFAULT_ENGINE_CONFIG): Recommendation[] {
   const ctx = makeContext(request, catalog, config);
-  return select(score(ctx, candidates(ctx))).map(({ s, categories }) => toRecommendation(ctx, s, categories));
+  const valueFloor = ctx.mode === "new" ? config.value_floor : 0;
+  return select(score(ctx, candidates(ctx)), valueFloor).map(({ s, categories }) => toRecommendation(ctx, s, categories));
 }

@@ -137,21 +137,30 @@ describe("published snapshot (public/data/catalog/)", () => {
     }
   });
 
-  // The platform term (config/workload_weights.json) is a small tilt: Best fit pays a little more for AM5's
-  // upgrade path at the same frame rate, but not for a slower build. Best value stays pure price/performance.
-  // If this fails after a price refresh, recheck the weight against the AM4/AM5 builds at each budget.
-  it("tilts best fit towards AM5 only when it costs little", () => {
-    const socket = (r: { parts: { component: string; part_id: string }[] }) => snapshot.cpus.find((c) => c.id === r.parts.find((p) => p.component === "cpu")?.part_id)?.socket;
-    const at = (budget: number) => recommend({ mode: "new", purpose: "gaming", budget_max_usd: budget, resolution: "1440p" }, snapshot);
-    const pick = (budget: number, category: string) => at(budget).find((r) => r.categories.includes(category as never))!;
-    assert.equal(socket(pick(2000, "best_fit")), "AM4", "$2,000: AM5 would cost frame rate");
-    const fit = pick(2500, "best_fit");
-    const value = pick(2500, "best_value");
-    assert.equal(socket(fit), "AM5", "$2,500: AM5 at the same frame rate");
-    assert.equal(socket(value), "AM4", "best value doesn't weigh the platform");
-    assert.equal(fit.perf_estimate.gaming?.fps, value.perf_estimate.gaming?.fps);
+  // A big budget gets big-budget CPUs (config cpu_headroom, value_floor) and both platform notes. Holds at
+  // regular prices too, so it doesn't depend on discounts. If this fails after a price refresh, re-run the
+  // budget sweep and update docs/demo_script.md's new-build act.
+  it("gives a $5,000 1440p build fitting CPUs, with the platform notes", () => {
+    const cpu = (r: { parts: { component: string; part_id: string }[] }) => snapshot.cpus.find((c) => c.id === r.parts.find((p) => p.component === "cpu")?.part_id)!;
+    const recs = recommend({ mode: "new", purpose: "gaming", budget_max_usd: 5000, resolution: "1440p" }, snapshot);
+    const pick = (category: string) => recs.find((r) => r.categories.includes(category as never))!;
+    const fit = pick("best_fit"), value = pick("best_value"), top = pick("performance");
+    assert.notEqual(fit, value, "two different builds");
+    for (const r of recs) {
+      const g = r.perf_estimate.gaming!;
+      assert.ok(g.cpu_cap_fps >= 1.2 * g.gpu_cap_fps, `${cpu(r).id}: CPU headroom over the GPU`);
+    }
+    assert.ok(value.perf_estimate.gaming!.fps >= 0.85 * top.perf_estimate.gaming!.fps, "best value stays near the top");
+    assert.equal(cpu(fit).socket, "AM5");
     assert.ok(fit.reasons.some((x) => x.type === "platform_upgradeable"));
+    assert.equal(cpu(value).socket, "AM4");
     assert.ok(value.warnings.some((x) => x.type === "platform_dead_end"));
+  });
+
+  // The platform term is a small tilt: at 1440p and $2,000, AM5 would cost frame rate, so best fit stays AM4.
+  it("doesn't trade frame rate for AM5", () => {
+    const fit = recommend({ mode: "new", purpose: "gaming", budget_max_usd: 2000, resolution: "1440p" }, snapshot).find((r) => r.categories.includes("best_fit"))!;
+    assert.equal(snapshot.cpus.find((c) => c.id === fit.parts.find((p) => p.component === "cpu")?.part_id)?.socket, "AM4");
   });
 
   // docs/demo_script.md: the upgrade demo (Ryzen 5 3600 + RTX 3060 12 GB). If this fails after a price

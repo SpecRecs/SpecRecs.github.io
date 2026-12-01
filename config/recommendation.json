@@ -3,6 +3,8 @@
   "default_resolution": "1440p",
   "min_gain_pct": 15,
   "imbalance_ratio": 1.25,
+  "cpu_headroom": 1.2,
+  "value_floor": 0.85,
   "stale_price_days": 14,
   "storage": {
     "min_gb": 500,
