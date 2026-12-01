@@ -184,6 +184,11 @@ the end → **See recommendations**.
   newer socket, so card 2 adds a new board and DDR5 memory. Its second reason says so: "The new CPU also
   needs a new motherboard and memory, so the full upgrade costs $672.98." The site shows the full cost,
   not the CPU's sticker price.
+- **What the extra money buys long-term.** Card 2's last reason: "AM5 will get new CPUs, so you can upgrade
+  the CPU later without a new motherboard or memory." Card 1 has the matching note: "No new CPUs are planned
+  for AM4, so a future CPU upgrade would also need a new motherboard and memory." **Say:** the cheap card is
+  the better deal today, the pricier one is the better base for the next upgrade, and the site tells you
+  which is which.
 - **The discount:** the 9600X is $169 only with code `BFF34` ($50 off, through Dec 5). The card shows the
   regular price struck through, the code and the end date.
 

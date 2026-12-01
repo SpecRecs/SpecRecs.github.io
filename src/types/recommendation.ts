@@ -1,6 +1,6 @@
 // The M4 contract: recommend(request, snapshot) -> Recommendation[], and explain(reason) -> string.
 // The frontend only renders these; it never computes scores (docs/agent-plan.md §3).
-import type { Id, IsoDate, PartCategory } from "./common.ts";
+import type { Id, IsoDate, PartCategory, Socket } from "./common.ts";
 import type { RuleId } from "./compatibility.ts";
 import type { Mode, Resolution } from "./request.ts";
 
@@ -45,7 +45,9 @@ export type Reason =
   | { type: "budget_fit"; total_cost_usd: number; budget_max_usd: number }
   | { type: "preference_match"; preference: "size" | "style"; component: PartCategory; value: string }
   // The build uses the cooler that ships with its new CPU instead of buying one.
-  | { type: "bundled_cooler"; cpu_name: string };
+  | { type: "bundled_cooler"; cpu_name: string }
+  // The new CPU's socket will get new CPUs (config/platforms.json): it can be upgraded in place later.
+  | { type: "platform_upgradeable"; socket: Socket };
 
 export type ReasonType = Reason["type"];
 
@@ -60,7 +62,9 @@ export type Warning =
   // (EngineConfig.memory). preferred_price_usd: the cheapest kit at the preferred size, if any is priced.
   | { type: "memory_below_preferred"; capacity_gb: number; preferred_gb: number; preferred_price_usd: number | null }
   // The same for the new build's drive (EngineConfig.storage).
-  | { type: "storage_below_preferred"; capacity_gb: number; preferred_gb: number; preferred_price_usd: number | null };
+  | { type: "storage_below_preferred"; capacity_gb: number; preferred_gb: number; preferred_price_usd: number | null }
+  // The new CPU's socket gets no new CPUs: a later CPU upgrade also needs a new board and memory.
+  | { type: "platform_dead_end"; socket: Socket };
 
 // recommend() returns only distinct builds (1-3). A build that wins several categories is returned
 // once, with every category it won, in best_fit, best_value, performance order.

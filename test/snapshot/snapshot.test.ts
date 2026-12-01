@@ -137,6 +137,23 @@ describe("published snapshot (public/data/catalog/)", () => {
     }
   });
 
+  // The platform term (config/workload_weights.json) is a small tilt: Best fit pays a little more for AM5's
+  // upgrade path at the same frame rate, but not for a slower build. Best value stays pure price/performance.
+  // If this fails after a price refresh, recheck the weight against the AM4/AM5 builds at each budget.
+  it("tilts best fit towards AM5 only when it costs little", () => {
+    const socket = (r: { parts: { component: string; part_id: string }[] }) => snapshot.cpus.find((c) => c.id === r.parts.find((p) => p.component === "cpu")?.part_id)?.socket;
+    const at = (budget: number) => recommend({ mode: "new", purpose: "gaming", budget_max_usd: budget, resolution: "1440p" }, snapshot);
+    const pick = (budget: number, category: string) => at(budget).find((r) => r.categories.includes(category as never))!;
+    assert.equal(socket(pick(2000, "best_fit")), "AM4", "$2,000: AM5 would cost frame rate");
+    const fit = pick(2500, "best_fit");
+    const value = pick(2500, "best_value");
+    assert.equal(socket(fit), "AM5", "$2,500: AM5 at the same frame rate");
+    assert.equal(socket(value), "AM4", "best value doesn't weigh the platform");
+    assert.equal(fit.perf_estimate.gaming?.fps, value.perf_estimate.gaming?.fps);
+    assert.ok(fit.reasons.some((x) => x.type === "platform_upgradeable"));
+    assert.ok(value.warnings.some((x) => x.type === "platform_dead_end"));
+  });
+
   // docs/demo_script.md: the upgrade demo (Ryzen 5 3600 + RTX 3060 12 GB). If this fails after a price
   // refresh, re-run the walkthrough and update the script's numbers.
   it("still tells the upgrade demo's story", () => {

@@ -150,6 +150,48 @@ describe("recommend", () => {
     });
   });
 
+  describe("platform longevity (config/platforms.json)", () => {
+    const cpuSocket = (r: Recommendation) => fixtureCatalog.cpus.find((x) => x.id === partId(r, "cpu"))?.socket;
+
+    it("says whether a new CPU's socket will get new CPUs, on every card that buys one", () => {
+      const recs = recommend({ ...newBuild1080p, budget_max_usd: 5000 }, catalog());
+      assert.ok(recs.length > 0);
+      for (const r of recs) {
+        const upgradeable = r.reasons.find((x) => x.type === "platform_upgradeable");
+        const deadEnd = r.warnings.find((x) => x.type === "platform_dead_end");
+        if (cpuSocket(r) === "AM5") {
+          assert.deepEqual(upgradeable, { type: "platform_upgradeable", socket: "AM5" });
+          assert.equal(deadEnd, undefined);
+          assert.equal(explain(upgradeable!), "AM5 will get new CPUs, so you can upgrade the CPU later without a new motherboard or memory.");
+        } else {
+          assert.equal(upgradeable, undefined);
+          assert.deepEqual(deadEnd, { type: "platform_dead_end", socket: cpuSocket(r) });
+        }
+      }
+      assert.equal(
+        explainWarning({ type: "platform_dead_end", socket: "AM4" }),
+        "No new CPUs are planned for AM4, so a future CPU upgrade would also need a new motherboard and memory.",
+      );
+      assert.match(explainWarning({ type: "platform_dead_end", socket: "LGA1700" }), /^No new CPUs are planned for Intel LGA1700,/);
+    });
+
+    it("says nothing about the platform when an upgrade keeps the CPU", () => {
+      for (const r of recommend({ ...upgrade5600x3060, budget_max_usd: 1500 }, catalog()).filter((x) => !partId(x, "cpu"))) {
+        assert.ok(!r.reasons.some((x) => x.type === "platform_upgradeable"));
+        assert.ok(!r.warnings.some((x) => x.type === "platform_dead_end"));
+      }
+    });
+
+    it("tilts best fit towards an upgradeable socket, only as much as its weight", () => {
+      // With every socket marked upgradeable the term is the same for all builds, so it can't change a pick.
+      const allUpgradeable = { ...DEFAULT_ENGINE_CONFIG, platforms: { AM4: { future_cpus: true, note: "" }, AM5: { future_cpus: true, note: "" } } };
+      const noTerm = { ...DEFAULT_ENGINE_CONFIG, workloads: { ...DEFAULT_ENGINE_CONFIG.workloads, gaming: { ...DEFAULT_ENGINE_CONFIG.workloads.gaming, weights: { ...DEFAULT_ENGINE_CONFIG.workloads.gaming.weights, platform: 0 } } } };
+      const fit = (config: typeof DEFAULT_ENGINE_CONFIG) =>
+        partId(recommend({ ...newBuild1080p, budget_max_usd: 1500 }, catalog(), config).find((r) => r.categories.includes("best_fit"))!, "cpu");
+      assert.equal(fit(allUpgradeable), fit(noTerm));
+    });
+  });
+
   it("top performance breaks FPS ties only on terms the purpose weighs", () => {
     // The RX 9070 XT and RTX 5070 Ti both reach the 5600X's cap here; the 5070 Ti wins on ray tracing (a
     // gaming term). No CPU is bought: a faster CPU's benchmark scores aren't gaming terms.

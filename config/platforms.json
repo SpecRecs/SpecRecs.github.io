@@ -1,0 +1,7 @@
+{
+  "AM5": { "future_cpus": true, "note": "AMD has said its next desktop Ryzen CPUs (Zen 6) use AM5." },
+  "AM4": { "future_cpus": false, "note": "AMD's last desktop CPUs for AM4 are out; new Ryzen CPUs use AM5." },
+  "LGA1200": { "future_cpus": false, "note": "Replaced by LGA1700 in 2021." },
+  "LGA1700": { "future_cpus": false, "note": "Intel's 14th-gen Core was the last desktop CPU line for LGA1700." },
+  "LGA1851": { "future_cpus": false, "note": "Intel's next desktop generation (Nova Lake) is expected on a new socket." }
+}

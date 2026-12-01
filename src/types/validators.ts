@@ -241,6 +241,7 @@ export const reason = tagged<Reason>("type", {
     type: literal("platform_change"), requires: arr(category(), { nonEmpty: true }), cost_usd: usd(),
   }),
   bundled_cooler: obj<Of<Reason, "bundled_cooler">>({ type: literal("bundled_cooler"), cpu_name: str() }),
+  platform_upgradeable: obj<Of<Reason, "platform_upgradeable">>({ type: literal("platform_upgradeable"), socket: oneOf(SOCKETS) }),
   keep_part: obj<Of<Reason, "keep_part">>({ type: literal("keep_part"), component: category(), part_name: str(), becomes_limit: optional(bool()) }),
   budget_fit: obj<Of<Reason, "budget_fit">>({ type: literal("budget_fit"), total_cost_usd: usd(), budget_max_usd: positive() }),
   preference_match: obj<Of<Reason, "preference_match">>({
@@ -258,6 +259,7 @@ export const warning = tagged<Warning>("type", {
     type: literal("over_preferred_budget"), total_cost_usd: usd(), budget_preferred_usd: positive(),
   }),
   price_stale: obj<Of<Warning, "price_stale">>({ type: literal("price_stale"), product_id: id(), last_checked: isoDate() }),
+  platform_dead_end: obj<Of<Warning, "platform_dead_end">>({ type: literal("platform_dead_end"), socket: oneOf(SOCKETS) }),
   storage_below_preferred: obj<Of<Warning, "storage_below_preferred">>({
     type: literal("storage_below_preferred"), capacity_gb: positive({ int: true }), preferred_gb: positive({ int: true }), preferred_price_usd: nullable(positive()),
   }),

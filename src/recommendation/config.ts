@@ -1,16 +1,22 @@
 // Tunable numbers for the engine, from config/. Validated on load so a bad edit fails loudly.
 import general from "../../config/recommendation.json" with { type: "json" };
 import workloads from "../../config/workload_weights.json" with { type: "json" };
+import platforms from "../../config/platforms.json" with { type: "json" };
+import { SOCKETS, type Socket } from "../types/common.ts";
 import type { PerfMetric } from "../types/recommendation.ts";
 import type { Purpose, Resolution } from "../types/request.ts";
-import { arr, assertValid, num, obj, oneOf, record, type Shape } from "../types/validate.ts";
+import { arr, assertValid, bool, num, obj, oneOf, record, str, type Shape } from "../types/validate.ts";
 
 // Score terms. Each is normalized to 0-1 across the builds being compared (1 = best of them).
 //   primary  the workload's main metric (FPS at the target resolution, or a CPU index)
 //   value    new builds: primary per dollar; upgrades: % gain per dollar
 //   rt, vram GPU ray-tracing index and VRAM
 //   single, multi, gaming  CPU indexes and FPS, as secondary terms
-export const TERMS = ["primary", "value", "rt", "vram", "single", "multi", "gaming"] as const;
+//   platform 1 when a new build's CPU socket will get new CPUs (config/platforms.json), so the CPU can be
+//            upgraded later without a new board and memory; 0 otherwise, and always 0 for upgrades (not
+//            worth paying to switch platforms for). Small weight: it tilts Best fit and breaks Top
+//            performance ties; Best value stays pure price/performance.
+export const TERMS = ["primary", "value", "rt", "vram", "single", "multi", "gaming", "platform"] as const;
 export type Term = (typeof TERMS)[number];
 
 export interface Workload {
@@ -23,8 +29,15 @@ export interface MemoryTier {
   max_budget_share: number;
 }
 
+// Per socket: whether new CPUs are coming for it (hand-maintained; update as roadmaps change).
+export interface PlatformInfo {
+  future_cpus: boolean;
+  note: string;
+}
+
 export interface EngineConfig {
   workloads: Record<Purpose, Workload>;
+  platforms: Partial<Record<Socket, PlatformInfo>>;
   default_purpose: Purpose;
   default_resolution: Resolution;
   // Upgrades below this gain on the primary metric are not recommended (plan.md §19: "negligible").
@@ -56,7 +69,7 @@ const workload = obj<Workload>({
 
 assertValid(obj<Record<Purpose, Workload>>({ gaming: workload, gaming_streaming: workload, general: workload, productivity: workload }), workloads, "config/workload_weights.json");
 assertValid(
-  obj<Omit<EngineConfig, "workloads">>({
+  obj<Omit<EngineConfig, "workloads" | "platforms">>({
     default_purpose: oneOf(PURPOSES),
     default_resolution: oneOf(["1080p", "1440p", "4k"]),
     min_gain_pct: num({ min: 0 }),
@@ -73,4 +86,6 @@ assertValid(
   "config/recommendation.json",
 );
 
-export const DEFAULT_ENGINE_CONFIG: EngineConfig = { ...general, workloads } as EngineConfig;
+assertValid(record(SOCKETS, obj<PlatformInfo>({ future_cpus: bool(), note: str() })), platforms, "config/platforms.json");
+
+export const DEFAULT_ENGINE_CONFIG: EngineConfig = { ...general, workloads, platforms } as EngineConfig;

@@ -29,6 +29,10 @@ export interface Scored {
 
 const ORDER: PartCategory[] = ["cpu", "gpu", "motherboard", "memory", "psu", "case", "cooler", "storage"];
 
+// Whether new CPUs are coming for this socket (config/platforms.json).
+const upgradeable = (ctx: Context, socket: string | undefined) =>
+  !!socket && ctx.config.platforms[socket as keyof typeof ctx.config.platforms]?.future_cpus === true;
+
 export function score(ctx: Context, cands: Candidate[]): Scored[] {
   const { primary: primaryMetric, weights } = ctx.config.workloads[ctx.purpose];
   const baseline = ctx.mode === "upgrade" ? metric({ cpu: ctx.current.cpu, gpu: ctx.current.gpu }, primaryMetric, ctx.resolution) : null;
@@ -49,6 +53,8 @@ export function score(ctx: Context, cands: Candidate[]): Scored[] {
       single: system.cpu?.perf.single ?? 0,
       multi: system.cpu?.perf.multi ?? 0,
       gaming: gamingEstimate(system, ctx.resolution)?.fps ?? 0,
+      // New builds only: in an upgrade, switching platforms just to be upgradeable later isn't worth paying for.
+      platform: ctx.mode === "new" && upgradeable(ctx, system.cpu?.socket) ? 1 : 0,
     };
     rows.push({ c, system, primary, baseline, gain, value, raw });
   }
@@ -141,7 +147,8 @@ export function toRecommendation(ctx: Context, s: Scored, categories: Recommenda
     });
   }
   // A kept part that ends up limiting gaming FPS is called out as such, not as "not the bottleneck".
-  const limitedBy = gamingEstimate(s.system, ctx.resolution)?.limited_by;
+  // Only when the purpose is judged on FPS: for productivity, the frame-rate limit isn't the point.
+  const limitedBy = primaryMetric === "gaming_fps" ? gamingEstimate(s.system, ctx.resolution)?.limited_by : undefined;
   const keep = (component: "cpu" | "gpu", part_name: string) =>
     reasons.push({ type: "keep_part", component, part_name, ...(limitedBy === component ? { becomes_limit: true } : {}) });
   if (upgrade && has("gpu") && !has("cpu") && current.cpu) keep("cpu", current.cpu.name);
@@ -156,6 +163,9 @@ export function toRecommendation(ctx: Context, s: Scored, categories: Recommenda
     if (slot?.price) reasons.push({ type: "price_performance", component, metric: primaryMetric, value: s.primary, price_usd: slot.price.price_usd });
   }
   if (Number.isFinite(ctx.budget)) reasons.push({ type: "budget_fit", total_cost_usd: c.cost_usd, budget_max_usd: ctx.budget });
+  if (c.cpu?.price && upgradeable(ctx, c.cpu.part.socket)) {
+    reasons.push({ type: "platform_upgradeable", socket: c.cpu.part.socket });
+  }
   if (c.cpu?.price && c.cpu.part.bundled_cooler === true && !has("cooler") && (!upgrade || !current.cooler)) {
     reasons.push({ type: "bundled_cooler", cpu_name: c.cpu.part.name });
   }
@@ -208,6 +218,11 @@ function warnings(ctx: Context, s: Scored, has: (k: PartCategory) => boolean): W
   if (kit && kit.capacity_gb < recommended) {
     const target = ctx.memory.get(kit.memory_type);
     out.push({ type: "memory_below_preferred", capacity_gb: kit.capacity_gb, preferred_gb: recommended, preferred_price_usd: target?.preferred_price_usd ?? null });
+  }
+
+  // A new CPU on a socket with no CPUs coming: say so, so users can weigh it against the savings.
+  if (c.cpu?.price && !upgradeable(ctx, c.cpu.part.socket)) {
+    out.push({ type: "platform_dead_end", socket: c.cpu.part.socket });
   }
 
   const drive = c.storage?.price ? c.storage.part : undefined;

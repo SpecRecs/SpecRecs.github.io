@@ -59,7 +59,9 @@ export function About() {
           <li>
             <strong>You get up to three builds:</strong> <em>best fit</em> (the best balance for your answers),{" "}
             <em>best value</em> (the most performance per dollar) and <em>top performance</em> (the fastest that
-            fits your budget), each with the reasons it was picked.
+            fits your budget), each with the reasons it was picked. For new builds, best fit leans slightly toward
+            a platform that will get new CPUs (AMD's AM5 today), so you can upgrade the CPU later without
+            replacing the motherboard and memory. Each card says whether its CPU has that upgrade path.
           </li>
         </ol>
         <p>
