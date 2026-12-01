@@ -114,3 +114,29 @@ export function offerLinks(prices: Price[]): (part: { part_id: string; retailer?
     return { url, site };
   };
 }
+
+export interface CatalogStats {
+  gpuCards: number; // graphics cards with an in-stock price (what builds are made from)
+  cpus: number; // CPUs with an in-stock price
+  gpuModels: number; // GPU models with performance data (for comparing against a current card)
+  cpuModels: number; // CPUs with performance data
+}
+
+// What the catalog recommends from today vs. what it can compare against. A published price is an
+// in-stock offer (the snapshot leaves out-of-stock ones out).
+export function catalogStats(catalog: Catalog): CatalogStats {
+  const priced = new Set(catalog.prices.filter((p) => p.condition === "new").map((p) => p.product_id));
+  return {
+    gpuCards: catalog.gpu_variants.filter((v) => priced.has(v.id)).length,
+    cpus: catalog.cpus.filter((c) => priced.has(c.id)).length,
+    gpuModels: catalog.gpu_families.length,
+    cpuModels: catalog.cpus.length,
+  };
+}
+
+// Rounded down, so the claim never overstates: 961 -> "960+", 2,445 -> "2,400+".
+export const atLeast = (n: number) => {
+  const step = n >= 1000 ? 100 : n >= 100 ? 10 : 1;
+  const r = Math.floor(n / step) * step;
+  return r === n ? r.toLocaleString("en-US") : `${r.toLocaleString("en-US")}+`;
+};

@@ -6,7 +6,7 @@ import { fixtureCatalog } from "../../fixtures/catalog.ts";
 import { upgrade5600x3060 } from "../../fixtures/requests.ts";
 import type { Build, Part } from "../../src/build/types.ts";
 import { matchCurrent } from "../../src/pages/results/current.ts";
-import { discounts, emptyMessage, offerLinks, partNames, perGameFps, systemParts } from "../../src/pages/results/view.ts";
+import { atLeast, catalogStats, discounts, emptyMessage, offerLinks, partNames, perGameFps, systemParts } from "../../src/pages/results/view.ts";
 import type { GameFps } from "../../src/types/catalog.ts";
 import { readFileSync } from "node:fs";
 import { validate } from "../../src/types/validate.ts";
@@ -184,5 +184,24 @@ describe("store links", () => {
     assert.equal(linkOf({ part_id: "cpu-a" })!.site, "pangoly.com");
     assert.equal(linkOf({ part_id: "cpu-b" }), undefined);
     assert.equal(linkOf({ part_id: "cpu-c" }), undefined);
+  });
+});
+
+describe("catalog stats", () => {
+  it("counts in-stock cards and CPUs separately from the models it can compare", () => {
+    const priced = new Set(fixtureCatalog.prices.map((p) => p.product_id));
+    const s = catalogStats(fixtureCatalog);
+    assert.equal(s.gpuCards, fixtureCatalog.gpu_variants.filter((v) => priced.has(v.id)).length);
+    assert.equal(s.cpus, fixtureCatalog.cpus.filter((c) => priced.has(c.id)).length);
+    assert.equal(s.gpuModels, fixtureCatalog.gpu_families.length);
+    assert.ok(s.gpuCards > 0 && s.gpuModels >= new Set(fixtureCatalog.gpu_variants.map((v) => v.family_id)).size);
+    const noPrices = catalogStats({ ...fixtureCatalog, prices: [] });
+    assert.deepEqual([noPrices.gpuCards, noPrices.cpus], [0, 0]);
+  });
+});
+
+describe("atLeast", () => {
+  it("rounds down and marks it, never overstating", () => {
+    assert.deepEqual([atLeast(961), atLeast(2445), atLeast(2400), atLeast(65), atLeast(24)], ["960+", "2,400+", "2,400", "65", "24"]);
   });
 });

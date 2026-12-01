@@ -3,6 +3,8 @@ import { date } from "../../explanations/index.ts";
 import { loadSaved } from "../../saved/store.ts";
 import type { Manifest } from "../../types/catalog.ts";
 import { loadManifest } from "../../ui/Layout.tsx";
+import { loadSnapshot } from "../results/catalog.ts";
+import { atLeast, catalogStats, type CatalogStats } from "../results/view.ts";
 import { loadRequest } from "../questionnaire/store.ts";
 
 export function Home() {
@@ -11,7 +13,11 @@ export function Home() {
   const started = Object.keys(request).length > 0;
   const finished = !!request.completed_at;
   const [manifest, setManifest] = useState<Manifest | null>(null);
-  useEffect(() => { void loadManifest().then(setManifest); }, []);
+  const [stats, setStats] = useState<CatalogStats | null>(null);
+  useEffect(() => {
+    void loadManifest().then(setManifest);
+    loadSnapshot().then((s) => setStats(catalogStats(s)), () => setStats(null));
+  }, []);
 
   const primary = finished
     ? { href: "results.html", label: "See your recommendations" }
@@ -28,11 +34,20 @@ export function Home() {
           {started && <a className="button large" href="survey.html?restart=1">Start a new search</a>}
           {saved.length > 0 && <a className="button large" href="saved.html">Your saved builds ({saved.length})</a>}
         </div>
-        {manifest && (
-          <p className="hero-stats">
-            {manifest.counts.gpu_variants} graphics cards, {manifest.counts.cpus} CPUs and {manifest.counts.prices} prices,
-            updated {date(manifest.built_at)}
-          </p>
+        {stats && manifest && (
+          <div className="hero-stats">
+            <p>
+              Builds use <strong>{stats.gpuCards} graphics cards and {stats.cpus} CPUs in stock at US stores</strong>,
+              with prices checked {date(manifest.built_at)}.
+            </p>
+            <p>
+              {manifest.lookup
+                ? <>Recognizes {atLeast(manifest.lookup.cpus)} CPUs and {atLeast(manifest.lookup.gpus)} GPUs, with up-to-date
+                    performance data for {stats.cpuModels} CPUs and {stats.gpuModels} GPU models from current and recent generations.</>
+                : <>Up-to-date performance data for {stats.cpuModels} CPUs and {stats.gpuModels} GPU models from current and
+                    recent generations.</>}
+            </p>
+          </div>
         )}
       </section>
 
