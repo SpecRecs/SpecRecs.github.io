@@ -1,9 +1,9 @@
-# SpecRecs demo script: upgrading a PC
+# SpecRecs demo script: upgrading a PC, then a new build
 
-A scripted walkthrough of an **upgrade** on the live site, <https://specrecs.github.io/>. It shows the
-whole flow: the home page, the survey, entering current parts, the results (including what happens when
-the budget is too small), the per-game breakdown, saving, sharing, and a second purpose. About
-**10 minutes**; the optional parts add 3.
+A scripted walkthrough of an **upgrade** on the live site, <https://specrecs.github.io/>, followed by a
+**new build** with a big budget. It shows the whole flow: the home page, the survey, entering current
+parts, the results (including what happens when the budget is too small), the per-game breakdown,
+saving, sharing, a new build, and a second purpose. About **12 minutes**; the optional parts add 3.
 
 Every number below was checked against the published catalog (version `d57e86bb35b9`, prices checked
 **December 1, 2026**). If prices are refreshed (`npm run snapshot` after new rows in
@@ -18,6 +18,10 @@ history at commit `2014391`.
 > games are starting to struggle. I don't know much about hardware, and I don't want to replace the
 > whole PC. What should I upgrade, and what will I get for my money?"
 
+Then, in Act 7:
+
+> "A friend wants a brand-new high-end PC for 1440p and could spend up to **$5,000**. Do they need to?"
+
 ## Before you present
 
 1. Open the site in a **private/incognito window**, so nothing from earlier sessions is saved.
@@ -28,6 +32,10 @@ history at commit `2014391`.
    | Part | Price on the site | Regular price | Discount | Ends |
    |---|---|---|---|---|
    | AMD Ryzen 5 9600X | $169.00 at Newegg | $219.00 | $50 off, code `BFF34` | Dec 5 |
+   | Lian Li Lancool 207 (case) | $72.99 at Newegg | $82.99 | $10 off, code `TSX234` | Dec 1 |
+
+   The site shows a discount until prices are next refreshed, so after Dec 1 the case still appears at
+   $72.99 ("ends Dec 1, 2026") until a refresh. After a refresh, Act 7's totals go up by $10.
 
 ---
 
@@ -47,6 +55,8 @@ history at commit `2014391`.
 1. **What are you planning?** → **Upgrade my PC** → **Next**.
    - **Point out the stepper** that appears at the top: *1 Your answers · 2 Your PC · 3 Upgrade options*.
      It only shows for upgrades.
+   - **Point out the step bar** in the survey card: *Plan · Use · Budget · Resolution · Size · Style ·
+     Review*. Each answered step can be clicked to jump straight back to it (used in Acts 7 and 8).
 2. **What will you mostly use it for?** → **Gaming** → **Next**.
 3. **What's your budget?** → type `400` in **Maximum budget (USD)** → **Next**.
    - **Say:** "$400 is a deliberately small budget; watch what happens."
@@ -165,11 +175,64 @@ Click **Saved** in the header.
   same build and a **Save to my builds** button. **Say:** no account needed: the whole build travels inside
   the link.
 
-## Act 7 (optional): Same PC, different job (2 minutes)
+## Act 7: A new build with a big budget (2½ minutes)
 
-Click **Get recommendations** (header) → on **Check your answers**, **Edit** the use → **Productivity**
-(the resolution question disappears; it's only for gaming) → set the budget to `700` → **Next** through to
-the end → **See recommendations**.
+**Set it up with the step bar** (no Back/Next clicking needed):
+
+1. Click **Get recommendations** (header). The survey opens on **Check your answers**, with every chunk
+   of the step bar filled in.
+2. Click **Plan** on the step bar → **New build**. The upgrade stepper above the survey disappears.
+3. Click **Budget** on the step bar. **Point out the preset buttons**: now that it's a new build, each
+   one says what that budget buys at 1440p (in Act 2, for the upgrade, they had no estimates):
+
+   | $1,000 | $1,500 | $2,000 | $5,000 |
+   |---|---|---|---|
+   | About 50 FPS | About 80 FPS | About 120 FPS | About 150 FPS |
+
+   **Say:** "$2,000 to $5,000 adds about 30 FPS. Let's see what that money actually buys." Click **$5,000**.
+4. Click **Review** on the step bar: *New build · Gaming · Up to $5,000 · 1440p · No preference · No
+   preference* → **Finish**.
+
+**Two cards:**
+
+| | Card 1: Best fit · Top performance | Card 2: Best value |
+|---|---|---|
+| Total | **$3,740.92** | **$2,213.81** |
+| CPU | AMD Ryzen 7 7800X3D, $339 | AMD Ryzen 7 5800X3D, $369.99 |
+| GPU | Gigabyte GeForce RTX 5080 WINDFORCE OC SFF, $2,199.99 | ASRock Radeon RX 9070 XT Steel Legend, $999.99 |
+| Board and memory | ASUS PRIME B850-PLUS WiFi, Crucial Pro 32GB DDR5-5600 ($553.09) | ASUS TUF Gaming B550-PLUS WiFi II, Corsair Vengeance LPX 32GB DDR4-3200 ($279.99) |
+| FPS at 1440p | About 148, limited by the GPU | About 128, limited by the GPU |
+
+Both cards also have a 2 TB drive, a cooler, a power supply and the Lancool 207 case, and say "Includes $10
+in limited-time discounts" (the case).
+
+**Talking points:**
+
+1. **It doesn't spend money for nothing.** Card 1's reasons say "Uses $3,740.92 of your $5,000 budget",
+   and it's also the top performance pick: nothing that fits in $5,000 is faster. **Say:** the budget is
+   a limit, not a target.
+2. **Best value at a big budget is still a high-end PC.** It gets 86% of the frame rate (128 vs 148 FPS)
+   for 59% of the price, $1,527 less. It doesn't drop to the cheapest PC in the catalog: best value only
+   looks at builds close to the fastest your budget allows.
+3. **The CPUs fit the graphics cards.** Both are X3D gaming CPUs with plenty of headroom (the 7800X3D can
+   drive about 205 FPS, well above the card's 148). The site leaves room for CPU-heavy games and a future
+   graphics card upgrade.
+4. **Today's savings vs. tomorrow's upgrade.** Card 1's last reason: "AM5 will get new CPUs, so you can
+   upgrade the CPU later without a new motherboard or memory." Card 2's note: "No new CPUs are planned for
+   AM4, so a future CPU upgrade would also need a new motherboard and memory." Part of the price gap is
+   memory: DDR5 costs $553.09 here, DDR4 $279.99. **Say:** the site doesn't hide the trade-off; it shows
+   both sides and lets you choose.
+
+## Act 8 (optional): Same PC, different job (2 minutes)
+
+Click **Edit answers**. On the step bar:
+
+1. **Plan** → **Upgrade my PC** (the upgrade stepper comes back).
+2. **Use** → **Productivity**. The **Resolution** chunk disappears from the step bar: it's only asked for
+   gaming.
+3. **Budget** → type `700` in **Maximum budget (USD)**.
+4. **Review** → **Next: enter your current parts**. The five parts from Act 3 are still there → **See
+   recommendations**.
 
 | | Card 1: Best fit · Best value | Card 2: Top performance |
 |---|---|---|
@@ -195,7 +258,7 @@ the end → **See recommendations**.
 (Card 2 also shows a "16 GB of memory runs most games well" note. Its wording is written for gaming and
 is on the list of improvements; don't dwell on it.)
 
-## Act 8 (optional): About (30 seconds)
+## Act 9 (optional): About (30 seconds)
 
 Open **About**: who built it, how recommendations work in five steps, where the benchmarks and prices
 come from, and what the site can't check. Mention the ☀/☾ button in the header switches light and dark
