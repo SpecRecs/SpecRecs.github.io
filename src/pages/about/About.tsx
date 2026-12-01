@@ -12,11 +12,17 @@ export function About() {
         <ul className="authors">
           <li>
             <span className="avatar" aria-hidden="true">PL</span>
-            <div><strong>Paul Lintzen</strong><span>M.S. Data Science</span></div>
+            <div>
+              <strong>Paul Lintzen</strong><span>M.S. Data Science</span>
+              <a href="https://paullintzen.github.io/" target="_blank" rel="noopener">Personal site ↗</a>
+            </div>
           </li>
           <li>
             <span className="avatar" aria-hidden="true">AM</span>
-            <div><strong>Alex McDonald</strong><span>M.S. Computer Science</span></div>
+            <div>
+              <strong>Alex McDonald</strong><span>M.S. Computer Science</span>
+              <a href="https://www.linkedin.com/in/alex-mcdonald-cs/" target="_blank" rel="noopener">LinkedIn ↗</a>
+            </div>
           </li>
         </ul>
         <p>

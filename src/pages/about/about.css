@@ -9,6 +9,7 @@
 }
 .authors div { display: grid; }
 .authors span:not(.avatar) { color: var(--muted); font-size: 0.9rem; }
+.authors a { font-size: 0.85rem; margin-top: 2px; width: fit-content; }
 .avatar {
   display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
   background: color-mix(in srgb, var(--brand) 22%, var(--card)); color: var(--brand); font-weight: 700;
