@@ -102,6 +102,29 @@ export function decodeShare(token: string): SavedBuild | null {
 
 export const shareUrl = (build: SavedBuild, origin: string) => `${origin}/saved.html#share=${encodeShare(build)}`;
 
+// ---- plain-text parts list, for pasting into Reddit, Discord or a message ----
+
+const PURPOSE: Record<string, string> = { gaming: "Gaming", gaming_streaming: "Gaming + streaming", general: "General use", productivity: "Productivity" };
+const COMPONENT: Record<string, string> = {
+  cpu: "CPU", gpu: "GPU", motherboard: "Motherboard", memory: "Memory", psu: "Power supply", case: "Case", cooler: "CPU cooler", storage: "Storage",
+};
+const money = (n: number) => `$${n.toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })}`;
+
+export function partsListText(build: SavedBuild, link?: string): string {
+  const res = build.resolution ? (build.resolution === "4k" ? "4K" : build.resolution) : null;
+  const head = [build.mode === "upgrade" ? "Upgrade" : "New build", PURPOSE[build.purpose] ?? build.purpose, res].filter(Boolean).join(" · ");
+  const lines = [
+    `SpecRecs ${build.mode === "upgrade" ? "upgrade" : "build"}: ${head}`,
+    build.fps !== null && res ? `About ${build.fps} FPS at ${res}${build.gain_pct !== null ? ` (+${build.gain_pct}% over current)` : ""}` : null,
+    "",
+    ...build.parts.map((p) => `- ${COMPONENT[p.component] ?? p.component}: ${p.name}: ${money(p.price_usd)} (${p.retailer})`),
+    "",
+    `Total: ${money(build.total_usd)} (prices checked ${build.saved_at.slice(0, 10)})`,
+    link ? `Link: ${link}` : null,
+  ];
+  return lines.filter((l) => l !== null).join("\n");
+}
+
 // Untrusted input (localStorage, someone else's link): check the shape before using it.
 function isSavedBuild(x: unknown): x is SavedBuild {
   if (!x || typeof x !== "object") return false;

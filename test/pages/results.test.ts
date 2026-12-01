@@ -6,7 +6,7 @@ import { fixtureCatalog } from "../../fixtures/catalog.ts";
 import { newBuild1080p, upgrade5600x3060 } from "../../fixtures/requests.ts";
 import type { Build, Part } from "../../src/build/types.ts";
 import { hasPerformanceData, matchCurrent } from "../../src/pages/results/current.ts";
-import { answerChips, atLeast, catalogStats, cheapestBudget, presetHint, roundBudgetUp, discounts, emptyMessage, offerLinks, partNames, perGameFps, systemParts } from "../../src/pages/results/view.ts";
+import { answerChips, atLeast, catalogStats, cheapestBudget, fpsTier, presetHint, roundBudgetUp, discounts, emptyMessage, offerLinks, partNames, perGameFps, systemParts } from "../../src/pages/results/view.ts";
 import type { GameFps } from "../../src/types/catalog.ts";
 import { readFileSync } from "node:fs";
 import { validate } from "../../src/types/validate.ts";
@@ -248,5 +248,14 @@ describe("performance data on My PC", () => {
     assert.equal(hasPerformanceData("gpu", part("NVIDIA GeForce RTX 3060 12 GB"), fixtureCatalog), true);
     assert.equal(hasPerformanceData("gpu", part("NVIDIA GeForce GTX 1080 Ti"), fixtureCatalog), false);
     assert.equal(hasPerformanceData("motherboard", part("MSI MAG B550 TOMAHAWK"), fixtureCatalog), null);
+  });
+});
+
+describe("FPS bands", () => {
+  it("labels frame rates in plain language at the usual thresholds", () => {
+    assert.deepEqual([20, 30, 59, 60, 119, 120, 164, 165, 240].map((f) => fpsTier(f).label), [
+      "Choppy (under 30)", "Playable (30+)", "Playable (30+)", "Smooth (60+)", "Smooth (60+)",
+      "High refresh (120+)", "High refresh (120+)", "Competitive (165+)", "Competitive (165+)",
+    ]);
   });
 });

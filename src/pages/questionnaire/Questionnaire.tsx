@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { Snapshot } from "../../types/catalog.ts";
 import type { UserRequest } from "../../types/request.ts";
 import { loadSnapshot } from "../results/catalog.ts";
+import { UpgradeSteps } from "../../ui/UpgradeSteps.tsx";
 import { presetHint } from "../results/view.ts";
 import { clean, labelFor, stepError, visibleSteps, type Step } from "./flow.ts";
 import { clearRequest, loadRequest, saveRequest } from "./store.ts";
@@ -63,6 +64,8 @@ export function Questionnaire() {
   }
 
   return (
+    <>
+    <UpgradeSteps current={1} request={request} />
     <section className="panel">
       <div className="progress" aria-label={`Step ${index + 1} of ${steps.length}`}>
         <div style={{ width: `${((index + 1) / steps.length) * 100}%` }} />
@@ -104,6 +107,7 @@ export function Questionnaire() {
         </button>
       </div>
     </section>
+    </>
   );
 }
 

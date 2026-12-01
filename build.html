@@ -27,16 +27,7 @@
   <link rel="preload" href="/fonts/monoton.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
-  <div id="site-header"></div>
-  <div class="page mypc-head" id="main">
-    <h1>My PC</h1>
-    <p class="lead">Tell us what's in your PC, so upgrade recommendations build on what you have.</p>
-    <div id="summary" class="summary" aria-live="polite"></div>
-  </div>
-  <main id="categories" tabindex="-1"></main>
-  <nav class="next"><a class="button primary large" href="results.html">See recommendations</a></nav>
-  <div id="site-footer"></div>
-  <script type="module" src="/src/build/main.ts"></script>
-  <script type="module" src="/src/ui/chrome.tsx"></script>
+  <div id="root"></div>
+  <script type="module" src="/src/pages/mypc/main.tsx"></script>
 </body>
 </html>

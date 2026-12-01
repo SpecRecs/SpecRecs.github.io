@@ -1,15 +1,13 @@
 /* My PC page. Shared styles (header, footer, buttons, colours) are in src/styles/base.css. */
-#main.mypc-head { padding-bottom: 0; flex: none; }
 
-.summary { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.summary { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
 .chip {
   font-size: 0.8rem; padding: 3px 10px; border-radius: 999px;
   border: 1px solid var(--line); color: var(--muted);
 }
 .chip.done { border-color: var(--accent); color: var(--accent); }
-main {
-  display: grid; gap: 16px; padding: 16px; width: 100%;
-  max-width: 1100px; margin: 0 auto;
+.mypc-grid {
+  display: grid; gap: 16px;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
 }
 .card {
@@ -49,7 +47,7 @@ details.fallback { margin-top: 12px; font-size: 0.85rem; }
 details.fallback summary { cursor: pointer; color: var(--muted); }
 details.fallback summary:hover { color: var(--text); }
 details.fallback form { margin-top: 8px; }
-.next { text-align: center; padding: 8px 16px 0; }
+.next { text-align: center; padding: 20px 16px 0; }
 
 
 /* Whether recommendations can compare against a picked CPU or GPU */

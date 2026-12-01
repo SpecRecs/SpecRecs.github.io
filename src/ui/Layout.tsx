@@ -112,11 +112,3 @@ export function mountPage(page: PageId, content: ReactNode) {
     </StrictMode>,
   );
 }
-
-// For build.html, whose content isn't React: the header and footer only, into their placeholders.
-export function mountChrome(page: PageId) {
-  const header = document.getElementById("site-header");
-  const footer = document.getElementById("site-footer");
-  if (header) createRoot(header).render(<StrictMode><SiteHeader page={page} /></StrictMode>);
-  if (footer) createRoot(footer).render(<StrictMode><SiteFooter /></StrictMode>);
-}

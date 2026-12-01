@@ -26,7 +26,7 @@ npm test           # unit and scenario tests (node --test)
 | `src/pages/questionnaire/`, `src/pages/results/` | Home page (React): the questionnaire, then the recommendations. Results load the published snapshot from `public/data/catalog/` |
 | `src/pages/home/`, `src/pages/saved/`, `src/pages/about/`, `src/saved/`, `src/ui/` | Home, Saved builds and About pages; saved builds and share links (`src/saved/store.ts`, browser storage only); shared header, footer and light/dark theme |
 | `fixtures/` | Hand-written test catalog and sample requests |
-| `src/build/` | "My PC" page: `sources.ts` (data sources and mappers), `search.ts` (search, no DOM), `main.ts` (UI) |
+| `src/build/`, `src/pages/mypc/` | "My PC" page: `src/build/sources.ts` (data sources and mappers), `search.ts` (search, no DOM), `store.ts` (saved parts); the React UI is in `src/pages/mypc/` |
 | `public/data/` | Lookup datasets for the My PC page, served as `/data/*.json`. Rebuild with `npm run data` |
 | `public/data/catalog/`, `pipeline/snapshot/` | The published candidate snapshot (parts, prices, `manifest.json`) and its build: `npm run snapshot`, gated by `config/snapshot.json`; run report in `data/snapshot/report.md` |
 | `data/source/prices_pangoly.csv`, `pipeline/prices/pangoly.ts` | Live prices scraped from Pangoly for every part in `data/source/pangoly_slugs.csv`. Refresh with `npm run prices`, then `npm run snapshot` |

@@ -5,7 +5,7 @@ import { fixtureCatalog } from "../../fixtures/catalog.ts";
 import { newBuild1080p } from "../../fixtures/requests.ts";
 import { partNames } from "../../src/pages/results/view.ts";
 import { recommend } from "../../src/recommendation/index.ts";
-import { addSaved, buildKey, decodeShare, encodeShare, loadSaved, removeSaved, shareUrl, toSaved } from "../../src/saved/store.ts";
+import { addSaved, buildKey, decodeShare, encodeShare, loadSaved, partsListText, removeSaved, shareUrl, toSaved } from "../../src/saved/store.ts";
 
 const memoryStore = () => {
   const m = new Map<string, string>();
@@ -43,6 +43,20 @@ describe("saved builds", () => {
     assert.deepEqual(loadSaved(store), []);
     store.setItem("specrecs.saved.v1", JSON.stringify([{ key: 1 }, build()]));
     assert.equal(loadSaved(store).length, 1);
+  });
+});
+
+describe("parts list text", () => {
+  it("lists every part with its price, the total and the link, ready to paste", () => {
+    const b = build();
+    const text = partsListText(b, "https://specrecs.github.io/saved.html#share=x");
+    const lines = text.split("\n");
+    assert.match(lines[0], /^SpecRecs build: New build · Gaming · 4K$/);
+    assert.match(lines[1], /^About \d+ FPS at 4K$/);
+    assert.equal(lines.filter((l) => l.startsWith("- ")).length, b.parts.length);
+    assert.ok(lines.some((l) => /^- GPU: .+: \$[\d,]+(\.\d\d)? \(.+\)$/.test(l)));
+    assert.match(text, /\nTotal: \$[\d,.]+ \(prices checked 2026-12-01\)\nLink: https:\/\/specrecs\.github\.io\/saved\.html#share=x$/);
+    assert.ok(!partsListText(b).includes("Link:"), "no link line without a link");
   });
 });
 

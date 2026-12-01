@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import { loadBuild } from "../../build/store.ts";
-import { addSaved, buildKey, loadSaved, shareUrl, toSaved } from "../../saved/store.ts";
+import { addSaved, buildKey, loadSaved, partsListText, shareUrl, toSaved } from "../../saved/store.ts";
+import { CopyButton } from "../../ui/CopyButton.tsx";
+import { UpgradeSteps } from "../../ui/UpgradeSteps.tsx";
 import { date, pct, usd } from "../../explanations/index.ts";
 import { DEFAULT_ENGINE_CONFIG, explain, explainWarning, recommend } from "../../recommendation/index.ts";
 import type { GameFps, Snapshot } from "../../types/catalog.ts";
@@ -10,7 +12,7 @@ import { loadGameFps, loadSnapshot } from "./catalog.ts";
 import { matchCurrent } from "./current.ts";
 import {
   CATEGORY_LABEL, COMPONENT_LABEL, RESOLUTION_LABEL, answerChips, cheapestBudget, discounts, emptyMessage, isGaming, offerLinks, partNames, perGameFps,
-  roundBudgetUp, systemParts, type Discount,
+  fpsTier, roundBudgetUp, systemParts, type Discount,
 } from "./view.ts";
 
 const MY_PC_PAGE = "build.html";
@@ -46,6 +48,8 @@ export function Results({ request, onEditAnswers, onStartOver, onChangeBudget }:
   const title = upgrade ? "Your upgrade options" : "Your build options";
   // The user's answers, with the ways to change them, at the top of the page.
   const actions = (
+    <>
+    <UpgradeSteps current={3} request={request} />
     <div className="answers-bar">
       <ul className="answer-chips" aria-label="Your answers">
         {answerChips(request).map((a) => <li key={a}>{a}</li>)}
@@ -56,6 +60,7 @@ export function Results({ request, onEditAnswers, onStartOver, onChangeBudget }:
         <button type="button" onClick={onStartOver}>Start over</button>
       </div>
     </div>
+    </>
   );
 
   if (!snapshot) {
@@ -207,7 +212,7 @@ function GamingFps({ fps, resolution, limitedBy, perGame }: {
 }) {
   const headline = (
     <>
-      About {fps} FPS at {RESOLUTION_LABEL[resolution]}
+      About {fps} FPS at {RESOLUTION_LABEL[resolution]} <FpsBadge fps={fps} />
       <span className="muted"> · limited by the {limitedBy.toUpperCase()}</span>
     </>
   );
@@ -244,24 +249,15 @@ function GamingFps({ fps, resolution, limitedBy, perGame }: {
 function CardActions({ rec, request, nameOf }: { rec: Recommendation; request: UserRequest; nameOf: (id: string) => string }) {
   const key = buildKey(rec);
   const [saved, setSaved] = useState(() => loadSaved().some((b) => b.key === key));
-  const [copied, setCopied] = useState(false);
   const snapshot = () => toSaved(rec, request, nameOf, new Date().toISOString());
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(shareUrl(snapshot(), window.location.origin));
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
-    } catch {
-      window.prompt("Copy this link:", shareUrl(snapshot(), window.location.origin));
-    }
-  };
+  const link = () => shareUrl(snapshot(), window.location.origin);
   return (
     <div className="card-actions">
       {saved
         ? <a className="button saved" href="saved.html">✓ Saved</a>
         : <button type="button" onClick={() => { addSaved(snapshot()); setSaved(true); }}>Save build</button>}
-      <button type="button" onClick={() => void copy()}>Copy link</button>
-      <span className="toast" role="status">{copied ? "Link copied" : ""}</span>
+      <CopyButton label="Copy link" done="Link copied" text={link} />
+      <CopyButton label="Copy parts list" done="Parts list copied" text={() => partsListText(snapshot(), link())} />
     </div>
   );
 }
@@ -303,6 +299,12 @@ export function LoadingCards({ count = 3 }: { count?: number }) {
       ))}
     </div>
   );
+}
+
+// Plain-language band for a frame rate ("Smooth (60+)").
+export function FpsBadge({ fps }: { fps: number }) {
+  const t = fpsTier(fps);
+  return <span className={`fps-badge ${t.tone}`}>{t.label}</span>;
 }
 
 // "Compare stores" link to the listing a price came from (opens in a new tab).

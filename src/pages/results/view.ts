@@ -135,6 +135,15 @@ export function catalogStats(catalog: Catalog): CatalogStats {
   };
 }
 
+// Plain-language frame-rate bands, for people who don't know what "128 FPS" feels like.
+export function fpsTier(fps: number): { label: string; tone: "low" | "ok" | "good" | "great" } {
+  if (fps >= 165) return { label: "Competitive (165+)", tone: "great" };
+  if (fps >= 120) return { label: "High refresh (120+)", tone: "great" };
+  if (fps >= 60) return { label: "Smooth (60+)", tone: "good" };
+  if (fps >= 30) return { label: "Playable (30+)", tone: "ok" };
+  return { label: "Choppy (under 30)", tone: "low" };
+}
+
 // Rounded down, so the claim never overstates: 961 -> "960+", 2,445 -> "2,400+".
 export const atLeast = (n: number) => {
   const step = n >= 1000 ? 100 : n >= 100 ? 10 : 1;

@@ -3,10 +3,11 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { loadBuild } from "../../build/store.ts";
 import { date, usd } from "../../explanations/index.ts";
-import { addSaved, decodeShare, loadSaved, removeSaved, shareUrl, type SavedBuild } from "../../saved/store.ts";
+import { addSaved, decodeShare, loadSaved, partsListText, removeSaved, shareUrl, type SavedBuild } from "../../saved/store.ts";
 import type { Snapshot } from "../../types/catalog.ts";
 import { loadSnapshot } from "../results/catalog.ts";
-import { StoreLink } from "../results/Results.tsx";
+import { FpsBadge, StoreLink } from "../results/Results.tsx";
+import { CopyButton } from "../../ui/CopyButton.tsx";
 import { COMPONENT_LABEL, RESOLUTION_LABEL, offerLinks } from "../results/view.ts";
 
 const PURPOSE_LABEL: Record<string, string> = {
@@ -94,7 +95,8 @@ export function Saved() {
             {saved.map((b) => (
               <SavedCard key={b.key} build={b} now={now} linkOf={linkOf} catalogLoaded={!!snapshot} actions={
                 <>
-                  <CopyLink build={b} />
+                  <CopyButton label="Copy link" done="Link copied" text={() => shareUrl(b, window.location.origin)} />
+                  <CopyButton label="Copy parts list" done="Parts list copied" text={() => partsListText(b, shareUrl(b, window.location.origin))} />
                   <button type="button" onClick={() => setSaved(removeSaved(b.key))}>Remove</button>
                 </>
               } />
@@ -128,7 +130,7 @@ function SavedCard({ build, now, linkOf, catalogLoaded, actions }: {
           {usd(Math.round(todayTotal * 100) / 100)} today ({todayTotal > build.total_usd ? "+" : "−"}{usd(Math.round(Math.abs(todayTotal - build.total_usd) * 100) / 100)})
         </p>
       )}
-      {build.fps !== null && build.resolution && <p className="rec-perf">About {build.fps} FPS at {RESOLUTION_LABEL[build.resolution]}</p>}
+      {build.fps !== null && build.resolution && <p className="rec-perf">About {build.fps} FPS at {RESOLUTION_LABEL[build.resolution]} <FpsBadge fps={build.fps} /></p>}
       <ul className="rec-parts">
         {build.parts.map((p, i) => {
           const t = today[i];
@@ -151,25 +153,5 @@ function SavedCard({ build, now, linkOf, catalogLoaded, actions }: {
       <p className="part-meta">Saved {date(build.saved_at)}</p>
       <div className="card-actions">{actions}</div>
     </article>
-  );
-}
-
-function CopyLink({ build }: { build: SavedBuild }) {
-  const [copied, setCopied] = useState(false);
-  const url = shareUrl(build, window.location.origin);
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(url);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
-    } catch {
-      window.prompt("Copy this link:", url);
-    }
-  };
-  return (
-    <>
-      <button type="button" onClick={() => void copy()}>Copy link</button>
-      <span className="toast" role="status">{copied ? "Link copied" : ""}</span>
-    </>
   );
 }
