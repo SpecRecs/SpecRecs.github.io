@@ -255,6 +255,9 @@ export const warning = tagged<Warning>("type", {
     type: literal("over_preferred_budget"), total_cost_usd: usd(), budget_preferred_usd: positive(),
   }),
   price_stale: obj<Of<Warning, "price_stale">>({ type: literal("price_stale"), product_id: id(), last_checked: isoDate() }),
+  memory_below_preferred: obj<Of<Warning, "memory_below_preferred">>({
+    type: literal("memory_below_preferred"), capacity_gb: positive({ int: true }), preferred_gb: positive({ int: true }), preferred_price_usd: nullable(positive()),
+  }),
 });
 
 export const recommendation = obj<Recommendation>({

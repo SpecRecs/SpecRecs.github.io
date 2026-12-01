@@ -3,8 +3,9 @@
 //   best_fit     highest score
 //   best_value   most primary metric (new) or % gain (upgrade) per dollar
 //   performance  highest primary metric within budget. Ties go to fewer unknown compatibility
-//                results, then to higher secondary scores (so a big budget buys a faster GPU or CPU
-//                even when FPS is capped), then to price.
+//                results, then to higher secondary scores (the purpose's other weighted terms, so a
+//                big gaming budget buys a faster RT or bigger-VRAM GPU even when FPS is capped, but no
+//                CPU that only scores better on a benchmark the purpose doesn't weigh), then to price.
 // Each unknown compatibility result costs a build config.unknown_penalty of its score and value.
 // Remaining ties go to the cheaper build, then to the sorted part IDs, so results are deterministic.
 import type { PartCategory } from "../types/common.ts";
@@ -21,7 +22,7 @@ export interface Scored {
   gain: number | null; // upgrades only
   value: number;
   score: number;
-  // Unweighted sum of the normalized terms other than primary and value.
+  // Unweighted sum of the normalized terms, other than primary and value, that the purpose weighs.
   secondary: number;
   unknowns: number;
 }
@@ -61,7 +62,7 @@ export function score(ctx: Context, cands: Candidate[]): Scored[] {
       ...r,
       value: r.value * trust,
       score: trust * TERMS.reduce((s, t) => s + (weights[t] ?? 0) * norm(raw, t), 0),
-      secondary: TERMS.filter((t) => t !== "primary" && t !== "value").reduce((s, t) => s + norm(raw, t), 0),
+      secondary: TERMS.filter((t) => t !== "primary" && t !== "value" && (weights[t] ?? 0) > 0).reduce((s, t) => s + norm(raw, t), 0),
       unknowns,
     };
   });
@@ -190,6 +191,14 @@ function warnings(ctx: Context, s: Scored, has: (k: PartCategory) => boolean): W
   const gaming = gamingEstimate(s.system, ctx.resolution);
   if (gaming && gaming.limited_by === "cpu" && gaming.gpu_cap_fps / gaming.cpu_cap_fps >= ctx.config.imbalance_ratio) {
     out.push({ type: "imbalance", limited_by: "cpu" });
+  }
+
+  // New memory below the preferred size: say why (the rule in config.memory) and what 32 GB would cost.
+  const kit = c.memory?.price ? c.memory.part : undefined;
+  const recommended = ctx.config.memory.tiers[ctx.purpose][0].gb;
+  if (kit && kit.capacity_gb < recommended) {
+    const target = ctx.memory.get(kit.memory_type);
+    out.push({ type: "memory_below_preferred", capacity_gb: kit.capacity_gb, preferred_gb: recommended, preferred_price_usd: target?.preferred_price_usd ?? null });
   }
 
   const preferred = ctx.request.budget_preferred_usd;

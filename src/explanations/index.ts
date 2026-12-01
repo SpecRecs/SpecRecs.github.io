@@ -48,7 +48,7 @@ const RULE: Record<RuleId, string> = {
   socket: "the CPU fits the motherboard's socket",
   cpu_board_support: "the motherboard supports this CPU",
   memory_type: "the memory type matches the motherboard and CPU",
-  memory_slots: "the motherboard has enough memory slots",
+  memory_slots: "the motherboard has enough memory slots and capacity for this kit",
   board_case_form_factor: "the motherboard fits the case",
   gpu_length: "the GPU fits in the case",
   cooler_socket: "the CPU cooler fits the socket",
@@ -82,5 +82,7 @@ export function explainWarning(warning: Warning, nameOf: (id: string) => string 
       return `Costs ${usd(warning.total_cost_usd)}, more than your preferred ${usd(warning.budget_preferred_usd)}.`;
     case "price_stale":
       return `The ${nameOf(warning.product_id)} price was last checked ${date(warning.last_checked)}, so it may have changed.`;
+    case "memory_below_preferred":
+      return `${warning.capacity_gb} GB of memory runs most games well.${warning.preferred_price_usd !== null ? ` ${warning.preferred_gb} GB kits cost ${usd(warning.preferred_price_usd)} right now, so this build puts that money toward the rest of the PC.` : ""} Some newer games and heavy multitasking use more, and you can add memory later.`;
   }
 }

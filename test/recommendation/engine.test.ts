@@ -4,7 +4,8 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { fixtureCatalog } from "../../fixtures/catalog.ts";
 import { newBuild1080p, upgrade5600x3060 } from "../../fixtures/requests.ts";
-import { DEFAULT_ENGINE_CONFIG, explain, recommend } from "../../src/recommendation/index.ts";
+import { DEFAULT_ENGINE_CONFIG, explain, explainWarning, recommend } from "../../src/recommendation/index.ts";
+import { memoryRule, memoryTargets } from "../../src/recommendation/builds.ts";
 import type { Catalog } from "../../src/types/catalog.ts";
 import type { Reason, Recommendation } from "../../src/types/recommendation.ts";
 import type { UserRequest } from "../../src/types/request.ts";
@@ -39,10 +40,76 @@ describe("recommend", () => {
     assert.deepEqual(r, upgrade5600x3060);
   });
 
-  it("buys memory by the budget tiers in min_memory_gb", () => {
-    for (const r of recommend({ ...newBuild1080p, budget_max_usd: 1000 }, fixtureCatalog)) assert.ok(memoryGb(r) >= 32);
-    // Under $1,000 the 16 GB kit is allowed, and the cheapest build uses it.
-    assert.equal(memoryGb(bestFit(recommend({ ...newBuild1080p, budget_max_usd: 950 }, fixtureCatalog))), 16);
+  it("buys the preferred memory size when it fits its share of the budget", () => {
+    // The fixture's cheapest 32 GB kit is $69 (DDR4): well under 20% of $1,000.
+    for (const r of recommend({ ...newBuild1080p, budget_max_usd: 1000 }, fixtureCatalog)) {
+      assert.ok(memoryGb(r) >= 32);
+      assert.ok(!r.warnings.some((w) => w.type === "memory_below_preferred"));
+    }
+  });
+
+  it("drops to the minimum size when the preferred size costs too much of the budget, and says why", () => {
+    // At a 5% share, a $69 32 GB DDR4 kit needs a $1,380 budget: $1,000 buys the 16 GB kit instead.
+    const tight = { ...DEFAULT_ENGINE_CONFIG, memory: { min_gb: 16, tiers: { ...DEFAULT_ENGINE_CONFIG.memory.tiers, gaming: [{ gb: 32, max_budget_share: 0.05 }] } } };
+    const best = bestFit(recommend({ ...newBuild1080p, budget_max_usd: 1000 }, fixtureCatalog, tight));
+    assert.equal(memoryGb(best), 16);
+    const w = best.warnings.find((x) => x.type === "memory_below_preferred");
+    assert.deepEqual(w, { type: "memory_below_preferred", capacity_gb: 16, preferred_gb: 32, preferred_price_usd: 69 });
+    assert.match(explainWarning(w!), /16 GB of memory runs most games well\. 32 GB kits cost \$69/);
+    // A bigger budget brings 32 GB back.
+    for (const r of recommend({ ...newBuild1080p, budget_max_usd: 1500 }, fixtureCatalog, tight)) {
+      if (fixtureCatalog.memory.find((m) => m.id === partId(r, "memory"))!.memory_type === "DDR4") assert.equal(memoryGb(r), 32);
+    }
+  });
+
+  it("falls back to smaller memory only when no build fits the budget with the target size", () => {
+    // 32 GB at any budget share. The cheapest fixture build is $902 with 16 GB and $922 with 32 GB.
+    const always32 = { ...DEFAULT_ENGINE_CONFIG, memory: { min_gb: 16, tiers: { ...DEFAULT_ENGINE_CONFIG.memory.tiers, gaming: [{ gb: 32, max_budget_share: 1 }] } } };
+    const tight = recommend({ ...newBuild1080p, budget_max_usd: 910 }, fixtureCatalog, always32);
+    assert.ok(tight.length > 0, "a budget that only fits 16 GB still gets a build");
+    for (const r of tight) {
+      assert.equal(memoryGb(r), 16);
+      assert.ok(r.warnings.some((w) => w.type === "memory_below_preferred"));
+    }
+    // Once any 32 GB build fits, every build gets 32 GB: a pricier GPU can't squeeze in by dropping to 16 GB.
+    for (const r of recommend({ ...newBuild1080p, budget_max_usd: 1100 }, fixtureCatalog, always32)) assert.equal(memoryGb(r), 32);
+  });
+
+  it("top performance breaks FPS ties only on terms the purpose weighs", () => {
+    // The RX 9070 XT and RTX 5070 Ti both reach the 5600X's cap here; the 5070 Ti wins on ray tracing (a
+    // gaming term). No CPU is bought: a faster CPU's benchmark scores aren't gaming terms.
+    const perf = recommend({ ...upgrade5600x3060, budget_max_usd: 1500 }, fixtureCatalog).find((r) => r.categories.includes("performance"))!;
+    assert.deepEqual(perf.parts.map((p) => p.component), ["gpu"]);
+    assert.equal(perf.parts[0].part_id, "rtx-5070-ti--asus-prime-oc");
+  });
+
+  it("works out the memory target per memory type", () => {
+    const prices = new Map(fixtureCatalog.prices.map((p) => [p.product_id, p]));
+    const t = memoryTargets(fixtureCatalog.memory, prices, 600, { min_gb: 16, tiers: [{ gb: 32, max_budget_share: 0.15 }] });
+    // 15% of $600 = $90: the $69 DDR4 kit fits, the $109 DDR5 kit doesn't.
+    assert.deepEqual(t.get("DDR4"), { gb: 32, preferred_price_usd: 69 });
+    assert.deepEqual(t.get("DDR5"), { gb: 16, preferred_price_usd: 109 });
+    assert.equal(memoryTargets(fixtureCatalog.memory, prices, Infinity, memoryRule(DEFAULT_ENGINE_CONFIG, "productivity")).get("DDR5")!.gb, 64, "no budget: the largest priced tier");
+    assert.equal(memoryTargets(fixtureCatalog.memory, prices, Infinity, memoryRule(DEFAULT_ENGINE_CONFIG, "gaming")).get("DDR5")!.gb, 32, "gaming tops out at 32 GB");
+  });
+
+  it("steps up to larger tiers as the budget grows", () => {
+    // Fixture DDR5: 32 GB at $109, 64 GB at $229. Tiers: 32 GB at 20%, 64 GB at 12%.
+    const prices = new Map(fixtureCatalog.prices.map((p) => [p.product_id, p]));
+    const rule = { min_gb: 16, tiers: [{ gb: 32, max_budget_share: 0.2 }, { gb: 64, max_budget_share: 0.12 }, { gb: 128, max_budget_share: 0.1 }] };
+    const ddr5 = (budget: number) => memoryTargets(fixtureCatalog.memory, prices, budget, rule).get("DDR5")!.gb;
+    assert.deepEqual([ddr5(500), ddr5(545), ddr5(1900), ddr5(1909), ddr5(1e6)], [16, 32, 32, 64, 64], "no 128 GB kit priced: 64 is the top");
+  });
+
+  it("sets memory tiers by purpose: gaming stays at 32 GB, productivity steps up", () => {
+    const typeOf = (r: Recommendation) => fixtureCatalog.memory.find((m) => m.id === partId(r, "memory"))!.memory_type;
+    for (const r of recommend({ mode: "new", purpose: "gaming", budget_max_usd: 10000, resolution: "4k" }, fixtureCatalog)) assert.equal(memoryGb(r), 32);
+    // Productivity at $4,000: 64 GB at 20% fits the $229 DDR5 kit; DDR4 has no 64 GB kit, so it stays at 32 GB.
+    const recs = recommend({ mode: "new", purpose: "productivity", budget_max_usd: 4000 }, fixtureCatalog);
+    const prices = new Map(fixtureCatalog.prices.map((p) => [p.product_id, p]));
+    assert.equal(memoryTargets(fixtureCatalog.memory, prices, 4000, memoryRule(DEFAULT_ENGINE_CONFIG, "productivity")).get("DDR5")!.gb, 64);
+    assert.ok(recs.length > 0);
+    for (const r of recs) assert.equal(memoryGb(r), typeOf(r) === "DDR5" ? 64 : 32, partId(r, "memory"));
   });
 
   it("penalizes unknown compatibility results by unknown_penalty", () => {

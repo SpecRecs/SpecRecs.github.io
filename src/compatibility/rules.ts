@@ -46,9 +46,12 @@ const memoryType: Rule = ({ cpu, motherboard, memory }) => {
 const memorySlots: Rule = ({ motherboard, memory }) => {
   if (!motherboard || !memory) return null;
   const c: PartCategory[] = ["motherboard", "memory"];
-  return memory.module_count <= motherboard.memory_slots
-    ? pass("memory_slots", c, `${memory.module_count} modules, ${motherboard.memory_slots} slots`)
-    : fail("memory_slots", c, `kit has ${memory.module_count} modules; board has ${motherboard.memory_slots} slots`);
+  if (memory.module_count > motherboard.memory_slots) return fail("memory_slots", c, `kit has ${memory.module_count} modules; board has ${motherboard.memory_slots} slots`);
+  // Also the board's capacity limit (null: unknown).
+  if (motherboard.max_memory_gb === null) return unknown("memory_slots", c, `board's maximum memory is unknown (kit: ${memory.capacity_gb} GB)`);
+  return memory.capacity_gb <= motherboard.max_memory_gb
+    ? pass("memory_slots", c, `${memory.module_count} modules in ${motherboard.memory_slots} slots; ${memory.capacity_gb} of ${motherboard.max_memory_gb} GB`)
+    : fail("memory_slots", c, `kit is ${memory.capacity_gb} GB; board takes at most ${motherboard.max_memory_gb} GB`);
 };
 
 const boardCaseFormFactor: Rule = ({ motherboard, case: pcCase }) => {

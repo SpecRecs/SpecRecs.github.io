@@ -225,12 +225,22 @@ describe("rules", () => {
   });
 });
 
+describe("memory capacity", () => {
+  it("fails a kit larger than the board's maximum", () => {
+    const b = goodBuild();
+    const big = { ...b.memory!, capacity_gb: b.motherboard!.max_memory_gb! * 2 };
+    const r = checkBuild({ ...b, memory: big });
+    assert.deepEqual(r.violations.map((x) => x.rule), ["memory_slots"]);
+    assert.match(r.violations[0].detail, /board takes at most/);
+  });
+});
+
 describe("missing data is never a pass", () => {
   // Null out each nullable field of the good build in turn. Removing data must never create a
   // failure, and fields a rule depends on must turn that rule "unknown".
   const DEPENDS: Partial<Record<keyof BuildParts, Record<string, RuleId>>> = {
     cpu: { tdp_w: "psu_wattage" },
-    motherboard: { m2_slots: "m2_slots", supported_cpu_ids: "cpu_board_support" },
+    motherboard: { m2_slots: "m2_slots", supported_cpu_ids: "cpu_board_support", max_memory_gb: "memory_slots" },
     gpu: { length_mm: "gpu_length", tdp_w: "psu_wattage", power_connectors: "psu_connectors" },
     psu: { connectors: "psu_connectors" },
     case: { max_gpu_length_mm: "gpu_length", max_cooler_height_mm: "cooler_height" },

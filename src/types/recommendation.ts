@@ -52,7 +52,10 @@ export type Warning =
   | { type: "compatibility_unknown"; rule: RuleId; components: PartCategory[] }
   | { type: "imbalance"; limited_by: "cpu" | "gpu" }
   | { type: "over_preferred_budget"; total_cost_usd: number; budget_preferred_usd: number }
-  | { type: "price_stale"; product_id: Id; last_checked: IsoDate };
+  | { type: "price_stale"; product_id: Id; last_checked: IsoDate }
+  // New memory below the preferred size because that size costs more than its share of the budget
+  // (EngineConfig.memory). preferred_price_usd: the cheapest kit at the preferred size, if any is priced.
+  | { type: "memory_below_preferred"; capacity_gb: number; preferred_gb: number; preferred_price_usd: number | null };
 
 // recommend() returns only distinct builds (1-3). A build that wins several categories is returned
 // once, with every category it won, in best_fit, best_value, performance order.

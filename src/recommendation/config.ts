@@ -3,7 +3,7 @@ import general from "../../config/recommendation.json" with { type: "json" };
 import workloads from "../../config/workload_weights.json" with { type: "json" };
 import type { PerfMetric } from "../types/recommendation.ts";
 import type { Purpose, Resolution } from "../types/request.ts";
-import { arr, assertValid, num, obj, oneOf, record } from "../types/validate.ts";
+import { arr, assertValid, num, obj, oneOf, record, type Shape } from "../types/validate.ts";
 
 // Score terms. Each is normalized to 0-1 across the builds being compared (1 = best of them).
 //   primary  the workload's main metric (FPS at the target resolution, or a CPU index)
@@ -18,6 +18,11 @@ export interface Workload {
   weights: Partial<Record<Term, number>>;
 }
 
+export interface MemoryTier {
+  gb: number;
+  max_budget_share: number;
+}
+
 export interface EngineConfig {
   workloads: Record<Purpose, Workload>;
   default_purpose: Purpose;
@@ -30,13 +35,18 @@ export interface EngineConfig {
   stale_price_days: number;
   // New builds get the cheapest drive at least this big.
   min_storage_gb: number;
-  // Memory bought must be at least `gb`, using the last tier whose from_budget_usd <= budget_max_usd.
-  min_memory_gb: { from_budget_usd: number; gb: number }[];
+  // Memory for new purchases: at least min_gb, raised to the largest of the purpose's tiers whose
+  // cheapest kit (for the platform's memory type) costs at most that tier's max_budget_share of the
+  // budget. Tiers are per purpose (gaming gains nothing past 32 GB; productivity does) and in ascending
+  // gb; the first is the recommended size (below it, builds get a memory_below_preferred warning). So
+  // bigger kits come in on their own as prices fall, and a tight budget goes to the GPU.
+  memory: { min_gb: number; tiers: Record<Purpose, MemoryTier[]> };
   // Each "unknown" compatibility result multiplies a build's score and value by (1 - penalty).
   unknown_penalty: number;
 }
 
 const PURPOSES = ["gaming", "gaming_streaming", "general", "productivity"] as const;
+const tiers = arr(obj<MemoryTier>({ gb: num({ min: 0 }), max_budget_share: num({ min: 0, max: 1 }) }), { nonEmpty: true });
 const workload = obj<Workload>({
   primary: oneOf(["gaming_fps", "single", "multi", "rt"]),
   weights: record(TERMS, num({ min: 0, max: 1 })),
@@ -51,7 +61,10 @@ assertValid(
     imbalance_ratio: num({ min: 1 }),
     stale_price_days: num({ min: 0 }),
     min_storage_gb: num({ min: 0 }),
-    min_memory_gb: arr(obj<EngineConfig["min_memory_gb"][number]>({ from_budget_usd: num({ min: 0 }), gb: num({ min: 0 }) }), { nonEmpty: true }),
+    memory: obj<EngineConfig["memory"]>({
+      min_gb: num({ min: 0 }),
+      tiers: obj<Record<Purpose, MemoryTier[]>>(Object.fromEntries(PURPOSES.map((p) => [p, tiers])) as Shape<Record<Purpose, MemoryTier[]>>),
+    }),
     unknown_penalty: num({ min: 0, max: 1 }),
   }),
   general,

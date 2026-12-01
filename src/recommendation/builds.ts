@@ -8,7 +8,7 @@ import type { Id, PartCategory } from "../types/common.ts";
 import type { BuildParts, CompatibilityReport } from "../types/compatibility.ts";
 import type { Case, Cooler, Cpu, GpuFamily, GpuVariant, Memory, Motherboard, Psu, Storage } from "../types/parts.ts";
 import type { CurrentPart, Mode, Purpose, Resolution, UserRequest } from "../types/request.ts";
-import type { EngineConfig } from "./config.ts";
+import type { EngineConfig, MemoryTier } from "./config.ts";
 
 // A part in a build: bought (at `price`) or already owned.
 export interface Slot<T> {
@@ -40,6 +40,13 @@ export interface Context {
   current: Current;
   // Memoized sub-results of solve(); see memo().
   cache: Map<string, unknown>;
+  // Per memory type: the capacity new kits must have, and the cheapest kit at the preferred size.
+  memory: Map<string, MemoryTarget>;
+}
+
+export interface MemoryTarget {
+  gb: number; // min_gb, or the largest tier that fits its share of the budget
+  preferred_price_usd: number | null; // cheapest priced kit at the first (recommended) tier, if any
 }
 
 export interface Candidate {
@@ -75,7 +82,35 @@ export function makeContext(request: UserRequest, catalog: Catalog, config: Engi
     budget: request.budget_max_usd ?? Infinity,
     current: mode === "upgrade" ? resolveCurrent(request, catalog, families) : { storage: [] },
     cache: new Map(),
+    memory: memoryTargets(catalog.memory, prices, request.budget_max_usd ?? Infinity, memoryRule(config, request.purpose ?? config.default_purpose)),
   };
+}
+
+export interface MemoryRule {
+  min_gb: number;
+  tiers: MemoryTier[];
+}
+
+// The tiers for one purpose (config.memory).
+export const memoryRule = (config: EngineConfig, purpose: Purpose): MemoryRule => ({ min_gb: config.memory.min_gb, tiers: config.memory.tiers[purpose] });
+
+// The memory rule, per memory type: the largest tier whose cheapest priced kit costs at most that
+// tier's max_budget_share of the budget, else min_gb.
+export function memoryTargets(kits: Memory[], prices: Map<Id, Price>, budget: number, rule: MemoryRule): Map<string, MemoryTarget> {
+  const out = new Map<string, MemoryTarget>();
+  for (const type of new Set(kits.map((k) => k.memory_type))) {
+    const cheapest = (gb: number) => {
+      const p = kits.filter((k) => k.memory_type === type && k.capacity_gb >= gb && prices.has(k.id)).map((k) => prices.get(k.id)!.price_usd);
+      return p.length ? Math.min(...p) : null;
+    };
+    let gb = rule.min_gb;
+    for (const tier of rule.tiers) {
+      const price = cheapest(tier.gb);
+      if (price !== null && price <= tier.max_budget_share * budget) gb = Math.max(gb, tier.gb);
+    }
+    out.set(type, { gb, preferred_price_usd: cheapest(rule.tiers[0].gb) });
+  }
+  return out;
 }
 
 // A current part is usable when it maps to a candidate; its specs fill or override that record.
@@ -140,16 +175,25 @@ interface Primary {
   gpuFamily: GpuFamily | undefined;
 }
 
-function solve(ctx: Context, p: Primary, styleOnly: boolean): Candidate | null {
+// Memory caps to try, largest first: Infinity (each type's full target), then each smaller tier, then
+// the minimum. candidates() uses the first cap that yields any build within budget, so a memory step-up
+// never leaves a budget with no build at all.
+function memoryCaps(ctx: Context): number[] {
+  const rule = memoryRule(ctx.config, ctx.purpose);
+  const top = Math.max(...[...ctx.memory.values()].map((t) => t.gb));
+  return [Infinity, ...[...new Set([...rule.tiers.map((t) => t.gb), rule.min_gb])].filter((gb) => gb < top).sort((a, b) => b - a)];
+}
+
+function solve(ctx: Context, p: Primary, styleOnly: boolean, memoryCap = Infinity): Candidate | null {
   const { request, catalog, config } = ctx;
   const cpu = p.cpu?.part;
   const gpu = p.gpu?.part;
   const size = request.size_pref && request.size_pref !== "none" ? request.size_pref : null;
   const style = request.style_pref && request.style_pref !== "none" ? request.style_pref : null;
 
-  const minMemory = config.min_memory_gb.filter((t) => t.from_budget_usd <= ctx.budget).at(-1)?.gb ?? 0;
   const boards = memo(ctx, "opts:board", () => options(ctx, "motherboard", catalog.motherboards, (b) => size !== "small" || b.form_factor === "Mini-ITX"));
-  const kits = memo(ctx, "opts:memory", () => options(ctx, "memory", catalog.memory, (m) => m.capacity_gb >= minMemory));
+  const kits = memo(ctx, `opts:memory:${memoryCap}`, () =>
+    options(ctx, "memory", catalog.memory, (m) => m.capacity_gb >= Math.min(ctx.memory.get(m.memory_type)!.gb, memoryCap)));
   const cases = memo(ctx, `opts:case:${styleOnly}`, () =>
     options(ctx, "case", catalog.cases, (c) => (!size || c.size_class === size) && (!styleOnly || c.style_tags.includes(style!))));
   const coolers = memo(ctx, "opts:cooler", () => options(ctx, "cooler", catalog.coolers));
@@ -163,7 +207,7 @@ function solve(ctx: Context, p: Primary, styleOnly: boolean): Candidate | null {
     const motherboard = board?.part;
     if (base + cost(board) > ctx.budget) continue;
     // Board, memory and storage depend only on the CPU.
-    const platformParts = memo(ctx, `platform:${idOf(cpu)}|${idOf(motherboard)}`, () => {
+    const platformParts = memo(ctx, `platform:${idOf(cpu)}|${idOf(motherboard)}|${memoryCap}`, () => {
       if (!fits({ cpu, motherboard })) return null;
       const memory = first(kits, (m) => fits({ cpu, motherboard, memory: m }));
       if (memory === undefined) return null;
@@ -216,16 +260,21 @@ export function candidates(ctx: Context): Candidate[] {
       ? buyGpu.map((g) => ({ gpu: g, family: familyOf(g.part) }))
       : [{ gpu: null, family: current.gpu }, ...buyGpu.map((g) => ({ gpu: g, family: familyOf(g.part) }))];
 
-  const out = new Map<string, Candidate>();
-  for (const cpu of cpuChoices) {
-    for (const { gpu, family } of gpuChoices) {
-      if (ctx.mode === "upgrade" && !cpu?.price && !gpu) continue; // nothing bought
-      if (cost(cpu) + cost(gpu) > ctx.budget) continue;
-      const primary = { cpu, gpu, gpuFamily: family };
-      const style = ctx.request.style_pref;
-      const c = (style && style !== "none" && solve(ctx, primary, true)) || solve(ctx, primary, false);
-      if (c && !out.has(c.key)) out.set(c.key, c);
+  // The memory target applies to every build; only when no build at all fits the budget with it does
+  // the search try the next smaller memory size (see memoryCaps).
+  for (const cap of memoryCaps(ctx)) {
+    const out = new Map<string, Candidate>();
+    for (const cpu of cpuChoices) {
+      for (const { gpu, family } of gpuChoices) {
+        if (ctx.mode === "upgrade" && !cpu?.price && !gpu) continue; // nothing bought
+        if (cost(cpu) + cost(gpu) > ctx.budget) continue;
+        const primary = { cpu, gpu, gpuFamily: family };
+        const style = ctx.request.style_pref;
+        const c = (style && style !== "none" && solve(ctx, primary, true, cap)) || solve(ctx, primary, false, cap);
+        if (c && !out.has(c.key)) out.set(c.key, c);
+      }
     }
+    if (out.size) return [...out.values()];
   }
-  return [...out.values()];
+  return [];
 }
