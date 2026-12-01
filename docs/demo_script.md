@@ -43,7 +43,7 @@ walkthrough budgets are covered by `test/snapshot/snapshot.test.ts`.
 
 ### What the results show
 
-The notice at the top says prices were checked by hand on Nov 30, 2026. Then two cards:
+The notice at the top says prices were checked at US retailers on Nov 30, 2026. Then two cards:
 
 **Card 1: Best fit · Best value, $1,799.87, about 75 FPS at 1440p (limited by the GPU)**, with
 "Includes $60 in limited-time discounts" under the total. The 9600X shows ~~$219~~ **$169** and the

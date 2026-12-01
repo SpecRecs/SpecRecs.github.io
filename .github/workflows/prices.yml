@@ -1,0 +1,66 @@
+# Refreshes prices from Pangoly every morning (npm run prices), rebuilds the snapshot through its gate
+# (npm run snapshot), runs the tests, and commits the result. When it ran on main, it then starts the
+# Pages deploy, because a push made by a workflow doesn't trigger other workflows on its own.
+#
+# Any failed step stops the run before the commit, so the site keeps the last good prices: a
+# Cloudflare challenge from Pangoly, a page it can't read, the gate refusing a big change (fix by hand
+# with npm run snapshot -- --force), or a failing test. GitHub emails the repo owner when a scheduled
+# run fails.
+#
+# Scheduled workflows only run from the default branch (main). Run it any time from the Actions tab
+# ("Refresh prices" > Run workflow).
+name: Refresh prices
+
+on:
+  schedule:
+    # 7:00 MST is 14:00 UTC; GitHub schedules are in UTC (8:00 local while Colorado is on MDT).
+    # GitHub may start a scheduled run late when it's busy.
+    - cron: "0 14 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write # commit the new prices
+  actions: write # start the deploy workflow
+
+concurrency:
+  group: prices
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run prices
+      - run: npm run snapshot
+      - run: npm test
+
+      - name: Commit the new prices
+        id: commit
+        run: |
+          git add data/source/prices_pangoly.csv public/data/catalog data/snapshot/report.md
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Refresh prices from Pangoly ($(date -u +%F))" \
+            -m "Automatic run of .github/workflows/prices.yml: npm run prices, then npm run snapshot (gate passed) and npm test." \
+            -m "$(sed -n '/## Price changes/,$p' data/snapshot/report.md)"
+          git pull -q --rebase
+          git push -q
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy the site
+        if: steps.commit.outputs.changed == 'true' && github.ref_name == 'main'
+        run: gh workflow run deploy.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
