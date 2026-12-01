@@ -23,6 +23,7 @@ import { parseCsv } from "../specs/sources.ts";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const CANDIDATES = "data/candidates";
 const PRICES_CSV = "data/source/prices_manual.csv";
+const SCRAPED_CSV = "data/source/prices_pangoly.csv"; // written by npm run prices (pipeline/prices/pangoly.ts)
 const OUT = "public/data/catalog";
 const REPORT = "data/snapshot/report.md";
 
@@ -51,11 +52,11 @@ export const SOURCES: Manifest["sources"] = [
 // (e.g. an out-of-stock list price and a dearer in-stock offer); the engine uses the cheapest published.
 // Optional discount columns (regular_price_usd, discount_ends, promo_code) mark price_usd as a temporary
 // sale so the results page can show it; leave them blank for a regular price.
-export function readPricesCsv(csv: string): { prices: Price[]; outOfStock: Price[] } {
+export function readPricesCsv(csv: string, file = PRICES_CSV): { prices: Price[]; outOfStock: Price[] } {
   const [header = [], ...rows] = parseCsv(csv);
   const col = (name: string) => {
     const i = header.indexOf(name);
-    if (i < 0) throw new Error(`${PRICES_CSV}: no "${name}" column`);
+    if (i < 0) throw new Error(`${file}: no "${name}" column`);
     return i;
   };
   const c = {
@@ -80,10 +81,25 @@ export function readPricesCsv(csv: string): { prices: Price[]; outOfStock: Price
     if (ends) price.discount_ends = ends;
     if (code) price.promo_code = code;
     const stock = r[c.stock].trim();
-    if (stock !== "yes" && stock !== "no") throw new Error(`${PRICES_CSV}: ${price.product_id}: in_stock must be yes or no, not "${stock}"`);
+    if (stock !== "yes" && stock !== "no") throw new Error(`${file}: ${price.product_id}: in_stock must be yes or no, not "${stock}"`);
     (stock === "yes" ? prices : outOfStock).push(price);
   }
   return { prices, outOfStock };
+}
+
+// Scraped prices (data/source/prices_pangoly.csv, from npm run prices) plus the hand-entered sheet.
+// A part named anywhere in the hand-entered sheet takes all its rows from there, so the sheet both
+// fills gaps (parts Pangoly doesn't list) and corrects the scraper (e.g. a stale listing).
+type PriceFile = { prices: Price[]; outOfStock: Price[] };
+export function mergePrices(scraped: PriceFile, manual: PriceFile): PriceFile & { overridden: string[] } {
+  const named = new Set([...manual.prices, ...manual.outOfStock].map((p) => p.product_id));
+  const scrapedIds = new Set([...scraped.prices, ...scraped.outOfStock].map((p) => p.product_id));
+  const keep = (p: Price) => !named.has(p.product_id);
+  return {
+    prices: [...scraped.prices.filter(keep), ...manual.prices],
+    outOfStock: [...scraped.outOfStock.filter(keep), ...manual.outOfStock],
+    overridden: [...named].filter((id) => scrapedIds.has(id)).sort(),
+  };
 }
 
 // --- build and gate -----------------------------------------------------------------------------
@@ -231,7 +247,11 @@ function main() {
   const read = (p: string) => readFileSync(join(ROOT, p), "utf8");
   const parts = Object.fromEntries(PART_FILES.map((f) => [f, JSON.parse(read(`${CANDIDATES}/${f}.json`))])) as Omit<Catalog, "prices">;
   const out = join(ROOT, OUT);
-  const { snapshot, report } = buildSnapshot({ parts, ...readPricesCsv(read(PRICES_CSV)), previous: readPublished(out), builtAt, force });
+  const manual = readPricesCsv(read(PRICES_CSV));
+  const scraped = existsSync(join(ROOT, SCRAPED_CSV)) ? readPricesCsv(read(SCRAPED_CSV), SCRAPED_CSV) : { prices: [], outOfStock: [] };
+  const { overridden, ...prices } = mergePrices(scraped, manual);
+  console.log(`Prices: ${scraped.prices.length + scraped.outOfStock.length} rows from ${SCRAPED_CSV}, ${manual.prices.length + manual.outOfStock.length} from ${PRICES_CSV}${overridden.length ? ` (replacing the scraped rows for ${overridden.join(", ")})` : ""}`);
+  const { snapshot, report } = buildSnapshot({ parts, ...prices, previous: readPublished(out), builtAt, force });
 
   mkdirSync(join(ROOT, dirname(REPORT)), { recursive: true });
   writeFileSync(join(ROOT, REPORT), reportMarkdown(report, builtAt));

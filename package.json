@@ -13,6 +13,7 @@
     "candidates": "node pipeline/specs/candidates.ts",
     "passmark": "node pipeline/specs/passmark.ts",
     "snapshot": "node pipeline/snapshot/snapshot.ts",
+    "prices": "node pipeline/prices/pangoly.ts",
     "coverage": "node test/coverage.mjs"
   },
   "engines": {

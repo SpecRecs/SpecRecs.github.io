@@ -28,13 +28,14 @@ npm test           # unit and scenario tests (node --test)
 | `src/build/` | "My PC" page: `sources.ts` (data sources and mappers), `search.ts` (search, no DOM), `main.ts` (UI) |
 | `public/data/` | Lookup datasets for the My PC page, served as `/data/*.json`. Rebuild with `npm run data` |
 | `public/data/catalog/`, `pipeline/snapshot/` | The published candidate snapshot (parts, prices, `manifest.json`) and its build: `npm run snapshot`, gated by `config/snapshot.json`; run report in `data/snapshot/report.md` |
-| `data/source/prices_manual.csv` | Hand-collected prices (2026-11-30), the snapshot's price input until M3; only rows with `in_stock` = `yes` are published |
+| `data/source/prices_pangoly.csv`, `pipeline/prices/pangoly.ts` | Live prices scraped from Pangoly for every part in `data/source/pangoly_slugs.csv`. Refresh with `npm run prices`, then `npm run snapshot` |
+| `data/source/prices_manual.csv` | Hand-entered overrides: parts Pangoly doesn't list or gets wrong. Its rows replace the scraped rows for any part it names; only rows with `in_stock` = `yes` are published |
 | `scripts/build_data.mjs` | Downloads and cleans the datasets |
 | `data/source/candidates/` | Curated candidate sheets: the parts the engine may recommend. Edit these; see its README |
 | `pipeline/specs/`, `data/candidates/` | Candidate import (`npm run candidates`) and its output: validated candidate files plus `report.md` |
 | `data/cpu_single/`, `pipeline/specs/passmark.ts` | PassMark single-thread marks for the catalog's CPUs (the source of CPU `single`). Refresh with `npm run passmark` |
 | `data/cpu_game_perf/`, `pipeline/specs/gn_charts/` | GamersNexus CPU benchmark charts, their extracted numbers (`gn_cpu_benchmarks.csv`, the source of CPU `gaming_fps`) and the macOS-only extractor |
-| `test/types/`, `test/compatibility/`, `test/recommendation/`, `test/pages/`, `test/pipeline/`, `test/snapshot/` | Validator, fixture, compatibility, engine, results-page, import and snapshot tests |
+| `test/types/`, `test/compatibility/`, `test/recommendation/`, `test/pages/`, `test/pipeline/`, `test/prices/`, `test/snapshot/` | Validator, fixture, compatibility, engine, results-page, import, price-scraper and snapshot tests |
 | `test/scenarios/` | End-to-end recommendation scenarios |
 | `test/coverage.mjs` | Search coverage test (`npm run coverage -- <label>`); see `docs/coverage.md` |
 | `docs/` | Plans and research: `plan.md` (vision), `agent-plan.md` (working spec), `datasets.md`, `coverage.md`, `user_pc_plan.md` |
