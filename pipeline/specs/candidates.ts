@@ -14,6 +14,7 @@ import { fileURLToPath } from "node:url";
 import { modelKey } from "../../src/build/format.ts";
 import type { Catalog, GameFps, GameFpsChart } from "../../src/types/catalog.ts";
 import type { Case, Cpu, GpuFamily } from "../../src/types/parts.ts";
+import { caseSizeClass } from "../../src/types/common.ts";
 import { assertValid } from "../../src/types/validate.ts";
 import { gameFps as gameFpsCheck, validateCatalog } from "../../src/types/validators.ts";
 import { GN_RESOLUTIONS, readGnCaseCsv, gnCpuPerGame, gnGamingFps, gnGpuFps, gnGpuPerGame, readGnCsv, type GnGameChart, type GnGaming, type GnRow, type GpuFpsField } from "./gn.ts";
@@ -210,6 +211,8 @@ export function buildCandidates(inputs: Inputs): { catalog: Omit<Catalog, "price
     const thermals = warmest
       ? { cpu_c: warmest.cpu_c, gpu_c: warmest.gpu_c, rank: warmest.rank, of: warmest.of, source: `${GN_CASE_SOURCE}: "${warmest.label}"` }
       : null;
+    const size = caseSizeClass(row.supported_mb_form_factors);
+    if (row.size_class !== size) throw new Error(`cases ${row.id}: size_class "${row.size_class}", but its largest board makes it "${size}" (src/types/common.ts)`);
     return { ...row, thermals, source: curated(row) };
   });
   const catalog: Omit<Catalog, "prices"> = {

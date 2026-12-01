@@ -4,6 +4,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import { blendFps, buildCandidates, PART_FILES, SHEET_WEIGHT, type Inputs } from "../../pipeline/specs/candidates.ts";
+import { fixtureCatalog } from "../../fixtures/catalog.ts";
+import { caseSizeClass } from "../../src/types/common.ts";
 import { gnCpuId, gnGamingFps, gnGpuFps, gnGpuId, readGnCsv, type GnRow } from "../../pipeline/specs/gn.ts";
 import { readPassmarkCsv, readPassmarkPage, writePassmarkCsv } from "../../pipeline/specs/passmark.ts";
 import { normalizeIndex, parseCsv, readBlenderCpus, readGpuSheet } from "../../pipeline/specs/sources.ts";
@@ -66,6 +68,23 @@ describe("buildCandidates", () => {
     assert.ok(catalog.cpus.length > 0 && catalog.gpu_variants.length > 0);
     assert.deepEqual(report.unusedSheetRows, [], "every GPU sheet row maps to a family");
     assert.deepEqual(report.gpuWithoutFps, []);
+  });
+
+  it("sizes cases by the largest board they take, as the survey describes them", () => {
+    const { catalog } = buildCandidates(real);
+    for (const c of [...catalog.cases, ...fixtureCatalog.cases]) assert.equal(c.size_class, caseSizeClass(c.supported_mb_form_factors), c.id);
+    assert.deepEqual([caseSizeClass(["Mini-ITX"]), caseSizeClass(["Micro-ATX", "Mini-ITX"]), caseSizeClass(["E-ATX", "ATX"])], ["small", "medium", "large"]);
+    const wrong = structuredClone(real);
+    (wrong.sheets.cases as { size_class: string }[])[0].size_class = "medium";
+    assert.throws(() => buildCandidates(wrong), /largest board makes it "large"/);
+  });
+
+  it("gives cases GamersNexus thermals, using the warmest tested setup", () => {
+    const { catalog } = buildCandidates(real);
+    const t = (id: string) => catalog.cases.find((c) => c.id === id)!.thermals;
+    assert.deepEqual(t("lian-li-lancool-207"), { cpu_c: 44.5, gpu_c: 41.6, rank: 4, of: 61, source: t("lian-li-lancool-207")!.source });
+    assert.match(t("fractal-design-north")!.source, /"Fractal Design North \(Glass\)"/, "mesh and glass tested: the warmer glass counts");
+    assert.equal(t("cooler-master-nr200p-v2"), null, "not on GN's charts");
   });
 
   it("normalizes CPU single and multi to the Ryzen 5 5600X and takes GPU FPS from the matching row", () => {

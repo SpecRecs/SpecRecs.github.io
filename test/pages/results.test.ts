@@ -103,6 +103,10 @@ describe("view", () => {
   it("explains an empty result by mode", () => {
     assert.match(emptyMessage({ mode: "new", budget_max_usd: 500 }, DEFAULT_ENGINE_CONFIG), /No complete build fits in \$500/);
     assert.match(emptyMessage({ mode: "upgrade", budget_max_usd: 600 }, DEFAULT_ENGINE_CONFIG), /at least 15% for \$600/);
+    // A size with no case in stock: say so, rather than suggest a bigger budget. (The fixture has no Micro-ATX case.)
+    assert.equal(emptyMessage({ mode: "new", budget_max_usd: 9000, size_pref: "medium" }, DEFAULT_ENGINE_CONFIG, fixtureCatalog),
+      `We don't have a Micro-ATX case in stock right now. Choose another size, or "No preference", to see builds.`);
+    assert.match(emptyMessage({ mode: "new", budget_max_usd: 500, size_pref: "small" }, DEFAULT_ENGINE_CONFIG, fixtureCatalog), /No complete build fits in \$500/);
   });
 });
 

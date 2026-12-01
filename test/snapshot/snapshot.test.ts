@@ -159,6 +159,8 @@ describe("published snapshot (public/data/catalog/)", () => {
     assert.equal(fit, top, "best fit is also top performance");
     assert.deepEqual([cpu(fit).id, cpu(value).id], ["ryzen-7-7800x3d", "ryzen-7-5800x3d"]);
     assert.deepEqual([fit, value].map((r) => r.perf_estimate.gaming!.fps), [148, 128]);
+    // The cheapest case that cools well in GamersNexus's tests, on both cards.
+    for (const r of [fit, value]) assert.ok(r.reasons.some((x) => x.type === "case_airflow" && x.case_name === "NZXT H5 Flow RGB (2024)"));
   });
 
   // The platform term is a small tilt: at 1440p and $2,000, AM5 would cost frame rate, so best fit stays AM4.

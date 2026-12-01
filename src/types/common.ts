@@ -29,9 +29,12 @@ export type PowerConnector = (typeof POWER_CONNECTORS)[number];
 // Connector counts, e.g. { pcie_8pin: 2 }. A missing key means zero.
 export type ConnectorCounts = Partial<Record<PowerConnector, number>>;
 
-// Case size, matched against UserRequest.size_pref.
+// Case size, matched against UserRequest.size_pref, set by the largest motherboard the case takes (the
+// survey shows Small = Mini-ITX, Medium = Micro-ATX, Large = ATX): see caseSizeClass.
 export const SIZE_CLASSES = ["small", "medium", "large"] as const;
 export type SizeClass = (typeof SIZE_CLASSES)[number];
+export const caseSizeClass = (boards: readonly string[]): SizeClass =>
+  boards.includes("ATX") || boards.includes("E-ATX") ? "large" : boards.includes("Micro-ATX") ? "medium" : "small";
 
 // Case looks, matched against UserRequest.style_pref.
 export const STYLE_TAGS = ["rgb", "minimal", "clean", "value"] as const;

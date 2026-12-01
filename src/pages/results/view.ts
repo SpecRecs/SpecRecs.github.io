@@ -47,8 +47,17 @@ export function discounts(prices: Price[]): (part: { part_id: string; retailer: 
 }
 
 // Why recommend() came back empty, in the engine's own terms (see its doc comment).
-export function emptyMessage(request: UserRequest, config: EngineConfig): string {
+// With a catalog, a case size that no in-stock case has gets its own message (a bigger budget won't help).
+const SIZE_BOARD = { small: "Mini-ITX", medium: "Micro-ATX", large: "ATX" } as const;
+export function emptyMessage(request: UserRequest, config: EngineConfig, catalog?: Catalog): string {
   const budget = request.budget_max_usd !== undefined ? usd(request.budget_max_usd) : "your budget";
+  const size = request.size_pref && request.size_pref !== "none" ? request.size_pref : null;
+  if (size && catalog && request.mode !== "upgrade") {
+    const inStock = new Set(catalog.prices.map((p) => p.product_id));
+    if (!catalog.cases.some((c) => c.size_class === size && inStock.has(c.id))) {
+      return `We don't have a ${SIZE_BOARD[size]} case in stock right now. Choose another size, or "No preference", to see builds.`;
+    }
+  }
   return request.mode === "upgrade"
     ? `Nothing in our catalog beats your current system by at least ${config.min_gain_pct}% for ${budget}. Try a bigger budget, or check your current parts.`
     : `No complete build fits in ${budget}. Try a bigger budget.`;

@@ -267,7 +267,7 @@ function NothingFits({ request, catalog, onChangeBudget }: { request: UserReques
   const found = useMemo(() => cheapestBudget(request, catalog), [request, catalog]);
   const upgrade = request.mode === "upgrade";
   const budget = request.budget_max_usd !== undefined ? usd(request.budget_max_usd) : "your budget";
-  if (!found) return <p className="panel lead">{emptyMessage(request, DEFAULT_ENGINE_CONFIG)}</p>;
+  if (!found) return <p className="panel lead">{emptyMessage(request, DEFAULT_ENGINE_CONFIG, catalog)}</p>;
   const target = roundBudgetUp(found.total);
   return (
     <div className="panel nothing-fits">

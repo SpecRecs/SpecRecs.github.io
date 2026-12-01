@@ -5,7 +5,7 @@ A scripted walkthrough of an **upgrade** on the live site, <https://specrecs.git
 parts, the results (including what happens when the budget is too small), the per-game breakdown,
 saving, sharing, a new build, and a second purpose. About **12 minutes**; the optional parts add 3.
 
-Every number below was checked against the published catalog (version `52804bec39ae`, prices checked
+Every number below was checked against the published catalog (version `e2d43117cf9e`, prices checked
 **December 1, 2026**). If prices are refreshed (`npm run snapshot` after new rows in
 `prices_manual.csv`), re-run the walkthrough before presenting: totals and picks can change.
 
@@ -32,10 +32,9 @@ Then, in Act 7:
    | Part | Price on the site | Regular price | Discount | Ends |
    |---|---|---|---|---|
    | AMD Ryzen 5 9600X | $169.00 at Newegg | $219.00 | $50 off, code `BFF34` | Dec 5 |
-   | Lian Li Lancool 207 (case) | $72.99 at Newegg | $82.99 | $10 off, code `TSX234` | Dec 1 |
 
-   The site shows a discount until prices are next refreshed, so after Dec 1 the case still appears at
-   $72.99 ("ends Dec 1, 2026") until a refresh. After a refresh, Act 7's totals go up by $10.
+   The site shows a discount until prices are next refreshed, so an expired one can still appear until
+   then. Act 8 is the only act that uses one.
 
 ---
 
@@ -197,18 +196,18 @@ Click **Saved** in the header.
 
 | | Card 1: Best fit · Top performance | Card 2: Best value |
 |---|---|---|
-| Total | **$3,740.92** | **$2,213.81** |
+| Total | **$3,737.91** | **$2,210.80** |
 | CPU | AMD Ryzen 7 7800X3D, $339 | AMD Ryzen 7 5800X3D, $369.99 |
 | GPU | Gigabyte GeForce RTX 5080 WINDFORCE OC SFF, $2,199.99 | ASRock Radeon RX 9070 XT Steel Legend, $999.99 |
 | Board and memory | ASUS PRIME B850-PLUS WiFi, Crucial Pro 32GB DDR5-5600 ($553.09) | ASUS TUF Gaming B550-PLUS WiFi II, Corsair Vengeance LPX 32GB DDR4-3200 ($279.99) |
 | FPS at 1440p | About 148, limited by the GPU | About 128, limited by the GPU |
 
-Both cards also have a 2 TB drive, a cooler, a power supply and the Lancool 207 case, and say "Includes $10
-in limited-time discounts" (the case).
+Both cards also have a 2 TB drive, a cooler, a power supply and the **NZXT H5 Flow RGB (2024)** case
+($69.98).
 
 **Talking points:**
 
-1. **It doesn't spend money for nothing.** Card 1's reasons say "Uses $3,740.92 of your $5,000 budget",
+1. **It doesn't spend money for nothing.** Card 1's reasons say "Uses $3,737.91 of your $5,000 budget",
    and it's also the top performance pick: nothing that fits in $5,000 is faster. **Say:** the budget is
    a limit, not a target.
 2. **Best value at a big budget is still a high-end PC.** It gets 86% of the frame rate (128 vs 148 FPS)
@@ -222,6 +221,9 @@ in limited-time discounts" (the case).
    AM4, so a future CPU upgrade would also need a new motherboard and memory." Part of the price gap is
    memory: DDR5 costs $553.09 here, DDR4 $279.99. **Say:** the site doesn't hide the trade-off; it shows
    both sides and lets you choose.
+5. **Even the case is chosen on data.** Both cards' reasons include: "The NZXT H5 Flow RGB (2024) keeps
+   parts cool: #20 of 61 cases in GamersNexus's thermal tests at the same noise level." The site buys the
+   cheapest case that cooled well in GN's tests, not just the cheapest case.
 
 ## Act 8 (optional): Same PC, different job (2 minutes)
 
