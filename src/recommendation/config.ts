@@ -61,10 +61,11 @@ export interface EngineConfig {
   // gets a bigger showcase case. RGB showcase cases differ a lot in size, glass and fans; others don't.
   style_case_budget_share: Partial<Record<StyleTag, number>>;
   // New builds buying a cooler get the best-cooling one (GamersNexus result, Cooler.thermals) that costs at
-  // most budget_share of the budget (hot_budget_share for CPUs of hot_cpu_tdp_w and up), and still fits
-  // the case and the budget; otherwise the cheapest cooler that fits. RGB and Showcase builds try RGB
-  // coolers first, then liquid ones. CPUs that come with a cooler keep it.
-  cooler: { budget_share: number; hot_cpu_tdp_w: number; hot_budget_share: number };
+  // most the purpose's budget_share of the budget (hot_budget_share for CPUs of hot_cpu_tdp_w and up), and
+  // still fits the case and the budget; otherwise the cheapest cooler that fits. Per purpose because
+  // rendering and streaming load the CPU for long stretches, gaming much less. RGB and Showcase builds try
+  // RGB coolers first, then liquid ones. CPUs that come with a cooler keep it.
+  cooler: { hot_cpu_tdp_w: number; budget_share: Record<Purpose, number>; hot_budget_share: Record<Purpose, number> };
   // Prices older than this, relative to the newest price in the catalog, get a price_stale warning.
   stale_price_days: number;
   // Storage for new builds: at least min_gb, raised to the largest tier whose cheapest drive costs at
@@ -99,7 +100,11 @@ assertValid(
     value_floor: num({ min: 0, max: 1 }),
     case_airflow_max_c: num({ min: 0 }),
     style_case_budget_share: record(STYLE_TAGS, num({ min: 0, max: 1 })),
-    cooler: obj<EngineConfig["cooler"]>({ budget_share: num({ min: 0, max: 1 }), hot_cpu_tdp_w: num({ min: 0 }), hot_budget_share: num({ min: 0, max: 1 }) }),
+    cooler: obj<EngineConfig["cooler"]>({
+      hot_cpu_tdp_w: num({ min: 0 }),
+      budget_share: obj<Record<Purpose, number>>(Object.fromEntries(PURPOSES.map((p) => [p, num({ min: 0, max: 1 })])) as Shape<Record<Purpose, number>>),
+      hot_budget_share: obj<Record<Purpose, number>>(Object.fromEntries(PURPOSES.map((p) => [p, num({ min: 0, max: 1 })])) as Shape<Record<Purpose, number>>),
+    }),
     stale_price_days: num({ min: 0 }),
     storage: obj<EngineConfig["storage"]>({ min_gb: num({ min: 0 }), tiers }),
     memory: obj<EngineConfig["memory"]>({

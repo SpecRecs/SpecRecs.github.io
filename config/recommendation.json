@@ -10,9 +10,19 @@
     "showcase": 0.04
   },
   "cooler": {
-    "budget_share": 0.025,
     "hot_cpu_tdp_w": 120,
-    "hot_budget_share": 0.04
+    "budget_share": {
+      "gaming": 0.025,
+      "gaming_streaming": 0.03,
+      "productivity": 0.035,
+      "general": 0.02
+    },
+    "hot_budget_share": {
+      "gaming": 0.04,
+      "gaming_streaming": 0.04,
+      "productivity": 0.05,
+      "general": 0.03
+    }
   },
   "stale_price_days": 14,
   "storage": {

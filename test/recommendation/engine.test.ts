@@ -314,6 +314,17 @@ describe("recommend", () => {
       for (const r of recommend({ ...newBuild1080p, budget_max_usd: 4000 }, withCoolerData())) if (coolerOf(r)) assert.equal(coolerOf(r), "arctic-liquid-freezer-iii-360");
     });
 
+    it("gives productivity a bigger allowance than gaming, and general use a smaller one", () => {
+      // $3,000. Productivity: $105, or $150 for a 120 W+ CPU: both reach the $99 liquid cooler. General use:
+      // $60, or $90: neither does. Gaming: $75 (a tower), or $120 (liquid) for a hot CPU.
+      const builds = (purpose: UserRequest["purpose"]) => recommend({ ...newBuild1080p, purpose, budget_max_usd: 3000 }, withCoolerData()).filter((r) => coolerOf(r));
+      assert.ok(builds("productivity").length && builds("productivity").every((r) => coolerOf(r) === "arctic-liquid-freezer-iii-360"));
+      assert.ok(builds("general").length && builds("general").every((r) => coolerOf(r) !== "arctic-liquid-freezer-iii-360"));
+      for (const r of builds("gaming")) assert.equal(coolerOf(r) === "arctic-liquid-freezer-iii-360", cpuTdp(r) >= 120, partId(r, "cpu"));
+      assert.deepEqual(DEFAULT_ENGINE_CONFIG.cooler.budget_share, { gaming: 0.025, gaming_streaming: 0.03, productivity: 0.035, general: 0.02 });
+      assert.deepEqual(DEFAULT_ENGINE_CONFIG.cooler.hot_budget_share, { gaming: 0.04, gaming_streaming: 0.04, productivity: 0.05, general: 0.03 });
+    });
+
     it("takes a tower when the case can't mount the radiator", () => {
       // Small builds: the NR200P mounts 240/280 mm radiators only.
       for (const r of recommend({ ...newBuild1080p, budget_max_usd: 5000, size_pref: "small" }, withCoolerData())) {

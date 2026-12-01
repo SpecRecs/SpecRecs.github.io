@@ -201,7 +201,7 @@ const capsBelow = (rule: MemoryRule, top: number) =>
 // ones, first. New builds only: upgrades keep the cooler they have when it fits.
 function coolerUpgrades(ctx: Context, coolers: (Slot<Cooler> | null)[], hot: boolean): Slot<Cooler>[] {
   if (ctx.mode !== "new") return [];
-  const allowance = ctx.budget * (hot ? ctx.config.cooler.hot_budget_share : ctx.config.cooler.budget_share);
+  const allowance = ctx.budget * (hot ? ctx.config.cooler.hot_budget_share : ctx.config.cooler.budget_share)[ctx.purpose];
   const within = coolers.filter((s): s is Slot<Cooler> => !!s?.price && !!s.part.thermals && s.price.price_usd <= allowance);
   const style = ctx.request.style_pref;
   const group = (s: Slot<Cooler>) => (style === "rgb" || style === "showcase" ? (s.part.rgb ? 0 : s.part.type === "aio" ? 1 : 2) : 0);
