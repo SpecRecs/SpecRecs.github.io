@@ -43,6 +43,9 @@ Then, in Act 7:
 
 **Show:** the home page.
 
+- **The "Before you start" note** pops up on a first visit (so always, in a private window): SpecRecs is a class
+  project, use it as a starting point, and how to get help. Read it out or click **Got it**; it doesn't come back.
+
 - **Point out the stats under the Start button:** "Builds use **30 graphics cards and 16 CPUs in stock
   at US stores**, with prices checked Dec 1, 2026. Recognizes 960+ CPUs and 2,400+ GPUs, with
   up-to-date performance data for 24 CPUs and 65 GPU models."

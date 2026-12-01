@@ -177,3 +177,14 @@ button:disabled { opacity: 0.5; cursor: default; }
 }
 .skip-link { position: absolute; left: -9999px; }
 .skip-link:focus { left: 16px; top: 8px; z-index: 20; background: var(--card); padding: 8px 12px; border-radius: 6px; }
+
+/* ---- First-visit notice (src/ui/WelcomeNotice.tsx) ---- */
+.welcome-notice {
+  max-width: 440px; width: calc(100% - 32px); box-sizing: border-box; padding: 22px 24px;
+  background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 40px rgb(0 0 0 / 0.35);
+}
+.welcome-notice::backdrop { background: rgb(0 0 0 / 0.55); }
+.welcome-notice h2 { margin: 0 0 10px; font-size: 1.2rem; }
+.welcome-notice p { margin: 0 0 10px; line-height: 1.5; }
+.welcome-notice .welcome-sign { color: var(--muted); font-size: 0.9rem; }
+.welcome-actions { display: flex; justify-content: flex-end; margin-top: 6px; }

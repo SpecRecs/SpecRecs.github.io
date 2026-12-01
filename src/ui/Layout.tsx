@@ -6,6 +6,7 @@ import { date } from "../explanations/index.ts";
 import { loadSaved } from "../saved/store.ts";
 import type { Manifest } from "../types/catalog.ts";
 import { currentTheme, setTheme, type Theme } from "./theme.ts";
+import { WelcomeNotice } from "./WelcomeNotice.tsx";
 import "../styles/base.css";
 
 export type PageId = "home" | "survey" | "results" | "mypc" | "saved" | "about" | "notfound";
@@ -100,6 +101,7 @@ export function Shell({ page, children }: { page: PageId; children: ReactNode })
       <SiteHeader page={page} />
       <div id="main">{children}</div>
       <SiteFooter />
+      <WelcomeNotice />
     </>
   );
 }
