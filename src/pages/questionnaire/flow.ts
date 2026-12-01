@@ -9,21 +9,22 @@ export interface Choice<V extends string> {
 
 type ChoiceField = "mode" | "purpose" | "resolution" | "size_pref" | "style_pref";
 
+// short: the step's name on the clickable progress bar.
 export type Step =
-  | { id: string; kind: "choice"; field: ChoiceField; title: string; choices: Choice<string>[] }
-  | { id: "budget"; kind: "budget"; title: string }
-  | { id: "review"; kind: "review"; title: string };
+  | { id: string; kind: "choice"; field: ChoiceField; title: string; short: string; choices: Choice<string>[] }
+  | { id: "budget"; kind: "budget"; title: string; short: string }
+  | { id: "review"; kind: "review"; title: string; short: string };
 
 export const STEPS: Step[] = [
   {
-    id: "mode", kind: "choice", field: "mode", title: "What are you planning?",
+    id: "mode", kind: "choice", field: "mode", title: "What are you planning?", short: "Plan",
     choices: [
       { value: "new", label: "New build", hint: "Start from scratch with all new parts." },
       { value: "upgrade", label: "Upgrade my PC", hint: "Keep what works and replace what doesn't. You'll enter your current parts next." },
     ],
   },
   {
-    id: "purpose", kind: "choice", field: "purpose", title: "What will you mostly use it for?",
+    id: "purpose", kind: "choice", field: "purpose", title: "What will you mostly use it for?", short: "Use",
     choices: [
       { value: "gaming", label: "Gaming" },
       { value: "gaming_streaming", label: "Gaming + streaming" },
@@ -31,9 +32,9 @@ export const STEPS: Step[] = [
       { value: "productivity", label: "Productivity", hint: "Editing, rendering, compiling." },
     ],
   },
-  { id: "budget", kind: "budget", title: "What's your budget?" },
+  { id: "budget", kind: "budget", title: "What's your budget?", short: "Budget" },
   {
-    id: "resolution", kind: "choice", field: "resolution", title: "What resolution do you game at?",
+    id: "resolution", kind: "choice", field: "resolution", title: "What resolution do you game at?", short: "Resolution",
     choices: [
       { value: "1080p", label: "1080p" },
       { value: "1440p", label: "1440p" },
@@ -41,7 +42,7 @@ export const STEPS: Step[] = [
     ],
   },
   {
-    id: "size", kind: "choice", field: "size_pref", title: "How big should the PC be?",
+    id: "size", kind: "choice", field: "size_pref", title: "How big should the PC be?", short: "Size",
     choices: [
       { value: "small", label: "Small", hint: "Mini-ITX" },
       { value: "medium", label: "Medium", hint: "Micro-ATX" },
@@ -50,7 +51,7 @@ export const STEPS: Step[] = [
     ],
   },
   {
-    id: "style", kind: "choice", field: "style_pref", title: "Any style preference?",
+    id: "style", kind: "choice", field: "style_pref", title: "Any style preference?", short: "Style",
     choices: [
       { value: "rgb", label: "RGB" },
       { value: "minimal", label: "Minimal" },
@@ -59,7 +60,7 @@ export const STEPS: Step[] = [
       { value: "none", label: "No preference" },
     ],
   },
-  { id: "review", kind: "review", title: "Check your answers" },
+  { id: "review", kind: "review", title: "Check your answers", short: "Review" },
 ];
 
 const isGaming = (r: UserRequest) => r.purpose === "gaming" || r.purpose === "gaming_streaming";
@@ -84,6 +85,13 @@ export function stepError(step: Step, r: UserRequest): string {
     if (preferred != null && preferred > max) return "Preferred spend can't be more than your maximum.";
   }
   return "";
+}
+
+// The furthest step the user can jump to: the first one still missing an answer, or the review once
+// everything is answered. Jumping further would skip a required answer.
+export function furthestReachable(steps: Step[], r: UserRequest): number {
+  const missing = steps.findIndex((s) => stepError(s, r) !== "");
+  return missing === -1 ? steps.length - 1 : missing;
 }
 
 export const labelFor = (step: Step, r: UserRequest): string => {

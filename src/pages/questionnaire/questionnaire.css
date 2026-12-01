@@ -2,8 +2,26 @@
 .panel h2 { margin: 0 0 14px; font-size: 1.25rem; }
 .lead { margin: 0 0 14px; }
 
-.progress { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; }
-.progress > div { height: 100%; background: var(--accent); transition: width 0.2s; }
+/* Clickable progress bar: one chunk per step, labelled underneath. */
+.step-bar { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; }
+.step-bar li { flex: 1; min-width: 0; }
+.step-bar button {
+  all: unset; box-sizing: border-box; display: grid; gap: 6px; width: 100%; padding: 6px 0 2px;
+  cursor: pointer; text-align: center;
+}
+.step-bar button:disabled { cursor: default; }
+.step-bar button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.step-chunk { display: block; height: 6px; border-radius: 3px; background: var(--line); transition: background 0.15s; }
+.step-bar .done .step-chunk { background: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+.step-bar .current .step-chunk { background: var(--accent); }
+.step-bar button:not(:disabled):hover .step-chunk { background: var(--accent); }
+.step-name {
+  font-size: 0.72rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.step-bar .current .step-name { color: var(--text); font-weight: 600; }
+.step-bar button:disabled .step-name { opacity: 0.5; }
+/* Phones: no room for names; the step count and heading below say where you are. */
+@media (max-width: 480px) { .step-name { display: none; } .step-chunk { height: 8px; } .step-bar button { padding: 8px 0; } }
 .step-count { color: var(--muted); font-size: 0.8rem; margin: 8px 0 4px; }
 
 .choices { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; }

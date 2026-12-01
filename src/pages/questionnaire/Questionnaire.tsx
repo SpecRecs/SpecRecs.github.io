@@ -4,7 +4,7 @@ import type { UserRequest } from "../../types/request.ts";
 import { loadSnapshot } from "../results/catalog.ts";
 import { UpgradeSteps } from "../../ui/UpgradeSteps.tsx";
 import { presetHint } from "../results/view.ts";
-import { clean, labelFor, stepError, visibleSteps, type Step } from "./flow.ts";
+import { clean, furthestReachable, labelFor, stepError, visibleSteps, type Step } from "./flow.ts";
 import { clearRequest, loadRequest, saveRequest } from "./store.ts";
 
 // Where upgraders enter their current parts (new builds never go there), and where everyone ends up.
@@ -67,9 +67,7 @@ export function Questionnaire() {
     <>
     <UpgradeSteps current={1} request={request} />
     <section className="panel">
-      <div className="progress" aria-label={`Step ${index + 1} of ${steps.length}`}>
-        <div style={{ width: `${((index + 1) / steps.length) * 100}%` }} />
-      </div>
+      <StepBar steps={steps} request={request} index={index} goTo={goTo} />
       <p className="step-count">Step {index + 1} of {steps.length}</p>
       <h2 ref={heading} tabIndex={-1}>{step.title}</h2>
 
@@ -108,6 +106,37 @@ export function Questionnaire() {
       </div>
     </section>
     </>
+  );
+}
+
+// The progress bar, one clickable chunk per step. Steps up to the first unanswered one can be opened
+// directly (answered steps are filled in); later ones are disabled so no required answer is skipped.
+function StepBar({ steps, request, index, goTo }: { steps: Step[]; request: UserRequest; index: number; goTo: (i: number) => void }) {
+  const reachable = furthestReachable(steps, request);
+  return (
+    <nav aria-label="Survey steps">
+      <ol className="step-bar">
+        {steps.map((s, i) => {
+          const done = s.kind === "review" ? request.completed_at != null : stepError(s, request) === "";
+          const state = i === index ? "current" : done ? "done" : "todo";
+          return (
+            <li key={s.id} className={state}>
+              <button
+                type="button"
+                disabled={i > reachable}
+                aria-current={i === index ? "step" : undefined}
+                aria-label={`Step ${i + 1}: ${s.title}${done && i !== index ? " (answered)" : ""}`}
+                title={s.title}
+                onClick={() => i !== index && goTo(i)}
+              >
+                <span className="step-chunk" aria-hidden="true" />
+                <span className="step-name" aria-hidden="true">{s.short}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
   );
 }
 
