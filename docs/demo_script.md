@@ -21,8 +21,9 @@ walkthrough budgets are covered by `test/snapshot/snapshot.test.ts`.
    | AMD Ryzen 9 9900X | $319.00 at Newegg | $379.00 | $60 off, promo code `BFF32` | Dec 5 |
    | Lian Li Lancool 207 | $72.99 at Newegg | $82.99 | $10 off, promo code `TSX234` | Dec 1 (end of day) |
 
-   The site shows the discounted price; the codes and regular prices are only in the price sheet, so
-   say them out loud.
+   On the results cards, a discounted part shows its regular price struck through, the sale price in
+   green, and a green line under it with the amount off, the promo code and the end date (e.g.
+   "$50 off with code BFF34 · ends Dec 5, 2026"). The card total also says how much of it is discounts.
 
 ---
 
@@ -44,7 +45,9 @@ walkthrough budgets are covered by `test/snapshot/snapshot.test.ts`.
 
 The notice at the top says prices were checked by hand on Nov 30, 2026. Then two cards:
 
-**Card 1: Best fit · Best value, $1,799.87, about 75 FPS at 1440p (limited by the GPU)**
+**Card 1: Best fit · Best value, $1,799.87, about 75 FPS at 1440p (limited by the GPU)**, with
+"Includes $60 in limited-time discounts" under the total. The 9600X shows ~~$219~~ **$169** and the
+Lancool 207 ~~$82.99~~ **$72.99**.
 
 | Part | Price | Store |
 |---|---|---|
@@ -61,7 +64,7 @@ The notice at the top says prices were checked by hand on Nov 30, 2026. Then two
 - **Check before buying:** the GPU-fits-case check is unknown because a spec is missing from our data.
 
 **Card 2: Top performance, $1,949.87, about 75 FPS.** It's the same build with an **AMD Ryzen 9 9900X**
-($319.00) in place of the 9600X.
+(~~$379~~ **$319**) in place of the 9600X, and "Includes $70 in limited-time discounts".
 
 ### What to point out
 
@@ -137,7 +140,9 @@ and keeps everything that still works.
 5. **Next: enter your current parts**. The My PC page still has all five parts, so just click
    **See recommendations**.
 
-**What the results show:** one card, **Best fit · Best value · Top performance**, **$1,072.43, +231%**.
+**What the results show:** one card, **Best fit · Best value · Top performance**, **$1,072.43, +231%**,
+with "Includes $60 in limited-time discounts". The 9900X shows ~~$379~~ **$319** and "$60 off with code
+BFF32 · ends Dec 5, 2026".
 
 | Part | Price | Store | Replaces your |
 |---|---|---|---|
