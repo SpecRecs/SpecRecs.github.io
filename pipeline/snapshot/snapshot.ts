@@ -113,6 +113,7 @@ export interface Inputs {
   builtAt: string; // ISO date
   gate?: GateConfig;
   force?: boolean;
+  lookup?: Manifest["lookup"]; // My PC search coverage, recorded in the manifest for the home page
 }
 
 export interface PriceMove { product_id: string; from: number; to: number; change: number }
@@ -141,7 +142,7 @@ const cheapest = (prices: Price[]) => {
 // One record per line, so diffs show which record changed.
 export const toJson = (rows: unknown[]) => `[\n${rows.map((r) => JSON.stringify(r)).join(",\n")}\n]\n`;
 
-export function buildSnapshot({ parts, prices, outOfStock = [], previous, builtAt, gate = DEFAULT_GATE, force = false }: Inputs): { snapshot: Snapshot | null; report: Report } {
+export function buildSnapshot({ parts, prices, outOfStock = [], previous, builtAt, gate = DEFAULT_GATE, force = false, lookup }: Inputs): { snapshot: Snapshot | null; report: Report } {
   const catalog: Catalog = { ...parts, prices };
   const counts = Object.fromEntries(CATALOG_FILES.map((f) => [f, catalog[f]?.length ?? 0])) as Record<CatalogFile, number>;
   const hard: string[] = []; // never overridable
@@ -192,7 +193,7 @@ export function buildSnapshot({ parts, prices, outOfStock = [], previous, builtA
     ok, problems: ok ? [] : [...hard, ...soft], forced: ok && force ? soft : [], counts, previousCounts: prevCounts, unpriced, outOfStock, moves, version,
   };
   if (!ok) return { snapshot: null, report };
-  const manifest: Manifest = { version, built_at: builtAt, counts, sources: SOURCES };
+  const manifest: Manifest = { version, built_at: builtAt, counts, sources: SOURCES, ...(lookup ? { lookup } : {}) };
   return { snapshot: { ...catalog, manifest }, report };
 }
 
@@ -252,7 +253,9 @@ function main() {
   const scraped = existsSync(join(ROOT, SCRAPED_CSV)) ? readPricesCsv(read(SCRAPED_CSV), SCRAPED_CSV) : { prices: [], outOfStock: [] };
   const { overridden, ...prices } = mergePrices(scraped, manual);
   console.log(`Prices: ${scraped.prices.length + scraped.outOfStock.length} rows from ${SCRAPED_CSV}, ${manual.prices.length + manual.outOfStock.length} from ${PRICES_CSV}${overridden.length ? ` (replacing the scraped rows for ${overridden.join(", ")})` : ""}`);
-  const { snapshot, report } = buildSnapshot({ parts, ...prices, previous: readPublished(out), builtAt, force });
+  const lookupCount = (f: string) => (JSON.parse(read(`public/data/${f}.json`)) as unknown[]).length;
+  const lookup = { cpus: lookupCount("cpu"), gpus: lookupCount("gpu") };
+  const { snapshot, report } = buildSnapshot({ parts, ...prices, previous: readPublished(out), builtAt, force, lookup });
 
   mkdirSync(join(ROOT, dirname(REPORT)), { recursive: true });
   writeFileSync(join(ROOT, REPORT), reportMarkdown(report, builtAt));

@@ -47,6 +47,8 @@ export interface Manifest {
   built_at: IsoDate;
   counts: Record<CatalogFile, number>;
   sources: { name: string; url: string | null; license: string | null }[];
+  // How many CPUs and GPUs the My PC page's search can identify (public/data/cpu.json, gpu.json).
+  lookup?: { cpus: number; gpus: number };
 }
 
 export interface Snapshot extends Catalog {

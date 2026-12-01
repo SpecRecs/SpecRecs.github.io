@@ -49,5 +49,9 @@
       "url": "https://pangoly.com/",
       "license": null
     }
-  ]
+  ],
+  "lookup": {
+    "cpus": 961,
+    "gpus": 2445
+  }
 }

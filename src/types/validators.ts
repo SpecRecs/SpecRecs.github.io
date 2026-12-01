@@ -156,6 +156,7 @@ export const manifest = obj<Manifest>({
   built_at: isoDate(),
   counts: obj<Manifest["counts"]>(Object.fromEntries(CATALOG_FILES.map((f) => [f, count()])) as Shape<Manifest["counts"]>),
   sources: arr(obj<Manifest["sources"][number]>({ name: str(), url: nullable(str()), license: nullable(str()) })),
+  lookup: optional(obj<NonNullable<Manifest["lookup"]>>({ cpus: count(), gpus: count() })),
 });
 
 // specs are partial and come from loosely-typed lookup records, so only their container is checked.
