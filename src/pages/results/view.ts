@@ -94,3 +94,23 @@ export function perGameFps(data: GameFps, cpu: string | null, gpu: string | null
   }
   return rows;
 }
+
+export interface OfferLink { url: string; site: string }
+
+// Where to see a part's offers: the listing page its price came from (a price-comparison page that
+// lists every store's price). Prefers the exact offer (product, retailer, price); otherwise any listing
+// for the product. Only http(s) links are used.
+export function offerLinks(prices: Price[]): (part: { part_id: string; retailer?: string; price_usd?: number }) => OfferLink | undefined {
+  const exact = new Map<string, string>(), any = new Map<string, string>();
+  for (const p of prices) {
+    if (!p.url || !/^https?:\/\//.test(p.url)) continue;
+    exact.set(`${p.product_id}|${p.retailer}|${p.price_usd}`, p.url);
+    if (!any.has(p.product_id)) any.set(p.product_id, p.url);
+  }
+  return (part) => {
+    const url = exact.get(`${part.part_id}|${part.retailer}|${part.price_usd}`) ?? any.get(part.part_id);
+    if (!url) return undefined;
+    const site = new URL(url).hostname.replace(/^www\./, "");
+    return { url, site };
+  };
+}

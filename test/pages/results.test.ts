@@ -6,7 +6,7 @@ import { fixtureCatalog } from "../../fixtures/catalog.ts";
 import { upgrade5600x3060 } from "../../fixtures/requests.ts";
 import type { Build, Part } from "../../src/build/types.ts";
 import { matchCurrent } from "../../src/pages/results/current.ts";
-import { discounts, emptyMessage, partNames, perGameFps, systemParts } from "../../src/pages/results/view.ts";
+import { discounts, emptyMessage, offerLinks, partNames, perGameFps, systemParts } from "../../src/pages/results/view.ts";
 import type { GameFps } from "../../src/types/catalog.ts";
 import { readFileSync } from "node:fs";
 import { validate } from "../../src/types/validate.ts";
@@ -164,5 +164,25 @@ describe("per-game FPS", () => {
   it("the published game_fps.json is valid", () => {
     const published: unknown = JSON.parse(readFileSync(new URL("../../public/data/catalog/game_fps.json", import.meta.url), "utf8"));
     assert.deepEqual(validate(gameFpsCheck, published), []);
+  });
+});
+
+describe("store links", () => {
+  const price = (product_id: string, retailer: string, price_usd: number, url: string | null) =>
+    ({ product_id, retailer, price_usd, url, condition: "new" as const, last_checked: "2026-12-01", source: "test" });
+  const linkOf = offerLinks([
+    price("cpu-a", "Amazon", 100, "https://pangoly.com/en/product/cpu-a"),
+    price("cpu-a", "Newegg", 95, "https://www.newegg.com/p/cpu-a"),
+    price("cpu-b", "Amazon", 50, null),
+    price("cpu-c", "Amazon", 70, "javascript:alert(1)"),
+  ]);
+
+  it("links the exact offer, naming its site", () => {
+    assert.deepEqual(linkOf({ part_id: "cpu-a", retailer: "Newegg", price_usd: 95 }), { url: "https://www.newegg.com/p/cpu-a", site: "newegg.com" });
+  });
+  it("falls back to any listing for the part, and skips missing or non-web links", () => {
+    assert.equal(linkOf({ part_id: "cpu-a" })!.site, "pangoly.com");
+    assert.equal(linkOf({ part_id: "cpu-b" }), undefined);
+    assert.equal(linkOf({ part_id: "cpu-c" }), undefined);
   });
 });

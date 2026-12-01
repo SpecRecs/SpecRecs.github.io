@@ -1,4 +1,5 @@
 // The site header and footer every page shares, and the shell each React page renders into.
+// Links are root-relative so they also work on 404.html, which GitHub Pages serves at any missing path.
 import { StrictMode, useEffect, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { date } from "../explanations/index.ts";
@@ -7,13 +8,13 @@ import type { Manifest } from "../types/catalog.ts";
 import { currentTheme, setTheme, type Theme } from "./theme.ts";
 import "../styles/base.css";
 
-export type PageId = "home" | "survey" | "results" | "mypc" | "saved" | "about";
+export type PageId = "home" | "survey" | "results" | "mypc" | "saved" | "about" | "notfound";
 
 const NAV: { id: PageId | "start"; label: string; href: string }[] = [
-  { id: "start", label: "Get recommendations", href: "survey.html" },
-  { id: "mypc", label: "My PC", href: "build.html" },
-  { id: "saved", label: "Saved", href: "saved.html" },
-  { id: "about", label: "About", href: "about.html" },
+  { id: "start", label: "Get recommendations", href: "/survey.html" },
+  { id: "mypc", label: "My PC", href: "/build.html" },
+  { id: "saved", label: "Saved", href: "/saved.html" },
+  { id: "about", label: "About", href: "/about.html" },
 ];
 
 export function SiteHeader({ page }: { page: PageId }) {
@@ -29,7 +30,7 @@ export function SiteHeader({ page }: { page: PageId }) {
     <header className="site-header">
       <a className="skip-link" href="#main">Skip to content</a>
       <div className="site-header-inner">
-        <a className="brand" href="./" aria-label="SpecRecs home" aria-current={page === "home" ? "page" : undefined}>
+        <a className="brand" href="/" aria-label="SpecRecs home" aria-current={page === "home" ? "page" : undefined}>
           <img src="/favicon-32x32.png" srcSet="/favicon-32x32.png 1x, /android-chrome-192x192.png 4x" alt="" width={28} height={28} />
           <span className="wordmark">SpecRecs</span>
         </a>
@@ -67,7 +68,7 @@ function useSavedCount() {
 let manifestRequest: Promise<Manifest | null> | undefined;
 // The published catalog's manifest: when parts and prices were last updated. Optional.
 export function loadManifest(): Promise<Manifest | null> {
-  manifestRequest ??= fetch("data/catalog/manifest.json")
+  manifestRequest ??= fetch("/data/catalog/manifest.json")
     .then((r) => (r.ok ? (r.json() as Promise<Manifest>) : null))
     .catch(() => null);
   return manifestRequest;
@@ -84,8 +85,8 @@ export function SiteFooter() {
           Prices are from US retailers and change often; check the store before buying.
         </p>
         <nav aria-label="Footer">
-          <a href="about.html">About</a>
-          <a href="about.html#sources">Data sources</a>
+          <a href="/about.html">About</a>
+          <a href="/about.html#sources">Data sources</a>
           <a href="https://github.com/SpecRecs/SpecRecs.github.io" target="_blank" rel="noopener">GitHub</a>
         </nav>
       </div>

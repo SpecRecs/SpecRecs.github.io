@@ -1,5 +1,13 @@
 /* Shared by every page: palette, type, site header and footer, buttons, form controls. */
 
+/* The wordmark font, served from this site (public/fonts/, SIL Open Font License: see OFL.txt there). */
+@font-face {
+  font-family: "Monoton";
+  src: url("/fonts/monoton.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 400;
+}
+
 /* Dark is the default; light follows the device setting unless the header toggle picked a theme
    (data-theme on <html>, set before first paint by the inline script in each page's <head>). */
 :root {
@@ -136,6 +144,9 @@ button:disabled { opacity: 0.5; cursor: default; }
 .actions { display: flex; justify-content: space-between; gap: 8px; margin-top: 18px; }
 .actions button, .actions a.button { font-size: 0.95rem; padding: 8px 16px; }
 .actions .primary { margin-left: auto; }
+
+.actions.center { justify-content: center; }
+.actions.center .primary { margin-left: 0; }
 
 .panel {
   background: var(--card); border: 1px solid var(--line);

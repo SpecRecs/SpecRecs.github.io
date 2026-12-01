@@ -8,7 +8,7 @@ export default defineConfig({
   plugins: [react()],
   build: {
     rolldownOptions: {
-      input: { index: "index.html", survey: "survey.html", results: "results.html", saved: "saved.html", about: "about.html", build: "build.html" },
+      input: { index: "index.html", survey: "survey.html", results: "results.html", saved: "saved.html", about: "about.html", build: "build.html", notfound: "404.html" },
     },
   },
 });

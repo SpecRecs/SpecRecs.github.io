@@ -9,7 +9,7 @@ import type { Resolution, UserRequest } from "../../types/request.ts";
 import { loadGameFps, loadSnapshot } from "./catalog.ts";
 import { matchCurrent } from "./current.ts";
 import {
-  CATEGORY_LABEL, COMPONENT_LABEL, RESOLUTION_LABEL, discounts, emptyMessage, isGaming, partNames, perGameFps, systemParts, type Discount,
+  CATEGORY_LABEL, COMPONENT_LABEL, RESOLUTION_LABEL, discounts, emptyMessage, isGaming, offerLinks, partNames, perGameFps, systemParts, type Discount,
 } from "./view.ts";
 
 const MY_PC_PAGE = "build.html";
@@ -59,7 +59,7 @@ export function Results({ request, onEditAnswers, onStartOver }: Props) {
             <p>We couldn't load the parts catalog. Check your connection and try again.</p>
             <button type="button" onClick={() => setAttempt((n) => n + 1)}>Try again</button>
           </div>
-        ) : <p className="panel lead" aria-live="polite">Finding builds…</p>}
+        ) : <LoadingCards />}
         {actions}
       </section>
     );
@@ -89,6 +89,7 @@ function Picks({ snapshot, request, title, heading, actions }: {
     return perGameFps(games, cpu, gpu, r.perf_estimate.gaming.resolution);
   };
   const saleOf = useMemo(() => discounts(snapshot.prices), [snapshot]);
+  const linkOf = useMemo(() => offerLinks(snapshot.prices), [snapshot]);
   const checked = snapshot.prices.reduce((latest, p) => (p.last_checked > latest ? p.last_checked : latest), "");
 
   return (
@@ -105,7 +106,7 @@ function Picks({ snapshot, request, title, heading, actions }: {
           <div className="recs">
             {recs.map((r) => (
               <Card key={r.parts.map((p) => p.part_id).join("|")} rec={r} request={request} nameOf={nameOf} saleOf={saleOf}
-                perGame={perGameOf(r)} actions={<CardActions rec={r} request={request} nameOf={nameOf} />} />
+                perGame={perGameOf(r)} linkOf={linkOf} actions={<CardActions rec={r} request={request} nameOf={nameOf} />} />
             ))}
           </div>
         )}
@@ -134,9 +135,9 @@ function CurrentParts({ matched, unmatched }: { matched: string[]; unmatched: st
   );
 }
 
-function Card({ rec, request, nameOf, saleOf, perGame, actions }: {
+function Card({ rec, request, nameOf, saleOf, perGame, linkOf, actions }: {
   rec: Recommendation; request: UserRequest; nameOf: (id: string) => string; saleOf: ReturnType<typeof discounts>;
-  perGame: ReturnType<typeof perGameFps> | null; actions: ReactNode;
+  perGame: ReturnType<typeof perGameFps> | null; linkOf: ReturnType<typeof offerLinks>; actions: ReactNode;
 }) {
   const gaming = rec.perf_estimate.gaming;
   const { single, multi } = rec.perf_estimate;
@@ -171,6 +172,7 @@ function Card({ rec, request, nameOf, saleOf, perGame, actions }: {
             <span className="part-meta">
               {p.retailer} · checked {date(p.last_checked)}
               {p.replaces && <> · replaces your {p.replaces}</>}
+              <StoreLink link={linkOf(p)} name={nameOf(p.part_id)} />
             </span>
           </li>
         ))}
@@ -252,6 +254,34 @@ function CardActions({ rec, request, nameOf }: { rec: Recommendation; request: U
       <button type="button" onClick={() => void copy()}>Copy link</button>
       <span className="toast" role="status">{copied ? "Link copied" : ""}</span>
     </div>
+  );
+}
+
+// Placeholder cards while the catalog loads: the shape of the results, without content.
+export function LoadingCards({ count = 3 }: { count?: number }) {
+  return (
+    <div className="recs" aria-busy="true">
+      <p className="sr-only" role="status">Finding builds…</p>
+      {Array.from({ length: count }, (_, i) => (
+        <div key={i} className="rec skeleton" aria-hidden="true">
+          <div className="sk sk-badges" />
+          <div className="sk sk-total" />
+          <div className="sk sk-line" />
+          {Array.from({ length: 6 }, (_, j) => <div key={j} className="sk sk-part" />)}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// "Compare stores" link to the listing a price came from (opens in a new tab).
+export function StoreLink({ link, name }: { link: ReturnType<ReturnType<typeof offerLinks>>; name: string }) {
+  if (!link) return null;
+  return (
+    <> · <a className="store-link" href={link.url} target="_blank" rel="noopener noreferrer"
+      title={`Compare store prices on ${link.site}`} aria-label={`Compare store prices for ${name} on ${link.site} (opens in a new tab)`}>
+      Compare stores ↗
+    </a></>
   );
 }
 

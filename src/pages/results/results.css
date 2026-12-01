@@ -78,3 +78,19 @@
 .card-actions button, .card-actions a.button { font-size: 0.85rem; padding: 5px 12px; }
 .card-actions .saved { color: var(--sale); border-color: var(--sale); }
 .toast { color: var(--sale); font-size: 0.8rem; align-self: center; }
+.store-link { white-space: nowrap; }
+
+/* Loading placeholders */
+.skeleton { display: grid; gap: 12px; }
+.sk { border-radius: 6px; background: var(--line); position: relative; overflow: hidden; }
+.sk::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--card) 60%, transparent), transparent);
+  transform: translateX(-100%); animation: sk-shimmer 1.4s infinite;
+}
+.sk-badges { height: 22px; width: 45%; border-radius: 999px; }
+.sk-total { height: 34px; width: 40%; }
+.sk-line { height: 16px; width: 70%; }
+.sk-part { height: 38px; }
+@keyframes sk-shimmer { to { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) { .sk::after { animation: none; } }

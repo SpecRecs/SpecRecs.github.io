@@ -6,7 +6,8 @@ import { date, usd } from "../../explanations/index.ts";
 import { addSaved, decodeShare, loadSaved, removeSaved, shareUrl, type SavedBuild } from "../../saved/store.ts";
 import type { Snapshot } from "../../types/catalog.ts";
 import { loadSnapshot } from "../results/catalog.ts";
-import { COMPONENT_LABEL, RESOLUTION_LABEL } from "../results/view.ts";
+import { StoreLink } from "../results/Results.tsx";
+import { COMPONENT_LABEL, RESOLUTION_LABEL, offerLinks } from "../results/view.ts";
 
 const PURPOSE_LABEL: Record<string, string> = {
   gaming: "Gaming", gaming_streaming: "Gaming and streaming", general: "Everyday use", productivity: "Productivity",
@@ -39,6 +40,7 @@ export function Saved() {
     return m;
   }, [snapshot]);
 
+  const linkOf = useMemo(() => offerLinks(snapshot?.prices ?? []), [snapshot]);
   const myPc = loadBuild();
   const myParts = Object.entries(myPc).flatMap(([k, parts]) => (parts ?? []).map((p) => ({ kind: MY_PC_LABELS[k] ?? k, name: p.name })));
   const sharedIsSaved = !!shared && saved.some((b) => b.key === shared.key);
@@ -54,7 +56,7 @@ export function Saved() {
         <section className="saved-section" aria-labelledby="shared-title">
           <h2 id="shared-title">Shared with you</h2>
           <div className="recs">
-            <SavedCard build={shared} now={now} catalogLoaded={!!snapshot} actions={
+            <SavedCard build={shared} now={now} linkOf={linkOf} catalogLoaded={!!snapshot} actions={
               sharedIsSaved
                 ? <a className="button saved" href="saved.html">✓ Saved</a>
                 : <button type="button" className="primary" onClick={() => setSaved(addSaved({ ...shared, saved_at: new Date().toISOString() }))}>Save to my builds</button>
@@ -90,7 +92,7 @@ export function Saved() {
         ) : (
           <div className="recs">
             {saved.map((b) => (
-              <SavedCard key={b.key} build={b} now={now} catalogLoaded={!!snapshot} actions={
+              <SavedCard key={b.key} build={b} now={now} linkOf={linkOf} catalogLoaded={!!snapshot} actions={
                 <>
                   <CopyLink build={b} />
                   <button type="button" onClick={() => setSaved(removeSaved(b.key))}>Remove</button>
@@ -104,8 +106,8 @@ export function Saved() {
   );
 }
 
-function SavedCard({ build, now, catalogLoaded, actions }: {
-  build: SavedBuild; now: Map<string, number>; catalogLoaded: boolean; actions: ReactNode;
+function SavedCard({ build, now, linkOf, catalogLoaded, actions }: {
+  build: SavedBuild; now: Map<string, number>; linkOf: ReturnType<typeof offerLinks>; catalogLoaded: boolean; actions: ReactNode;
 }) {
   const today = build.parts.map((p) => now.get(p.part_id));
   const allPriced = catalogLoaded && today.every((t) => t !== undefined);
@@ -140,6 +142,7 @@ function SavedCard({ build, now, catalogLoaded, actions }: {
                 {catalogLoaded && (t === undefined
                   ? <> · <span className="price-gone">not in stock in our latest prices</span></>
                   : Math.abs(t - p.price_usd) >= 0.5 ? <> · now {usd(t)}</> : null)}
+                <StoreLink link={linkOf(p)} name={p.name} />
               </span>
             </li>
           );

@@ -76,6 +76,7 @@ export function About() {
             <a href="https://gpuark.com/" target="_blank" rel="noopener">GPU Ark</a> (CC BY 4.0) and{" "}
             <a href="https://github.com/docyx/pc-part-dataset" target="_blank" rel="noopener">docyx/pc-part-dataset</a> (MIT).
           </li>
+          <li><strong>Logo font:</strong> Monoton by Vernon Adams, under the <a href="/fonts/OFL.txt">SIL Open Font License</a>.</li>
         </ul>
       </section>
 
@@ -93,12 +94,14 @@ export function About() {
       <section aria-labelledby="privacy">
         <h2 id="privacy">Your data</h2>
         <p>
-          Your answers, your current parts and your saved builds stay in this browser. Nothing is sent to us.
+          Your answers, your current parts and your saved builds stay in this browser. Nothing is sent to us,
+          and the site loads no trackers or third-party fonts. Searching for parts on the My PC page asks
+          TechPowerUp's parts database directly.
           A shared build link carries the build itself in the link, so anyone you send it to can open it.
         </p>
       </section>
 
-      <div className="actions"><a className="button primary large" href="survey.html">Get recommendations</a></div>
+      <div className="actions center"><a className="button primary large" href="survey.html">Get recommendations</a></div>
     </main>
   );
 }
