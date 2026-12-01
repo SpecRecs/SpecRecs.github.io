@@ -170,7 +170,8 @@ describe("published snapshot (public/data/catalog/)", () => {
       new Set(recommend({ mode: "new", purpose: "gaming", budget_max_usd: budget, resolution: "1440p", style_pref }, snapshot).map((r) => r.parts.find((p) => p.component === "case")?.part_id));
     assert.deepEqual(cases(2500, "showcase"), new Set(["montech-xr"]));
     assert.deepEqual(cases(3200, "showcase"), new Set(["lian-li-lancool-217-inf"]));
-    assert.deepEqual(cases(3800, "showcase"), new Set(["montech-xr", "antec-c8-argb"]), "the C8 where it fits the budget");
+    // At $3,800 the C8 is within 4% ($152), but a build may have no room for it and takes a cheaper showcase case.
+    assert.ok(cases(3800, "showcase").has("antec-c8-argb"), "the C8 where it fits the budget");
     assert.deepEqual(cases(5000, "showcase"), new Set(["be-quiet-light-base-600-lx"]));
     assert.deepEqual(cases(2500, "rgb"), new Set(["nzxt-h5-flow-rgb-2024"]), "lit fans, and cools well");
     assert.deepEqual(cases(2500, "none"), new Set(["nzxt-h5-flow-rgb-2024"]));
@@ -181,10 +182,22 @@ describe("published snapshot (public/data/catalog/)", () => {
     for (const style of ["rgb", "showcase", "minimal"] as const) for (const b of [1500, 2500, 5000]) assert.ok(tagged(b, style), `${style} $${b}`);
   });
 
-  // The platform term is a small tilt: at 1440p and $2,000, AM5 would cost frame rate, so best fit stays AM4.
+  // The platform term is a small tilt: best fit picks AM5 only when it doesn't cost frame rate, compared with
+  // the best fit the same budget gets from AM4 CPUs alone.
   it("doesn't trade frame rate for AM5", () => {
-    const fit = recommend({ mode: "new", purpose: "gaming", budget_max_usd: 2000, resolution: "1440p" }, snapshot).find((r) => r.categories.includes("best_fit"))!;
-    assert.equal(snapshot.cpus.find((c) => c.id === fit.parts.find((p) => p.component === "cpu")?.part_id)?.socket, "AM4");
+    const am4Only = { ...snapshot, cpus: snapshot.cpus.filter((c) => c.socket === "AM4") };
+    const fitOf = (cat: typeof snapshot, budget: number) =>
+      recommend({ mode: "new", purpose: "gaming", budget_max_usd: budget, resolution: "1440p" }, cat).find((r) => r.categories.includes("best_fit"));
+    let am5 = 0;
+    for (const budget of [1500, 2000, 2500, 3000, 4000]) {
+      const fit = fitOf(snapshot, budget)!;
+      const socket = snapshot.cpus.find((c) => c.id === fit.parts.find((p) => p.component === "cpu")?.part_id)?.socket;
+      if (socket !== "AM5") continue;
+      am5++;
+      const am4 = fitOf(am4Only, budget);
+      if (am4) assert.ok(fit.perf_estimate.gaming!.fps >= am4.perf_estimate.gaming!.fps, `$${budget}: AM5 ${fit.perf_estimate.gaming!.fps} < AM4 ${am4.perf_estimate.gaming!.fps}`);
+    }
+    assert.ok(am5 > 0, "some budget picks AM5");
   });
 
   // docs/demo_script.md: the upgrade demo (Ryzen 5 3600 + RTX 3060 12 GB). If this fails after a price

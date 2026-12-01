@@ -5,7 +5,7 @@ A scripted walkthrough of an **upgrade** on the live site, <https://specrecs.git
 parts, the results (including what happens when the budget is too small), the per-game breakdown,
 saving, sharing, a new build, and a second purpose. About **12 minutes**; the optional parts add 3.
 
-Every number below was checked against the published catalog (version `a096356b5052`, prices checked
+Every number below was checked against the published catalog (version `0f247ed74026`, prices checked
 **December 1, 2026**). If prices are refreshed (`npm run snapshot` after new rows in
 `prices_manual.csv`), re-run the walkthrough before presenting: totals and picks can change.
 
@@ -197,10 +197,10 @@ Click **Saved** in the header.
 
 | | Card 1: Best fit · Top performance | Card 2: Best value |
 |---|---|---|
-| Total | **$3,737.91** | **$2,140.80** |
+| Total | **$3,705.60** | **$2,140.80** |
 | CPU | AMD Ryzen 7 7800X3D, $339 | AMD Ryzen 7 5800X3D, $369.99 |
 | GPU | Gigabyte GeForce RTX 5080 WINDFORCE OC SFF, $2,199.99 | ASRock Radeon RX 9070 XT Steel Legend, $999.99 |
-| Board and memory | ASUS PRIME B850-PLUS WiFi, Crucial Pro 32GB DDR5-5600 ($553.09) | ASUS TUF Gaming B550-PLUS WiFi II, TeamGroup T-Force Delta RGB 32GB DDR4-3200 ($209.99 with code `BFF428`) |
+| Board and memory | MSI PRO B650M-A WiFi ($167.68), Crucial Pro 32GB DDR5-5600 ($553.09) | ASUS TUF Gaming B550-PLUS WiFi II, TeamGroup T-Force Delta RGB 32GB DDR4-3200 ($209.99 with code `BFF428`) |
 | FPS at 1440p | About 148, limited by the GPU | About 128, limited by the GPU |
 
 Both cards also have a 2 TB drive, a cooler, a power supply and the **NZXT H5 Flow RGB (2024)** case
@@ -208,11 +208,11 @@ Both cards also have a 2 TB drive, a cooler, a power supply and the **NZXT H5 Fl
 
 **Talking points:**
 
-1. **It doesn't spend money for nothing.** Card 1's reasons say "Uses $3,737.91 of your $5,000 budget",
+1. **It doesn't spend money for nothing.** Card 1's reasons say "Uses $3,705.60 of your $5,000 budget",
    and it's also the top performance pick: nothing that fits in $5,000 is faster. **Say:** the budget is
    a limit, not a target.
 2. **Best value at a big budget is still a high-end PC.** It gets 86% of the frame rate (128 vs 148 FPS)
-   for 57% of the price, $1,597 less. It doesn't drop to the cheapest PC in the catalog: best value only
+   for 58% of the price, $1,565 less. It doesn't drop to the cheapest PC in the catalog: best value only
    looks at builds close to the fastest your budget allows.
 3. **The CPUs fit the graphics cards.** Both are X3D gaming CPUs with plenty of headroom (the 7800X3D can
    drive about 205 FPS, well above the card's 148). The site leaves room for CPU-heavy games and a future
@@ -239,8 +239,8 @@ Click **Edit answers**. On the step bar:
 
 | | Card 1: Best fit · Best value | Card 2: Top performance |
 |---|---|---|
-| Parts | AMD Ryzen 7 5700X, $152.99 at Amazon | AMD Ryzen 5 9600X ~~$219~~ **$169** (code `BFF34`), ASUS PRIME B850-PLUS WiFi $199.99, Corsair Vengeance 16GB DDR5-5200 $303.99 |
-| Total | $152.99 | $672.98, "Includes $50 in limited-time discounts" |
+| Parts | AMD Ryzen 7 5700X, $152.99 at Amazon | AMD Ryzen 5 9600X ~~$219~~ **$169** (code `BFF34`), MSI PRO B650M-A WiFi $167.68, Corsair Vengeance 16GB DDR5-5200 $303.99 |
+| Total | $152.99 | $640.67, "Includes $50 in limited-time discounts" |
 | Multi-thread score | 86 → 142, **+65.1%** | 86 → 174, **+102.3%** |
 
 **Talking points:**
@@ -248,7 +248,7 @@ Click **Edit answers**. On the step bar:
 - **For editing, the CPU is the bottleneck,** not the graphics card. The RTX 3060 stays in both cards.
 - **A drop-in upgrade vs. a new platform.** The 5700X fits the existing AM4 board. The 9600X is on AMD's
   newer socket, so card 2 adds a new board and DDR5 memory. Its second reason says so: "The new CPU also
-  needs a new motherboard and memory, so the full upgrade costs $672.98." The site shows the full cost,
+  needs a new motherboard and memory, so the full upgrade costs $640.67." The site shows the full cost,
   not the CPU's sticker price.
 - **What the extra money buys long-term.** Card 2's reasons include: "AM5 will get new CPUs, so you can upgrade
   the CPU later without a new motherboard or memory." Card 1 has the matching note: "No new CPUs are planned

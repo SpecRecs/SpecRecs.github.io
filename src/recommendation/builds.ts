@@ -194,6 +194,9 @@ function storageCaps(ctx: Context): number[] {
 const capsBelow = (rule: MemoryRule, top: number) =>
   [Infinity, ...[...new Set([...rule.tiers.map((t) => t.gb), rule.min_gb])].filter((gb) => gb < top).sort((a, b) => b - a)];
 
+// Air coolers shorter than this are low-profile (for small cases); see solve().
+export const LOW_PROFILE_MM = 100;
+
 // A case cools well when GamersNexus's CPU and GPU temperatures for it average at most
 // config.case_airflow_max_c. Cases GN hasn't tested don't count.
 export const coolsWell = (c: Case, maxC: number) => !!c.thermals && (c.thermals.cpu_c + c.thermals.gpu_c) / 2 <= maxC;
@@ -238,7 +241,13 @@ function solve(ctx: Context, p: Primary, filter: CaseFilter, memoryCap = Infinit
     options(ctx, "case", catalog.cases, (c) =>
       (!filter.only || c.id === filter.only) &&
       (!size || c.size_class === size) && (!filter.style || c.style_tags.includes(style!)) && (!filter.airflow || coolsWell(c, maxC))));
-  const coolers = memo(ctx, "opts:cooler", () => options(ctx, "cooler", catalog.coolers));
+  // Low-profile air coolers (under LOW_PROFILE_MM) go last: they're for cases that can't take a tower, not
+  // the cheapest cooler for every build (the first one that fits wins).
+  const coolers = memo(ctx, "opts:cooler", () => {
+    const opts = options(ctx, "cooler", catalog.coolers);
+    const low = (s: Slot<Cooler> | null) => !!s?.price && s.part.type === "air" && s.part.height_mm !== null && s.part.height_mm < LOW_PROFILE_MM; // never the one already owned
+    return [...opts.filter((s) => !low(s)), ...opts.filter(low)];
+  });
   const psus = memo(ctx, "opts:psu", () => options(ctx, "psu", catalog.psus));
   const drives = memo(ctx, `opts:storage:${storageCap}`, () =>
     (ctx.mode === "new" ? priced(ctx, catalog.storage.filter((s) => s.capacity_gb >= Math.min(ctx.storage.gb, storageCap))) : []));
