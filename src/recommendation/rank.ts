@@ -12,6 +12,7 @@
 // Each unknown compatibility result costs a build config.unknown_penalty of its score and value.
 // Remaining ties go to the cheaper build, then to the sorted part IDs, so results are deterministic.
 import type { PartCategory } from "../types/common.ts";
+import type { Cpu } from "../types/parts.ts";
 import type { Reason, Recommendation, RecommendationCategory, RecommendedPart, Warning } from "../types/recommendation.ts";
 import { coolsWell, type Candidate, type Context, type Slot } from "./builds.ts";
 import { TERMS, type Term } from "./config.ts";
@@ -45,13 +46,27 @@ function rankedPrimary(ctx: Context, system: System, primaryMetric: string, prim
   return g ? Math.min(g.gpu_cap_fps, g.cpu_cap_fps / ctx.config.cpu_headroom) : primary;
 }
 
+// Upgrades for gaming from a CPU with no gaming benchmark (or one not in the catalog): its FPS limit is
+// unknown, so the estimates assume it keeps up with the graphics card. Without this, every build that
+// keeps the CPU had no FPS and was dropped, so every card bought a new CPU, with no gain to check.
+// Cards say so (cpu_fps_unknown).
+export function cpuFpsAssumed(ctx: Context): boolean {
+  return ctx.mode === "upgrade" && ctx.config.workloads[ctx.purpose].primary === "gaming_fps" && (ctx.current.cpu?.perf.gaming_fps ?? null) === null;
+}
+const ASSUMED_CPU_CAP_FPS = 1000; // above any GPU's FPS: the GPU sets the estimate
+const assumedCpu = (cpu: Cpu | undefined): Cpu =>
+  ({ ...(cpu ?? {}), perf: { single: null, multi: null, source: "", ...(cpu?.perf ?? {}), gaming_fps: ASSUMED_CPU_CAP_FPS } }) as Cpu;
+
 export function score(ctx: Context, cands: Candidate[]): Scored[] {
   const { primary: primaryMetric, weights } = ctx.config.workloads[ctx.purpose];
-  const baseline = ctx.mode === "upgrade" ? metric({ cpu: ctx.current.cpu, gpu: ctx.current.gpu }, primaryMetric, ctx.resolution) : null;
+  const assume = cpuFpsAssumed(ctx);
+  const currentCpu = assume ? assumedCpu(ctx.current.cpu) : ctx.current.cpu;
+  const baseline = ctx.mode === "upgrade" ? metric({ cpu: currentCpu, gpu: ctx.current.gpu }, primaryMetric, ctx.resolution) : null;
 
   const rows: (Omit<Scored, "score" | "secondary" | "unknowns"> & { raw: Record<Term, number> })[] = [];
   for (const c of cands) {
-    const system: System = { cpu: c.cpu?.part, gpu: c.gpuFamily };
+    // A kept CPU (no price) is the user's current one, with the assumed FPS limit when it has none.
+    const system: System = { cpu: assume && !c.cpu?.price ? currentCpu : c.cpu?.part, gpu: c.gpuFamily };
     const primary = metric(system, primaryMetric, ctx.resolution);
     if (primary === null) continue;
     const gain = ctx.mode === "upgrade" ? gainPct(baseline, primary) : null;
@@ -167,7 +182,8 @@ export function toRecommendation(ctx: Context, s: Scored, categories: Recommenda
   const limitedBy = primaryMetric === "gaming_fps" ? gamingEstimate(s.system, ctx.resolution)?.limited_by : undefined;
   const keep = (component: "cpu" | "gpu", part_name: string) =>
     reasons.push({ type: "keep_part", component, part_name, ...(limitedBy === component ? { becomes_limit: true } : {}) });
-  if (upgrade && has("gpu") && !has("cpu") && current.cpu) keep("cpu", current.cpu.name);
+  // With an assumed CPU limit we can't say whether the kept CPU holds the build back.
+  if (upgrade && has("gpu") && !has("cpu") && current.cpu && !cpuFpsAssumed(ctx)) keep("cpu", current.cpu.name);
   if (upgrade && has("cpu") && !has("gpu") && current.gpu) keep("gpu", current.gpu.name);
   if (upgrade && s.gain !== null && categories.includes("best_value")) {
     const main = has("gpu") ? "gpu" : has("cpu") ? "cpu" : buys[0][0];
@@ -240,7 +256,15 @@ function warnings(ctx: Context, s: Scored, has: (k: PartCategory) => boolean): W
   const recommended = ctx.config.memory.tiers[ctx.purpose][0].gb;
   if (kit && kit.capacity_gb < recommended) {
     const target = ctx.memory.get(kit.memory_type);
-    out.push({ type: "memory_below_preferred", capacity_gb: kit.capacity_gb, preferred_gb: recommended, preferred_price_usd: target?.preferred_price_usd ?? null });
+    out.push({ type: "memory_below_preferred", purpose: ctx.purpose, capacity_gb: kit.capacity_gb, preferred_gb: recommended, preferred_price_usd: target?.preferred_price_usd ?? null });
+  }
+
+  if (cpuFpsAssumed(ctx)) out.push({ type: "cpu_fps_unknown", cpu_name: ctx.request.current_system?.cpu?.name ?? null });
+
+  // A style preference no matching case could meet (see candidates(): it's dropped only when no build fits).
+  const style = ctx.request.style_pref;
+  if (c.case?.price && style && style !== "none" && !c.case.part.style_tags.includes(style)) {
+    out.push({ type: "style_unmet", style, case_name: c.case.part.name });
   }
 
   // A case that ships without fans needs some bought separately (not in the total).
@@ -257,7 +281,7 @@ function warnings(ctx: Context, s: Scored, has: (k: PartCategory) => boolean): W
 
   const drive = c.storage?.price ? c.storage.part : undefined;
   if (drive && drive.capacity_gb < ctx.config.storage.tiers[0].gb) {
-    out.push({ type: "storage_below_preferred", capacity_gb: drive.capacity_gb, preferred_gb: ctx.config.storage.tiers[0].gb, preferred_price_usd: ctx.storage.preferred_price_usd });
+    out.push({ type: "storage_below_preferred", purpose: ctx.purpose, capacity_gb: drive.capacity_gb, preferred_gb: ctx.config.storage.tiers[0].gb, preferred_price_usd: ctx.storage.preferred_price_usd });
   }
 
   const preferred = ctx.request.budget_preferred_usd;

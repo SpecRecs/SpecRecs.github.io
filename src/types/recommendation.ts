@@ -2,7 +2,7 @@
 // The frontend only renders these; it never computes scores (docs/agent-plan.md §3).
 import type { MemoryType, Id, IsoDate, PartCategory, Socket } from "./common.ts";
 import type { RuleId } from "./compatibility.ts";
-import type { Mode, Resolution } from "./request.ts";
+import type { Mode, Purpose, Resolution, StylePref } from "./request.ts";
 
 export type RecommendationCategory = "best_fit" | "best_value" | "performance";
 
@@ -62,15 +62,19 @@ export type Warning =
   | { type: "price_stale"; product_id: Id; last_checked: IsoDate }
   // New memory below the preferred size because that size costs more than its share of the budget
   // (EngineConfig.memory). preferred_price_usd: the cheapest kit at the preferred size, if any is priced.
-  | { type: "memory_below_preferred"; capacity_gb: number; preferred_gb: number; preferred_price_usd: number | null }
+  | { type: "memory_below_preferred"; purpose: Purpose; capacity_gb: number; preferred_gb: number; preferred_price_usd: number | null }
   // The same for the new build's drive (EngineConfig.storage).
-  | { type: "storage_below_preferred"; capacity_gb: number; preferred_gb: number; preferred_price_usd: number | null }
+  | { type: "storage_below_preferred"; purpose: Purpose; capacity_gb: number; preferred_gb: number; preferred_price_usd: number | null }
   // The new CPU's socket gets no new CPUs: a later CPU upgrade also needs a new board and memory.
   | { type: "platform_dead_end"; socket: Socket }
   // The case ships without fans (Case.fans_included false).
   | { type: "case_no_fans"; case_name: string }
   // The RGB style was asked for, but this build's memory isn't RGB.
-  | { type: "rgb_memory_unavailable"; memory_type: MemoryType };
+  | { type: "rgb_memory_unavailable"; memory_type: MemoryType }
+  // An upgrade from a CPU with no gaming benchmark: estimates assume it keeps up with the GPU.
+  | { type: "cpu_fps_unknown"; cpu_name: string | null }
+  // No case in the style asked for fits, so the build uses another (style: the preference).
+  | { type: "style_unmet"; style: Exclude<StylePref, "none">; case_name: string };
 
 // recommend() returns only distinct builds (1-3). A build that wins several categories is returned
 // once, with every category it won, in best_fit, best_value, performance order.

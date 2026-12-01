@@ -102,8 +102,9 @@ const psuWattage: Rule = (parts, config) => {
   if (!psu || (!cpu && !gpu)) return null;
   const c = ["psu", ...(cpu ? ["cpu"] : []), ...(gpu ? ["gpu"] : [])] as PartCategory[];
   const need = requiredPsuW(parts, config);
-  // A known minimum the PSU misses is a failure even when the full estimate is incomplete.
-  if (psu.wattage_w < need.min_w) return fail("psu_wattage", c, `${psu.wattage_w} W PSU; build needs ${need.min_w} W`);
+  // A known minimum the PSU misses (by more than psu_tolerance) is a failure even when the full estimate is
+  // incomplete.
+  if (psu.wattage_w < need.min_w * (1 - config.psu_tolerance)) return fail("psu_wattage", c, `${psu.wattage_w} W PSU; build needs ${need.min_w} W`);
   if (!need.complete) return unknown("psu_wattage", c, `power draw unknown (missing ${need.missing.join(", ")})`);
   return pass("psu_wattage", c, `${psu.wattage_w} W PSU; build needs ${need.min_w} W`);
 };
@@ -181,8 +182,11 @@ export function softNotes(parts: BuildParts, config: CompatibilityConfig): Compa
   const { psu, cpu, gpu, cooler, motherboard } = parts;
 
   const need = psu && (cpu || gpu) ? requiredPsuW(parts, config) : null;
-  if (psu && need?.complete && psu.wattage_w >= need.min_w && psu.wattage_w < need.min_w * (1 + config.psu_note_margin)) {
-    notes.push({ code: "psu_headroom_low", components: ["psu"], detail: `${psu.wattage_w} W is just above the ${need.min_w} W this build needs` });
+  if (psu && need?.complete && psu.wattage_w >= need.min_w * (1 - config.psu_tolerance) && psu.wattage_w < need.min_w * (1 + config.psu_note_margin)) {
+    const detail = psu.wattage_w >= need.min_w
+      ? `${psu.wattage_w} W is just above the ${need.min_w} W this build needs`
+      : `${psu.wattage_w} W is within ${Math.round(config.psu_tolerance * 100)}% of the ${need.min_w} W we estimate for this build`;
+    notes.push({ code: "psu_headroom_low", components: ["psu"], detail });
   }
   if (psu?.connectors && gpu?.power_connectors && allocateConnectors(gpu.power_connectors, psu.connectors, gpu.tdp_w).adapter) {
     notes.push({ code: "uses_power_adapter", components: ["psu", "gpu"], detail: "PSU has no 12V-2x6 cable; the GPU runs from 8-pin cables through its adapter" });

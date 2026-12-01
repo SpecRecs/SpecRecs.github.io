@@ -198,6 +198,7 @@ export const userRequest = obj<UserRequest>({
 
 export const compatibilityConfig = obj<CompatibilityConfig>({
   psu_headroom: num({ min: 0, max: 2 }),
+  psu_tolerance: num({ min: 0, max: 0.5 }),
   base_system_w: num({ min: 0 }),
   psu_note_margin: num({ min: 0, max: 1 }),
 });
@@ -264,12 +265,14 @@ export const warning = tagged<Warning>("type", {
   price_stale: obj<Of<Warning, "price_stale">>({ type: literal("price_stale"), product_id: id(), last_checked: isoDate() }),
   platform_dead_end: obj<Of<Warning, "platform_dead_end">>({ type: literal("platform_dead_end"), socket: oneOf(SOCKETS) }),
   case_no_fans: obj<Of<Warning, "case_no_fans">>({ type: literal("case_no_fans"), case_name: str() }),
+  cpu_fps_unknown: obj<Of<Warning, "cpu_fps_unknown">>({ type: literal("cpu_fps_unknown"), cpu_name: nullable(str()) }),
+  style_unmet: obj<Of<Warning, "style_unmet">>({ type: literal("style_unmet"), style: oneOf(["rgb", "showcase", "minimal", "value"]), case_name: str() }),
   rgb_memory_unavailable: obj<Of<Warning, "rgb_memory_unavailable">>({ type: literal("rgb_memory_unavailable"), memory_type: oneOf(MEMORY_TYPES) }),
   storage_below_preferred: obj<Of<Warning, "storage_below_preferred">>({
-    type: literal("storage_below_preferred"), capacity_gb: positive({ int: true }), preferred_gb: positive({ int: true }), preferred_price_usd: nullable(positive()),
+    type: literal("storage_below_preferred"), purpose: oneOf(["gaming", "gaming_streaming", "general", "productivity"]), capacity_gb: positive({ int: true }), preferred_gb: positive({ int: true }), preferred_price_usd: nullable(positive()),
   }),
   memory_below_preferred: obj<Of<Warning, "memory_below_preferred">>({
-    type: literal("memory_below_preferred"), capacity_gb: positive({ int: true }), preferred_gb: positive({ int: true }), preferred_price_usd: nullable(positive()),
+    type: literal("memory_below_preferred"), purpose: oneOf(["gaming", "gaming_streaming", "general", "productivity"]), capacity_gb: positive({ int: true }), preferred_gb: positive({ int: true }), preferred_price_usd: nullable(positive()),
   }),
 });
 

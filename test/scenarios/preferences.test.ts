@@ -1,0 +1,289 @@
+// Preference × budget sweep on the published catalog (public/data/catalog/): every purpose, resolution,
+// size and style across budget tiers from $600 to $10,000, plus upgrades from five typical PCs. Checks
+// that the picks make sense, not exact parts, so it holds across price refreshes.
+// Tests marked `todo` are known issues (they run and report, but don't fail the suite until fixed).
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { describe, it } from "node:test";
+import { DEFAULT_ENGINE_CONFIG, explainWarning, recommend } from "../../src/recommendation/index.ts";
+import { parseSnapshot } from "../../src/pages/results/catalog.ts";
+import { CATALOG_FILES } from "../../src/types/catalog.ts";
+import type { Recommendation } from "../../src/types/recommendation.ts";
+import type { CurrentSystem, Purpose, Resolution, SizePref, StylePref, UserRequest } from "../../src/types/request.ts";
+
+const read = (p: string) => readFileSync(new URL(`../../${p}`, import.meta.url), "utf8");
+const cat = parseSnapshot(Object.fromEntries(["manifest", ...CATALOG_FILES].map((f) => [f, JSON.parse(read(`public/data/catalog/${f}.json`))])));
+const find = <T extends { id: string }>(list: T[], id: string | undefined) => list.find((x) => x.id === id);
+const part = (r: Recommendation, c: string) => r.parts.find((p) => p.component === c)?.part_id;
+const caseOf = (r: Recommendation) => find(cat.cases, part(r, "case"));
+const memOf = (r: Recommendation) => find(cat.memory, part(r, "memory"));
+const familyOf = (r: Recommendation) => find(cat.gpu_variants, part(r, "gpu"))?.family_id;
+
+const PURPOSES: Purpose[] = ["gaming", "gaming_streaming", "general", "productivity"];
+const BUDGETS = [600, 800, 1000, 1250, 1500, 2000, 2500, 3000, 4000, 5000, 7500, 10000];
+const SIZES: SizePref[] = ["none", "small", "medium", "large"];
+const STYLES: StylePref[] = ["none", "rgb", "showcase", "minimal", "value"];
+
+interface Run { request: UserRequest; recs: Recommendation[]; label: string }
+// The new-build grid: every size × style at 1440p gaming; size or style alone elsewhere. About 1,000 runs.
+const newRuns: Run[] = [];
+for (const purpose of PURPOSES) {
+  const resolutions: (Resolution | undefined)[] = purpose.startsWith("gaming") ? ["1080p", "1440p", "4k"] : [undefined];
+  for (const resolution of resolutions) for (const size_pref of SIZES) for (const style_pref of STYLES) {
+    if (!(purpose === "gaming" && resolution === "1440p") && size_pref !== "none" && style_pref !== "none") continue;
+    for (const budget_max_usd of BUDGETS) {
+      const request: UserRequest = { mode: "new", purpose, budget_max_usd, size_pref, style_pref, ...(resolution ? { resolution } : {}) };
+      newRuns.push({ request, recs: recommend(request, cat), label: `${purpose} ${resolution ?? ""} $${budget_max_usd} size=${size_pref} style=${style_pref}` });
+    }
+  }
+}
+const withRecs = newRuns.filter((r) => r.recs.length);
+const fps = (r: Recommendation) => r.perf_estimate.gaming?.fps ?? 0;
+const primary = (purpose: Purpose, r: Recommendation) =>
+  purpose.startsWith("gaming") ? fps(r) : purpose === "productivity" ? r.perf_estimate.multi! : r.perf_estimate.single!;
+const pick = (recs: Recommendation[], c: string) => recs.find((r) => r.categories.includes(c as never));
+
+describe("preference sweep: new builds", () => {
+  it("covers the grid", () => assert.ok(newRuns.length > 900 && withRecs.length > 700, `${newRuns.length} runs, ${withRecs.length} with builds`));
+
+  it("stays within budget, adds up, and buys every part", () => {
+    for (const { request, recs, label } of withRecs) for (const r of recs) {
+      assert.ok(r.total_cost_usd <= request.budget_max_usd! + 0.005, `${label}: over budget`);
+      assert.ok(Math.abs(r.parts.reduce((t, p) => t + (p.price_usd ?? 0), 0) - r.total_cost_usd) < 0.02, `${label}: total`);
+      for (const c of ["cpu", "gpu", "motherboard", "memory", "psu", "case", "storage"]) assert.ok(part(r, c), `${label}: no ${c}`);
+    }
+  });
+
+  it("gives every category exactly once", () => {
+    for (const { recs, label } of withRecs) {
+      const cats = recs.flatMap((r) => r.categories).sort();
+      assert.deepEqual(cats, ["best_fit", "best_value", "performance"], label);
+    }
+  });
+
+  it("finds builds from $1,000 for every purpose, size and resolution", () => {
+    for (const { request, recs, label } of newRuns) {
+      if (request.budget_max_usd! < 1000 || request.style_pref !== "none") continue;
+      if (request.size_pref === "small" && request.budget_max_usd! < 1500) continue; // Mini-ITX parts cost more
+      assert.ok(recs.length > 0, `${label}: nothing fits`);
+    }
+  });
+
+  it("gets faster, never slower, as the budget grows", () => {
+    const series = new Map<string, { b: number; p: number | null }[]>();
+    for (const { request, recs } of newRuns) {
+      const key = `${request.purpose} ${request.resolution} ${request.size_pref} ${request.style_pref}`;
+      const perf = pick(recs, "performance");
+      (series.get(key) ?? series.set(key, []).get(key)!).push({ b: request.budget_max_usd!, p: perf ? primary(request.purpose!, perf) : null });
+    }
+    for (const [key, rows] of series) for (let i = 1; i < rows.length; i++) {
+      if (rows[i - 1].p === null) continue;
+      assert.ok(rows[i].p !== null && rows[i].p! >= rows[i - 1].p!, `${key}: $${rows[i - 1].b} ${rows[i - 1].p} -> $${rows[i].b} ${rows[i].p}`);
+    }
+  });
+
+  it("never makes best fit faster than top performance", () => {
+    for (const { request, recs, label } of withRecs) {
+      assert.ok(primary(request.purpose!, pick(recs, "best_fit")!) <= primary(request.purpose!, pick(recs, "performance")!), label);
+    }
+  });
+
+  it("honors the case size, with a board that fits it", () => {
+    for (const { request, recs, label } of withRecs) for (const r of recs) {
+      if (request.size_pref === "none") continue;
+      assert.equal(caseOf(r)!.size_class, request.size_pref, label);
+      const board = find(cat.motherboards, part(r, "motherboard"))!;
+      if (request.size_pref === "small") assert.equal(board.form_factor, "Mini-ITX", label);
+      if (request.size_pref === "medium") assert.notEqual(board.form_factor, "ATX", label);
+    }
+  });
+
+  it("holds a style for every build, or for none of them", () => {
+    for (const { request, recs, label } of withRecs) {
+      if (request.style_pref === "none") continue;
+      const matched = recs.map((r) => caseOf(r)!.style_tags.includes(request.style_pref as never));
+      assert.ok(matched.every((m) => m) || matched.every((m) => !m), `${label}: ${matched}`);
+    }
+  });
+
+  it("holds a style whenever a matching case is in stock in the size asked for", () => {
+    const inStock = new Set(cat.prices.map((p) => p.product_id));
+    for (const { request, recs, label } of withRecs) {
+      if (request.style_pref === "none" || request.budget_max_usd! < 1500) continue; // a matching case may not fit a tight budget
+      const exists = cat.cases.some((c) => inStock.has(c.id) && c.style_tags.includes(request.style_pref as never) && (request.size_pref === "none" || c.size_class === request.size_pref));
+      if (exists) for (const r of recs) assert.ok(caseOf(r)!.style_tags.includes(request.style_pref as never), `${label}: ${part(r, "case")}`);
+    }
+  });
+
+  it("gives RGB builds RGB memory, or says why not", () => {
+    for (const { request, recs, label } of withRecs) for (const r of recs) {
+      if (request.style_pref !== "rgb") continue;
+      assert.ok(memOf(r)!.rgb === true || r.warnings.some((w) => w.type === "rgb_memory_unavailable"), label);
+    }
+  });
+
+  it("sizes memory and storage sensibly", () => {
+    for (const { request, recs, label } of withRecs) for (const r of recs) {
+      const gb = memOf(r)!.capacity_gb;
+      assert.ok(gb >= 16, `${label}: ${gb} GB`);
+      if (request.purpose === "gaming") assert.ok(gb <= 32, `${label}: gaming gains nothing past 32 GB`);
+      const drive = find(cat.storage, part(r, "storage"))!;
+      assert.ok(drive.capacity_gb >= 500, label);
+      if (request.budget_max_usd! >= 2000) assert.ok(drive.capacity_gb >= 1000, `${label}: ${drive.capacity_gb} GB drive`);
+    }
+  });
+
+  it("keeps best value close to the top frame rate (gaming)", () => {
+    for (const { request, recs, label } of withRecs) {
+      if (!request.purpose!.startsWith("gaming")) continue;
+      // value_floor is on FPS ranked with CPU headroom (the CPU's limit counts cpu_headroom times lower), and
+      // top performance has the best ranked FPS.
+      const ranked = (r: Recommendation) => Math.min(r.perf_estimate.gaming!.gpu_cap_fps, r.perf_estimate.gaming!.cpu_cap_fps / DEFAULT_ENGINE_CONFIG.cpu_headroom);
+      assert.ok(ranked(pick(recs, "best_value")!) >= DEFAULT_ENGINE_CONFIG.value_floor * ranked(pick(recs, "performance")!) - 1e-9, label);
+    }
+  });
+
+  it("never says a CPU's platform is both upgradeable and a dead end", () => {
+    for (const { recs, label } of withRecs) for (const r of recs) {
+      assert.ok(!(r.reasons.some((x) => x.type === "platform_upgradeable") && r.warnings.some((x) => x.type === "platform_dead_end")), label);
+    }
+  });
+
+  // A PSU within psu_tolerance (10%) of the estimate passes, so a 1,000 W unit covers a 120 W CPU with a
+  // 5090 (1,001 W). Before that fix, the 5090 only came with 105 W CPUs such as the 5800X3D (186 of 206 FPS).
+  it("pairs an RTX 5090 with a CPU that keeps up", () => {
+    let seen = 0;
+    for (const { request, recs, label } of withRecs) for (const r of recs) {
+      if (familyOf(r) !== "rtx-5090" || !request.purpose!.startsWith("gaming")) continue;
+      seen++;
+      const g = r.perf_estimate.gaming!;
+      assert.ok(g.cpu_cap_fps >= 0.95 * g.gpu_cap_fps, `${label}: ${part(r, "cpu")} ${g.cpu_cap_fps} vs ${g.gpu_cap_fps}`);
+    }
+    assert.ok(seen > 0, "some build has a 5090");
+  });
+
+  // ---- Known issues (2026-12-01): not planned for now ----
+
+  it("uses integrated graphics for general use and productivity", { todo: "every new build buys a GPU (at least $390), even with a CPU that has integrated graphics" }, () => {
+    for (const { request, recs, label } of withRecs) {
+      if (request.purpose !== "general" && request.purpose !== "productivity") continue;
+      assert.ok(recs.some((r) => !part(r, "gpu")), `${label}: every card buys a GPU`);
+    }
+  });
+
+  it("doesn't buy a high-end GPU for general use", { todo: "general use: top performance breaks single-thread ties on the gaming term, so a big budget buys an RTX 5080" }, () => {
+    for (const { request, recs, label } of withRecs) for (const r of recs) {
+      if (request.purpose !== "general" || !part(r, "gpu")) continue;
+      assert.ok(r.parts.find((p) => p.component === "gpu")!.price_usd! <= 0.4 * r.total_cost_usd, `${label}: ${familyOf(r)}`);
+    }
+  });
+
+});
+
+describe("preference sweep: card wording", () => {
+  it("words the memory and storage notes for the purpose", () => {
+    let seen = 0;
+    for (const { request, recs, label } of withRecs) for (const r of recs) {
+      if (request.purpose!.startsWith("gaming")) continue;
+      for (const w of r.warnings.filter((x) => x.type === "memory_below_preferred" || x.type === "storage_below_preferred")) {
+        seen++;
+        assert.doesNotMatch(explainWarning(w), /games/, `${label}: ${explainWarning(w)}`);
+      }
+    }
+    assert.ok(seen > 0, "some general or productivity build has a note");
+  });
+
+  it("says when a style preference couldn't be met", () => {
+    let seen = 0;
+    for (const { request, recs, label } of withRecs) for (const r of recs) {
+      if (request.style_pref === "none") continue;
+      const matched = caseOf(r)!.style_tags.includes(request.style_pref as never);
+      const w = r.warnings.find((x) => x.type === "style_unmet");
+      if (matched) assert.equal(w, undefined, label);
+      else {
+        seen++;
+        assert.deepEqual(w, { type: "style_unmet", style: request.style_pref, case_name: caseOf(r)!.name }, label);
+      }
+    }
+    assert.ok(seen > 0, "e.g. Showcase with Small: no showcase Mini-ITX case");
+  });
+});
+
+describe("preference sweep: upgrades", () => {
+  const cur = (id: string) => ({ name: id, lookup_id: null, candidate_id: id, specs: {} });
+  const PCS: Record<string, CurrentSystem> = {
+    "Ryzen 5 3600 + RTX 3060": { cpu: cur("ryzen-5-3600"), gpu: cur("rtx-3060-12gb"), motherboard: cur("msi-mag-b550-tomahawk"), memory: cur("corsair-vengeance-lpx-16gb-ddr4-3200-cl16"), psu: cur("corsair-rm750e") },
+    "Ryzen 5 5600X + RX 6700 XT": { cpu: cur("ryzen-5-5600x"), gpu: cur("rx-6700-xt"), motherboard: cur("msi-mag-b550-tomahawk"), memory: cur("corsair-vengeance-lpx-32gb-ddr4-3200-cl16"), psu: cur("corsair-rm750e") },
+    "Core i5-12400F + RTX 3070": { cpu: cur("core-i5-12400f"), gpu: cur("rtx-3070"), motherboard: cur("msi-pro-b760m-a-wifi-ddr4"), memory: cur("corsair-vengeance-lpx-16gb-ddr4-3200-cl16"), psu: cur("msi-mag-a650bn") },
+    "Ryzen 7 7800X3D + RTX 4070": { cpu: cur("ryzen-7-7800x3d"), gpu: cur("rtx-4070"), motherboard: cur("asus-prime-b850-plus-wifi"), memory: cur("crucial-pro-32gb-ddr5-5600-cl46"), psu: cur("corsair-rm850e") },
+    "Ryzen 5 3600 + RTX 2060 Super, nothing else known": { cpu: cur("ryzen-5-3600"), gpu: cur("rtx-2060-super") },
+  };
+  const runs: (Run & { pc: string })[] = [];
+  for (const [pc, current_system] of Object.entries(PCS)) {
+    for (const purpose of ["gaming", "productivity"] as Purpose[]) for (const resolution of (purpose === "gaming" ? ["1080p", "1440p", "4k"] : [undefined]) as (Resolution | undefined)[]) {
+      for (const budget_max_usd of [300, 500, 700, 1000, 1500, 2500]) {
+        const request: UserRequest = { mode: "upgrade", purpose, budget_max_usd, current_system: structuredClone(current_system), ...(resolution ? { resolution } : {}) };
+        runs.push({ pc, request, recs: recommend(request, cat), label: `${pc} ${purpose} ${resolution ?? ""} $${budget_max_usd}` });
+      }
+    }
+  }
+
+  // The current PC's score for the purpose: null when its CPU or GPU has no benchmark (e.g. the 12400F's FPS).
+  const baselineKnown = (request: UserRequest) => {
+    const cpu = find(cat.cpus, request.current_system!.cpu?.candidate_id ?? undefined), gpu = find(cat.gpu_families, request.current_system!.gpu?.candidate_id ?? undefined);
+    return request.purpose === "productivity" ? cpu?.perf.multi != null : cpu?.perf.gaming_fps != null && gpu?.perf[`r${request.resolution === "4k" ? "4k" : request.resolution === "1440p" ? "1440" : "1080"}_fps`] != null;
+  };
+
+  it("gains at least the minimum, within budget, and never rebuys a part already owned", () => {
+    for (const { request, recs, label } of runs) for (const r of recs) {
+      assert.ok(r.total_cost_usd <= request.budget_max_usd! + 0.005, `${label}: over budget`);
+      const gain = r.reasons.find((x) => x.type === "performance_gain");
+      if (baselineKnown(request)) assert.ok(gain && gain.type === "performance_gain" && gain.percent_gain! >= DEFAULT_ENGINE_CONFIG.min_gain_pct, `${label}: gain`);
+      assert.notEqual(familyOf(r), request.current_system!.gpu?.candidate_id, `${label}: same GPU`);
+      assert.notEqual(part(r, "cpu"), request.current_system!.cpu?.candidate_id, `${label}: same CPU`);
+      assert.ok(!part(r, "case") && !part(r, "storage"), `${label}: an upgrade doesn't buy a case or drive`);
+    }
+  });
+
+  // A current CPU without gaming benchmarks (the i5-12400F): the estimates assume it keeps up with the GPU,
+  // so the 15% minimum still applies, and every card says so. Before, every card swapped the CPU (a $245
+  // i5-14600K the RTX 3070 limits anyway) with no gain shown.
+  it("measures upgrades from a CPU without gaming benchmarks, and says what it assumed", () => {
+    let seen = 0;
+    for (const { request, recs, label } of runs) {
+      if (baselineKnown(request) || request.purpose !== "gaming") continue;
+      for (const r of recs) {
+        seen++;
+        const gain = r.reasons.find((x) => x.type === "performance_gain");
+        assert.ok(gain && gain.type === "performance_gain" && gain.percent_gain! >= DEFAULT_ENGINE_CONFIG.min_gain_pct, `${label}: ${r.parts.map((p) => p.part_id)}`);
+        assert.deepEqual(r.warnings.find((w) => w.type === "cpu_fps_unknown"), { type: "cpu_fps_unknown", cpu_name: request.current_system!.cpu!.name }, label);
+        assert.ok(!r.reasons.some((x) => x.type === "keep_part" && x.component === "cpu"), `${label}: can't say the CPU isn't the limit`);
+      }
+      // A GPU upgrade is possible again, not just CPU swaps.
+      if (request.budget_max_usd! >= 1000) assert.ok(recs.some((r) => part(r, "gpu") && !part(r, "cpu")), `${label}: no GPU-only upgrade`);
+    }
+    assert.ok(seen > 0);
+  });
+
+  it("upgrades the CPU for productivity, not just the GPU", () => {
+    for (const { request, recs, label } of runs) for (const r of recs) {
+      if (request.purpose === "productivity") assert.ok(part(r, "cpu"), `${label}: GPU only`);
+    }
+  });
+
+  it("finds an upgrade for every PC by $1,000 for gaming", () => {
+    for (const { request, recs, label } of runs) {
+      if (request.purpose === "gaming" && request.budget_max_usd! >= 1000) assert.ok(recs.length > 0, `${label}: nothing`);
+    }
+  });
+
+  it("gets faster, never slower, as the budget grows", () => {
+    const series = new Map<string, number[]>();
+    for (const { pc, request, recs } of runs) {
+      const perf = pick(recs, "performance");
+      const key = `${pc} ${request.purpose} ${request.resolution}`;
+      (series.get(key) ?? series.set(key, []).get(key)!).push(perf ? primary(request.purpose!, perf) : -1);
+    }
+    for (const [key, ps] of series) for (let i = 1; i < ps.length; i++) assert.ok(ps[i] >= ps[i - 1], `${key}: ${ps}`);
+  });
+});

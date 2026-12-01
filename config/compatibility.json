@@ -1,5 +1,6 @@
 {
   "psu_headroom": 0.3,
+  "psu_tolerance": 0.1,
   "base_system_w": 75,
   "psu_note_margin": 0.1
 }

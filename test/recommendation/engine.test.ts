@@ -54,7 +54,7 @@ describe("recommend", () => {
     const best = bestFit(recommend({ ...newBuild1080p, budget_max_usd: 1000 }, fixtureCatalog, tight));
     assert.equal(memoryGb(best), 16);
     const w = best.warnings.find((x) => x.type === "memory_below_preferred");
-    assert.deepEqual(w, { type: "memory_below_preferred", capacity_gb: 16, preferred_gb: 32, preferred_price_usd: 69 });
+    assert.deepEqual(w, { type: "memory_below_preferred", purpose: "gaming", capacity_gb: 16, preferred_gb: 32, preferred_price_usd: 69 });
     assert.match(explainWarning(w!), /16 GB of memory runs most games well\. 32 GB kits cost \$69/);
     // A bigger budget brings 32 GB back.
     for (const r of recommend({ ...newBuild1080p, budget_max_usd: 1500 }, fixtureCatalog, tight)) {
@@ -101,7 +101,7 @@ describe("recommend", () => {
       const [mid] = at(900);
       assert.deepEqual([memoryGb(mid), driveGb(c, mid)], [32, 500], "storage gives way first");
       const w = mid.warnings.find((x) => x.type === "storage_below_preferred");
-      assert.deepEqual(w, { type: "storage_below_preferred", capacity_gb: 500, preferred_gb: 1000, preferred_price_usd: 64 });
+      assert.deepEqual(w, { type: "storage_below_preferred", purpose: "gaming", capacity_gb: 500, preferred_gb: 1000, preferred_price_usd: 64 });
       assert.match(explainWarning(w!), /A 500 GB drive holds the operating system and a few large games\. 1 TB drives cost \$64/);
       const [low] = at(880);
       assert.deepEqual([memoryGb(low), driveGb(c, low)], [16, 500], "then memory");
@@ -144,7 +144,8 @@ describe("recommend", () => {
       const request: UserRequest = structuredClone(upgrade5600x3060);
       request.current_system!.cpu = { name: "AMD Ryzen 5 3600", lookup_id: null, candidate_id: null, specs: {} };
       delete request.current_system!.cooler;
-      const swaps = recommend({ ...request, budget_max_usd: 1500 }, c).filter((r) => partId(r, "cpu") === "ryzen-5-5600x");
+      // Productivity, so a CPU swap is the upgrade (for gaming, an unmeasured CPU is assumed to keep up).
+      const swaps = recommend({ ...request, purpose: "productivity", budget_max_usd: 1500 }, c).filter((r) => partId(r, "cpu") === "ryzen-5-5600x");
       assert.ok(swaps.length > 0);
       for (const r of swaps) assert.ok(!r.warnings.some((w) => w.type === "missing_info" && w.component === "cooler"));
     });

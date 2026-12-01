@@ -77,6 +77,17 @@ const FIELD: Record<string, string> = {
 const size = (gb: number) => (gb >= 1000 ? `${gb / 1000} TB` : `${gb} GB`);
 
 // "AM5", "Intel LGA1700": AMD sockets are known by name alone.
+// Style preferences as a case description: "No showcase case fits this build".
+const STYLE = { rgb: "RGB", showcase: "showcase", minimal: "minimal", value: "budget" } as const;
+
+// memory_below_preferred per purpose: what the size is enough for, and what uses more.
+const MEMORY_NOTE = {
+  gaming: ["runs most games well", "Some newer games and heavy multitasking"],
+  gaming_streaming: ["runs most games well", "Streaming alongside newer games"],
+  general: ["is plenty for browsing, office work and video", "Lots of browser tabs and heavy multitasking"],
+  productivity: ["handles lighter editing and coding", "Large projects, renders and virtual machines"],
+} as const;
+
 const platformName = (socket: string) => (socket.startsWith("LGA") ? `Intel ${socket}` : socket);
 
 // nameOf turns a product ID into a display name; by default the ID is shown.
@@ -96,6 +107,10 @@ export function explainWarning(warning: Warning, nameOf: (id: string) => string 
       return `Costs ${usd(warning.total_cost_usd)}, more than your preferred ${usd(warning.budget_preferred_usd)}.`;
     case "price_stale":
       return `The ${nameOf(warning.product_id)} price was last checked ${date(warning.last_checked)}, so it may have changed.`;
+    case "cpu_fps_unknown":
+      return `We don't have gaming benchmarks for ${warning.cpu_name ? `your ${warning.cpu_name}` : "your CPU"}, so these estimates assume it keeps up with the graphics card. If it's an older CPU, the real gain may be smaller.`;
+    case "style_unmet":
+      return `No ${STYLE[warning.style]} case fits this build, so it uses the ${warning.case_name}.`;
     case "case_no_fans":
       return `The ${warning.case_name} comes without fans. Buy case fans separately; they aren't in this total.`;
     case "rgb_memory_unavailable":
@@ -103,8 +118,10 @@ export function explainWarning(warning: Warning, nameOf: (id: string) => string 
     case "platform_dead_end":
       return `No new CPUs are planned for ${platformName(warning.socket)}, so a future CPU upgrade would also need a new motherboard and memory.`;
     case "storage_below_preferred":
-      return `A ${size(warning.capacity_gb)} drive holds the operating system and a few large games.${warning.preferred_price_usd !== null ? ` ${size(warning.preferred_gb)} drives cost ${usd(warning.preferred_price_usd)} right now, so this build puts that money toward the rest of the PC.` : ""} A second drive is easy to add later.`;
-    case "memory_below_preferred":
-      return `${warning.capacity_gb} GB of memory runs most games well.${warning.preferred_price_usd !== null ? ` ${warning.preferred_gb} GB kits cost ${usd(warning.preferred_price_usd)} right now, so this build puts that money toward the rest of the PC.` : ""} Some newer games and heavy multitasking use more, and you can add memory later.`;
+      return `A ${size(warning.capacity_gb)} drive holds the operating system and ${warning.purpose.startsWith("gaming") ? "a few large games" : "your apps and files"}.${warning.preferred_price_usd !== null ? ` ${size(warning.preferred_gb)} drives cost ${usd(warning.preferred_price_usd)} right now, so this build puts that money toward the rest of the PC.` : ""} A second drive is easy to add later.`;
+    case "memory_below_preferred": {
+      const [enough, more] = MEMORY_NOTE[warning.purpose];
+      return `${warning.capacity_gb} GB of memory ${enough}.${warning.preferred_price_usd !== null ? ` ${warning.preferred_gb} GB kits cost ${usd(warning.preferred_price_usd)} right now, so this build puts that money toward the rest of the PC.` : ""} ${more} use more, and you can add memory later.`;
+    }
   }
 }

@@ -181,7 +181,11 @@ describe("rules", () => {
     // 75 base + 120 CPU + 600 GPU = 795 W × 1.3 = 1034 W, above the card's 1000 W recommendation.
     const need = requiredPsuW({ cpu: cpu("ryzen-7-9800x3d"), gpu: gpu("rtx-5090--asus-rog-astral") }, DEFAULT_CONFIG);
     assert.deepEqual(need, { min_w: 1034, complete: true, missing: [] });
-    assert.equal(status({ psu: psu("msi-mag-a1000gl"), cpu: cpu("ryzen-7-9800x3d"), gpu: gpu("rtx-5090--asus-rog-astral") }, "psu_wattage"), "fail");
+    // psu_tolerance (10%): 1000 W is within 10% of 1034 W, so it passes, with a low-headroom note; 850 W doesn't.
+    const big = { psu: psu("msi-mag-a1000gl"), cpu: cpu("ryzen-7-9800x3d"), gpu: gpu("rtx-5090--asus-rog-astral") };
+    assert.equal(status(big, "psu_wattage"), "pass");
+    assert.ok(checkBuild(big).notes.some((n) => n.code === "psu_headroom_low" && /within 10% of the 1034 W/.test(n.detail)));
+    assert.equal(status({ ...big, psu: psu("corsair-rm850e") }, "psu_wattage"), "fail");
     // The recommendation wins for a lighter build: 75 + 65 + 250 = 390 × 1.3 = 507 < 650.
     assert.equal(requiredPsuW({ cpu: cpu("ryzen-5-7600"), gpu: gpu("rtx-5070--msi-ventus-2x-oc") }, DEFAULT_CONFIG).min_w, 650);
   });

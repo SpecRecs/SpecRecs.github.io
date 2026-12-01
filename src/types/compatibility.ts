@@ -62,6 +62,9 @@ export interface CompatibilityReport {
 export interface CompatibilityConfig {
   // Required PSU wattage >= estimated draw × (1 + headroom). e.g. 0.3 for 30%.
   psu_headroom: number;
+  // A PSU this fraction below the requirement still passes (the requirement already has psu_headroom on
+  // top of the estimated draw), with a psu_headroom_low note. 0.1: a 1,000 W PSU covers 1,001-1,111 W.
+  psu_tolerance: number;
   // Draw of everything but the CPU and GPU (board, memory, drives, fans).
   base_system_w: number;
   // A PSU within this fraction above the requirement gets a psu_headroom_low note.
