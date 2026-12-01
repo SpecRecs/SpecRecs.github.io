@@ -14,6 +14,10 @@ export function About() {
             <span className="avatar" aria-hidden="true">PL</span>
             <div>
               <strong>Paul Lintzen</strong><span>M.S. Data Science</span>
+              <p className="bio">
+                Has been building PCs since 2018: more than 20 by hand, for himself and others, and many more he picked the
+                parts for so people could build their own.
+              </p>
               <a href="https://paullintzen.github.io/" target="_blank" rel="noopener">Personal site ↗</a>
             </div>
           </li>
@@ -21,12 +25,16 @@ export function About() {
             <span className="avatar" aria-hidden="true">AM</span>
             <div>
               <strong>Alex McDonald</strong><span>M.S. Computer Science</span>
+              <p className="bio">
+                Brings software engineering experience, with a focus on test-driven development, and a passion for gaming.
+              </p>
               <a href="https://alex-mines.github.io/" target="_blank" rel="noopener">Personal site ↗</a>
             </div>
           </li>
         </ul>
         <p>
-          SpecRecs is a graduate project at Colorado School of Mines. It's free, has no accounts and no
+          SpecRecs is a graduate project for CSCI 598D, Full-Stack Large Language Models, at Colorado School of
+          Mines. It's free, has no accounts and no
           ads, and makes no money from the stores it links to. The code is on{" "}
           <a href="https://github.com/SpecRecs/SpecRecs.github.io" target="_blank" rel="noopener">GitHub</a>.
         </p>
@@ -72,6 +80,11 @@ export function About() {
         <p>
           The same answers always give the same builds: there's no AI and no sponsored placement in the
           recommendations, just the rules above.
+        </p>
+        <p>
+          We used large language models to help build SpecRecs: writing code, and turning benchmark charts,
+          spec sheets and price listings into data we then checked. They play no part in picking your builds,
+          which come from those fixed rules every time.
         </p>
       </section>
 

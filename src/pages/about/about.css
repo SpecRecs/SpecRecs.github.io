@@ -4,14 +4,15 @@
 .about ul, .about ol { padding-left: 20px; display: grid; gap: 8px; }
 .authors { list-style: none; padding: 0 !important; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 .authors li {
-  display: flex; align-items: center; gap: 12px; padding: 12px;
+  display: flex; align-items: flex-start; gap: 12px; padding: 12px;
   background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow);
 }
 .authors div { display: grid; }
 .authors span:not(.avatar) { color: var(--muted); font-size: 0.9rem; }
 .authors a { font-size: 0.85rem; margin-top: 2px; width: fit-content; }
 .avatar {
-  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%;
   background: color-mix(in srgb, var(--brand) 22%, var(--card)); color: var(--brand); font-weight: 700;
 }
 .about .actions { margin-top: 32px; justify-content: center; }
+.authors .bio { margin: 6px 0 4px; font-size: 0.9rem; color: var(--text); line-height: 1.45; }
