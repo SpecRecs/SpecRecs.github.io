@@ -6,7 +6,7 @@ import { fixtureCatalog } from "../../fixtures/catalog.ts";
 import { upgrade5600x3060 } from "../../fixtures/requests.ts";
 import type { Build, Part } from "../../src/build/types.ts";
 import { matchCurrent } from "../../src/pages/results/current.ts";
-import { emptyMessage, partNames } from "../../src/pages/results/view.ts";
+import { discounts, emptyMessage, partNames } from "../../src/pages/results/view.ts";
 import { DEFAULT_ENGINE_CONFIG, explainWarning, recommend } from "../../src/recommendation/index.ts";
 import type { Warning } from "../../src/types/recommendation.ts";
 
@@ -73,6 +73,16 @@ describe("matchCurrent", () => {
 });
 
 describe("view", () => {
+  it("finds the discount behind a recommended part's price", () => {
+    const base = { product_id: "ryzen-5-9600x", retailer: "Newegg", condition: "new", last_checked: "2026-11-30", url: null, source: "manual" } as const;
+    const saleOf = discounts([
+      { ...base, price_usd: 169, regular_price_usd: 219, discount_ends: "2026-12-05", promo_code: "BFF34" },
+      { ...base, retailer: "Amazon", price_usd: 199 },
+    ]);
+    assert.deepEqual(saleOf({ part_id: "ryzen-5-9600x", retailer: "Newegg", price_usd: 169 }), { regular_price_usd: 219, discount_ends: "2026-12-05", promo_code: "BFF34" });
+    assert.equal(saleOf({ part_id: "ryzen-5-9600x", retailer: "Amazon", price_usd: 199 }), undefined); // a regular price
+  });
+
   it("names every part, including GPU variants", () => {
     const nameOf = partNames(fixtureCatalog);
     assert.equal(nameOf("arc-b580--limited-edition"), "Intel Arc B580 Limited Edition");

@@ -49,6 +49,8 @@ export const SOURCES: Manifest["sources"] = [
 // in_stock "yes" are published, so the engine only recommends a part at a price it can be bought for;
 // "no" rows stay in the sheet as a record and are listed in the report. A part can have several rows
 // (e.g. an out-of-stock list price and a dearer in-stock offer); the engine uses the cheapest published.
+// Optional discount columns (regular_price_usd, discount_ends, promo_code) mark price_usd as a temporary
+// sale so the results page can show it; leave them blank for a regular price.
 export function readPricesCsv(csv: string): { prices: Price[]; outOfStock: Price[] } {
   const [header = [], ...rows] = parseCsv(csv);
   const col = (name: string) => {
@@ -60,6 +62,8 @@ export function readPricesCsv(csv: string): { prices: Price[]; outOfStock: Price
     id: col("product_id"), price: col("price_usd"), retailer: col("retailer"), condition: col("condition"),
     checked: col("last_checked"), url: col("url"), stock: col("in_stock"), source: col("source"),
   };
+  const optional = { regular: header.indexOf("regular_price_usd"), ends: header.indexOf("discount_ends"), code: header.indexOf("promo_code") };
+  const cell = (r: string[], i: number) => (i < 0 ? "" : (r[i] ?? "").trim());
   const prices: Price[] = [], outOfStock: Price[] = [];
   for (const r of rows.filter((r) => r.some((f) => f.trim() !== ""))) {
     const price: Price = {
@@ -71,6 +75,10 @@ export function readPricesCsv(csv: string): { prices: Price[]; outOfStock: Price
       url: r[c.url].trim() || null,
       source: r[c.source].trim(),
     };
+    const regular = cell(r, optional.regular), ends = cell(r, optional.ends), code = cell(r, optional.code);
+    if (regular) price.regular_price_usd = Number(regular);
+    if (ends) price.discount_ends = ends;
+    if (code) price.promo_code = code;
     const stock = r[c.stock].trim();
     if (stock !== "yes" && stock !== "no") throw new Error(`${PRICES_CSV}: ${price.product_id}: in_stock must be yes or no, not "${stock}"`);
     (stock === "yes" ? prices : outOfStock).push(price);
@@ -124,6 +132,10 @@ export function buildSnapshot({ parts, prices, outOfStock = [], previous, builtA
 
   for (const i of validateCatalog(catalog)) hard.push(`invalid: ${i.path}: ${i.message}`);
   for (const f of CATALOG_FILES) if (counts[f] === 0) hard.push(`${f} is empty`);
+  // A discount that has already ended means price_usd is no longer what the part costs.
+  for (const p of prices) {
+    if (p.discount_ends && p.discount_ends < builtAt) soft.push(`${p.product_id}: discount ended ${p.discount_ends}; use the regular price`);
+  }
 
   const prevCounts = previous?.manifest.counts ?? null;
   if (prevCounts) {

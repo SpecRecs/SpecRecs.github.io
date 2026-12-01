@@ -137,6 +137,9 @@ export const price = obj<Price>({
   last_checked: isoDate(),
   url: nullable(str({ test: (s) => /^https?:\/\//.test(s), what: "an http(s) URL" })),
   source: str(),
+  regular_price_usd: optional(positive()),
+  discount_ends: optional(isoDate()),
+  promo_code: optional(str()),
 });
 
 export const manifest = obj<Manifest>({
@@ -313,6 +316,15 @@ export function validateCatalog(catalog: unknown): Issue[] {
     if (!purchasable.has(p.product_id)) {
       const hint = families.has(p.product_id) ? " (that's a GPU family; price a variant instead)" : "";
       issues.push({ path: `prices[${i}].product_id`, message: `no purchasable part "${p.product_id}"${hint}` });
+    }
+    // A discount is the regular price plus the day it ends; one without the other can't be shown.
+    if ((p.regular_price_usd === undefined) !== (p.discount_ends === undefined)) {
+      issues.push({ path: `prices[${i}]`, message: "regular_price_usd and discount_ends go together" });
+    } else if (p.regular_price_usd !== undefined && p.regular_price_usd <= p.price_usd) {
+      issues.push({ path: `prices[${i}].regular_price_usd`, message: `must be more than price_usd (${p.price_usd})` });
+    }
+    if (p.promo_code !== undefined && p.regular_price_usd === undefined) {
+      issues.push({ path: `prices[${i}].promo_code`, message: "a promo code needs regular_price_usd and discount_ends" });
     }
   });
   return issues;

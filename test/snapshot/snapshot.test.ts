@@ -56,6 +56,18 @@ describe("buildSnapshot gate", () => {
     assert.deepEqual(report.moves.map((m) => m.product_id), ["ryzen-5-5600x", "corsair-cx450"]);
   });
 
+  it("refuses a discount that has already ended, unless forced, and one that isn't cheaper", () => {
+    const sale = (ends: string, regular = prices[0].price_usd + 50) =>
+      prices.map((p, i) => (i === 0 ? { ...p, regular_price_usd: regular, discount_ends: ends } : p));
+    assert.ok(buildSnapshot({ ...base, prices: sale("2026-11-30") }).snapshot); // ends today: still valid
+    const ended = buildSnapshot({ ...base, prices: sale("2026-11-29") });
+    assert.equal(ended.snapshot, null);
+    assert.ok(ended.report.problems.some((p) => p.includes("discount ended 2026-11-29")));
+    assert.ok(buildSnapshot({ ...base, prices: sale("2026-11-29"), force: true }).snapshot);
+    const notCheaper = buildSnapshot({ ...base, prices: sale("2026-12-05", prices[0].price_usd), force: true });
+    assert.ok(notCheaper.report.problems.some((p) => p.includes("must be more than price_usd")));
+  });
+
   it("is stable: the same input gives the same version and no price moves", () => {
     const again = buildSnapshot({ ...base, previous: published() });
     assert.equal(again.snapshot!.manifest.version, published().manifest.version);
@@ -76,6 +88,12 @@ describe("readPricesCsv", () => {
     const { prices, outOfStock } = readPricesCsv(csv);
     assert.deepEqual(prices.map((p) => p.price_usd), [899.99]);
     assert.deepEqual(outOfStock.map((p) => p.price_usd), [549.99]);
+  });
+  it("reads the optional discount columns, leaving regular prices without them", () => {
+    const csv = `${header.trimEnd()},regular_price_usd,discount_ends,promo_code\n,ryzen-5-9600x,169,Newegg,new,2026-11-30,,yes,manual,219,2026-12-05,BFF34\n,ryzen-7-9700x,254.5,Amazon,new,2026-11-30,,yes,manual,,,\n`;
+    const [sale, regular] = readPricesCsv(csv).prices;
+    assert.deepEqual([sale.regular_price_usd, sale.discount_ends, sale.promo_code], [219, "2026-12-05", "BFF34"]);
+    assert.ok(!("regular_price_usd" in regular) && !("discount_ends" in regular) && !("promo_code" in regular));
   });
   it("fails when in_stock isn't yes or no", () => assert.throws(() => readPricesCsv(`${header},x,1,A,new,2026-11-30,,,manual\n`), /in_stock must be yes or no/));
   it("fails when a column is missing", () => assert.throws(() => readPricesCsv("product_id,price_usd\nx,1"), /retailer/));

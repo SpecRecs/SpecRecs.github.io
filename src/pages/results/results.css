@@ -43,6 +43,13 @@ main:has(.recs-page) { max-width: 1100px; }
 .part-price { font-variant-numeric: tabular-nums; }
 .part-meta { grid-column: 1 / -1; color: var(--muted); font-size: 0.78rem; }
 
+/* Discounts: regular price struck through, sale price and its terms in the sale color. */
+.was-price { color: var(--muted); font-weight: 400; }
+.sale-price { color: var(--sale); font-weight: 700; }
+.part-sale { grid-column: 1 / -1; color: var(--sale); font-size: 0.78rem; }
+.part-sale code { font-size: 0.95em; border: 1px dashed var(--sale); border-radius: 4px; padding: 0 4px; }
+.rec-savings { margin: 0 0 6px; color: var(--sale); font-size: 0.9rem; }
+
 .reasons, .warnings { margin: 0; padding-left: 18px; font-size: 0.9rem; display: grid; gap: 4px; }
 .warnings li::marker { color: var(--accent); }
 

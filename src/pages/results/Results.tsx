@@ -7,7 +7,7 @@ import type { Recommendation } from "../../types/recommendation.ts";
 import type { UserRequest } from "../../types/request.ts";
 import { loadSnapshot } from "./catalog.ts";
 import { matchCurrent } from "./current.ts";
-import { CATEGORY_LABEL, COMPONENT_LABEL, RESOLUTION_LABEL, emptyMessage, isGaming, partNames } from "./view.ts";
+import { CATEGORY_LABEL, COMPONENT_LABEL, RESOLUTION_LABEL, discounts, emptyMessage, isGaming, partNames, type Discount } from "./view.ts";
 
 const MY_PC_PAGE = "build.html";
 
@@ -74,6 +74,7 @@ function Picks({ snapshot, request, title, heading, actions }: {
     [request, current, snapshot],
   );
   const nameOf = useMemo(() => partNames(snapshot), [snapshot]);
+  const saleOf = useMemo(() => discounts(snapshot.prices), [snapshot]);
   const checked = snapshot.prices.reduce((latest, p) => (p.last_checked > latest ? p.last_checked : latest), "");
 
   return (
@@ -88,7 +89,7 @@ function Picks({ snapshot, request, title, heading, actions }: {
         ? <p className="panel lead">{emptyMessage(request, DEFAULT_ENGINE_CONFIG)}</p>
         : (
           <div className="recs">
-            {recs.map((r) => <Card key={r.parts.map((p) => p.part_id).join("|")} rec={r} request={request} nameOf={nameOf} />)}
+            {recs.map((r) => <Card key={r.parts.map((p) => p.part_id).join("|")} rec={r} request={request} nameOf={nameOf} saleOf={saleOf} />)}
           </div>
         )}
 
@@ -116,9 +117,13 @@ function CurrentParts({ matched, unmatched }: { matched: string[]; unmatched: st
   );
 }
 
-function Card({ rec, request, nameOf }: { rec: Recommendation; request: UserRequest; nameOf: (id: string) => string }) {
+function Card({ rec, request, nameOf, saleOf }: {
+  rec: Recommendation; request: UserRequest; nameOf: (id: string) => string; saleOf: ReturnType<typeof discounts>;
+}) {
   const gaming = rec.perf_estimate.gaming;
   const { single, multi } = rec.perf_estimate;
+  const sales = rec.parts.map((p) => saleOf(p));
+  const saved = Math.round(rec.parts.reduce((sum, p, i) => sum + (sales[i] ? sales[i].regular_price_usd - p.price_usd : 0), 0) * 100) / 100;
   return (
     <article className="rec">
       <div className="badges">
@@ -128,6 +133,7 @@ function Card({ rec, request, nameOf }: { rec: Recommendation; request: UserRequ
         {usd(rec.total_cost_usd)}
         {rec.gain_pct !== null && <span className="gain">{pct(rec.gain_pct)}</span>}
       </p>
+      {saved > 0 && <p className="rec-savings">Includes {usd(saved)} in limited-time discounts</p>}
       {isGaming(request) && gaming ? (
         <p className="rec-perf">
           About {gaming.fps} FPS at {RESOLUTION_LABEL[gaming.resolution]}
@@ -141,11 +147,12 @@ function Card({ rec, request, nameOf }: { rec: Recommendation; request: UserRequ
       )}
 
       <ul className="rec-parts">
-        {rec.parts.map((p) => (
+        {rec.parts.map((p, i) => (
           <li key={p.component}>
             <span className="part-kind">{COMPONENT_LABEL[p.component]}</span>
             <span className="part-name">{nameOf(p.part_id)}</span>
-            <span className="part-price">{usd(p.price_usd)}</span>
+            <PartPrice usd={p.price_usd} sale={sales[i]} />
+            {sales[i] && <SaleNote usd={p.price_usd} sale={sales[i]} />}
             <span className="part-meta">
               {p.retailer} · checked {date(p.last_checked)}
               {p.replaces && <> · replaces your {p.replaces}</>}
@@ -164,5 +171,27 @@ function Card({ rec, request, nameOf }: { rec: Recommendation; request: UserRequ
         </>
       )}
     </article>
+  );
+}
+
+// A sale price shows the regular price struck through, then the sale price in the sale color.
+function PartPrice({ usd: price, sale }: { usd: number; sale: Discount | undefined }) {
+  if (!sale) return <span className="part-price">{usd(price)}</span>;
+  return (
+    <span className="part-price">
+      <span className="sr-only">Regular price </span>
+      <s className="was-price">{usd(sale.regular_price_usd)}</s>{" "}
+      <span className="sr-only">, sale price </span>
+      <span className="sale-price">{usd(price)}</span>
+    </span>
+  );
+}
+
+function SaleNote({ usd: price, sale }: { usd: number; sale: Discount }) {
+  const off = Math.round((sale.regular_price_usd - price) * 100) / 100;
+  return (
+    <span className="part-sale">
+      {usd(off)} off{sale.promo_code && <> with code <code>{sale.promo_code}</code></>} · ends {date(sale.discount_ends)}
+    </span>
   );
 }

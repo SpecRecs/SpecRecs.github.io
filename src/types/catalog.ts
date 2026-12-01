@@ -14,6 +14,11 @@ export interface Price {
   last_checked: IsoDate;
   url: string | null;
   source: string;
+  // Set only when price_usd is a temporary discount: the usual price, and the last day the discount
+  // is valid (inclusive). Display only; the engine always uses price_usd.
+  regular_price_usd?: number;
+  discount_ends?: IsoDate;
+  promo_code?: string; // when the discount needs a code at checkout
 }
 
 // The candidate catalog. Each key is one file in public/data/catalog/ (cpus.json, gpu_families.json, ...).

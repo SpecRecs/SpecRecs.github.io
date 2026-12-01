@@ -1,6 +1,6 @@
 // Labels and lookups for the results page. Display only: every number shown comes from recommend().
 import type { EngineConfig } from "../../recommendation/index.ts";
-import type { Catalog } from "../../types/catalog.ts";
+import type { Catalog, Price } from "../../types/catalog.ts";
 import type { PartCategory } from "../../types/common.ts";
 import type { RecommendationCategory } from "../../types/recommendation.ts";
 import type { Resolution, UserRequest } from "../../types/request.ts";
@@ -25,6 +25,21 @@ export function partNames(catalog: Catalog): (id: string) => string {
   const { prices: _, ...lists } = catalog;
   for (const list of Object.values(lists)) for (const p of list) names.set(p.id, p.name);
   return (id) => names.get(id) ?? id;
+}
+
+export interface Discount { regular_price_usd: number; discount_ends: string; promo_code?: string }
+
+// The discount behind a recommended part's price, if it's on sale. A recommendation part carries the
+// offer's product, retailer and price, which together pick out the catalog listing it came from.
+export function discounts(prices: Price[]): (part: { part_id: string; retailer: string; price_usd: number }) => Discount | undefined {
+  const key = (id: string, retailer: string, usd: number) => `${id}|${retailer}|${usd}`;
+  const sales = new Map<string, Discount>();
+  for (const p of prices) {
+    if (p.regular_price_usd !== undefined && p.discount_ends !== undefined) {
+      sales.set(key(p.product_id, p.retailer, p.price_usd), { regular_price_usd: p.regular_price_usd, discount_ends: p.discount_ends, promo_code: p.promo_code });
+    }
+  }
+  return (part) => sales.get(key(part.part_id, part.retailer, part.price_usd));
 }
 
 // Why recommend() came back empty, in the engine's own terms (see its doc comment).
