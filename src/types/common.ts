@@ -37,5 +37,5 @@ export const caseSizeClass = (boards: readonly string[]): SizeClass =>
   boards.includes("ATX") || boards.includes("E-ATX") ? "large" : boards.includes("Micro-ATX") ? "medium" : "small";
 
 // Case looks, matched against UserRequest.style_pref.
-export const STYLE_TAGS = ["rgb", "minimal", "clean", "value"] as const;
+export const STYLE_TAGS = ["rgb", "showcase", "minimal", "value"] as const;
 export type StyleTag = (typeof STYLE_TAGS)[number];

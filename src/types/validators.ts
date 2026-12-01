@@ -190,7 +190,7 @@ export const userRequest = obj<UserRequest>({
   budget_preferred_usd: optional(positive()),
   resolution: optional(oneOf(RESOLUTIONS)),
   size_pref: optional(oneOf(["small", "medium", "large", "none"])),
-  style_pref: optional(oneOf(["rgb", "minimal", "clean", "value", "none"])),
+  style_pref: optional(oneOf(["rgb", "showcase", "minimal", "value", "none"])),
   current_system: optional(currentSystem),
   completed_at: optional(isoDate()),
 });

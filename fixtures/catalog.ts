@@ -135,7 +135,7 @@ const pcCase = (
 });
 
 export const cases: Case[] = [
-  pcCase("fractal-design-north", "Fractal Design North", "Fractal Design", "large", ["ATX", "Micro-ATX", "Mini-ITX"], ["ATX"], 355, 170, [240, 280, 360], ["clean", "minimal"]),
+  pcCase("fractal-design-north", "Fractal Design North", "Fractal Design", "large", ["ATX", "Micro-ATX", "Mini-ITX"], ["ATX"], 355, 170, [240, 280, 360], ["minimal"]),
   pcCase("corsair-4000d-airflow", "Corsair 4000D Airflow", "Corsair", "large", ["ATX", "Micro-ATX", "Mini-ITX"], ["ATX"], 360, 170, [240, 280, 360], ["minimal", "value"]),
   pcCase("lian-li-lancool-216", "Lian Li LANCOOL 216 RGB", "Lian Li", "large", ["E-ATX", "ATX", "Micro-ATX", "Mini-ITX"], ["ATX"], 392, 180, [240, 280, 360], ["rgb"]),
   pcCase("cooler-master-nr200p", "Cooler Master MasterBox NR200P", "Cooler Master", "small", ["Mini-ITX"], ["SFX", "SFX-L"], 330, 155, [240, 280], ["minimal"]),

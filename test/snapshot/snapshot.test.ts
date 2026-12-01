@@ -163,14 +163,15 @@ describe("published snapshot (public/data/catalog/)", () => {
     for (const r of [fit, value]) assert.ok(r.reasons.some((x) => x.type === "case_airflow" && x.case_name === "NZXT H5 Flow RGB (2024)"));
   });
 
-  // RGB: a showcase case (large glass, ARGB fans) that grows with the budget; no preference: the cheapest
-  // case that cools well.
-  it("picks RGB showcase cases by budget, and the cheapest well-cooling case otherwise", () => {
-    const cases = (budget: number, style_pref: "rgb" | "none") =>
+  // Showcase: a glass front and side, growing with the budget. RGB (lighting) and no preference: the
+  // cheapest case that cools well among those that match.
+  it("picks showcase cases by budget, and the cheapest well-cooling case otherwise", () => {
+    const cases = (budget: number, style_pref: "showcase" | "rgb" | "none") =>
       new Set(recommend({ mode: "new", purpose: "gaming", budget_max_usd: budget, resolution: "1440p", style_pref }, snapshot).map((r) => r.parts.find((p) => p.component === "case")?.part_id));
-    assert.deepEqual(cases(2500, "rgb"), new Set(["montech-xr"]));
-    assert.deepEqual(cases(3200, "rgb"), new Set(["montech-king-95-pro"]));
-    assert.ok(cases(5000, "rgb").has("antec-c8-argb"));
+    assert.deepEqual(cases(2500, "showcase"), new Set(["montech-xr"]));
+    assert.deepEqual(cases(3200, "showcase"), new Set(["montech-king-95-pro"]));
+    assert.ok(cases(5000, "showcase").has("antec-c8-argb"));
+    assert.deepEqual(cases(2500, "rgb"), new Set(["nzxt-h5-flow-rgb-2024"]), "lit fans, and cools well");
     assert.deepEqual(cases(2500, "none"), new Set(["nzxt-h5-flow-rgb-2024"]));
   });
 

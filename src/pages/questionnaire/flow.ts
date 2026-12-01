@@ -53,9 +53,9 @@ export const STEPS: Step[] = [
   {
     id: "style", kind: "choice", field: "style_pref", title: "Any style preference?", short: "Style",
     choices: [
-      { value: "rgb", label: "RGB", hint: "A showcase case with big glass panels and RGB fans." },
-      { value: "minimal", label: "Minimal" },
-      { value: "clean", label: "Clean" },
+      { value: "rgb", label: "RGB", hint: "Lit fans or lighting in the case." },
+      { value: "showcase", label: "Showcase", hint: "A glass front and side to show off the parts; a bigger case as the budget grows." },
+      { value: "minimal", label: "Minimal", hint: "A plain, understated case." },
       { value: "value", label: "Maximum price-to-performance" },
       { value: "none", label: "No preference" },
     ],
@@ -72,6 +72,7 @@ export const visibleSteps = (r: UserRequest) => STEPS.filter((s) => s.id !== "re
 export function clean(r: UserRequest): UserRequest {
   const out = { ...r };
   if (!isGaming(out)) delete out.resolution;
+  if ((out.style_pref as string) === "clean") out.style_pref = "minimal"; // merged into Minimal (2026-12-01)
   return out;
 }
 

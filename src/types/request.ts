@@ -9,7 +9,9 @@ export type Mode = "new" | "upgrade";
 export type Purpose = "gaming" | "gaming_streaming" | "general" | "productivity";
 export type Resolution = "1080p" | "1440p" | "4k";
 export type SizePref = "small" | "medium" | "large" | "none";
-export type StylePref = "rgb" | "minimal" | "clean" | "value" | "none";
+// rgb: lighting included (lit fans or strips); showcase: glass front and side; minimal: plain design
+// ("clean" was merged into it); value: maximum price-to-performance.
+export type StylePref = "rgb" | "showcase" | "minimal" | "value" | "none";
 
 // A part the user already owns. It may come from the lookup catalog, manual entry, or both.
 export interface CurrentPart<T> {

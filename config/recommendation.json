@@ -7,7 +7,7 @@
   "value_floor": 0.85,
   "case_airflow_max_c": 46,
   "style_case_budget_share": {
-    "rgb": 0.04
+    "showcase": 0.04
   },
   "stale_price_days": 14,
   "storage": {

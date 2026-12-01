@@ -5,7 +5,7 @@ A scripted walkthrough of an **upgrade** on the live site, <https://specrecs.git
 parts, the results (including what happens when the budget is too small), the per-game breakdown,
 saving, sharing, a new build, and a second purpose. About **12 minutes**; the optional parts add 3.
 
-Every number below was checked against the published catalog (version `285722258047`, prices checked
+Every number below was checked against the published catalog (version `ca902a7ca0bf`, prices checked
 **December 1, 2026**). If prices are refreshed (`npm run snapshot` after new rows in
 `prices_manual.csv`), re-run the walkthrough before presenting: totals and picks can change.
 

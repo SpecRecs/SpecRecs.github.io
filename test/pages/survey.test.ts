@@ -1,7 +1,7 @@
 // The survey's step rules: which steps show, and how far the clickable progress bar lets you jump.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { furthestReachable, visibleSteps } from "../../src/pages/questionnaire/flow.ts";
+import { clean, furthestReachable, visibleSteps } from "../../src/pages/questionnaire/flow.ts";
 import type { UserRequest } from "../../src/types/request.ts";
 
 const ids = (r: UserRequest) => visibleSteps(r).map((s) => s.id);
@@ -24,6 +24,12 @@ describe("survey progress bar", () => {
     // Without gaming there's no resolution step to answer.
     assert.equal(reach({ ...all, purpose: "general", resolution: undefined }), "review");
     assert.ok(!ids({ purpose: "general" }).includes("resolution"));
+  });
+
+  it("offers the five style choices, and reads an old \"clean\" answer as Minimal", () => {
+    const style = visibleSteps({}).find((s) => s.id === "style")!;
+    assert.deepEqual(style.kind === "choice" && style.choices.map((c) => c.value), ["rgb", "showcase", "minimal", "value", "none"]);
+    assert.equal(clean({ style_pref: "clean" as never }).style_pref, "minimal");
   });
 
   it("gives every step a short name for the bar", () => {

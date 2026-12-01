@@ -226,14 +226,14 @@ describe("recommend", () => {
       }
     });
 
-    it("gives an RGB build a bigger showcase case as the budget grows", () => {
-      // Two RGB cases: Lancool 216 ($109) and, tagged here, the North ($139). 4% of the budget is the allowance.
+    it("gives a showcase build a bigger showcase case as the budget grows", () => {
+      // Two showcase cases, tagged here: Lancool 216 ($109) and the North ($139). 4% of the budget is the allowance.
       const c = catalog();
-      c.cases.find((x) => x.id === "fractal-design-north")!.style_tags.push("rgb");
-      const caseAt = (budget: number) => recommend({ ...newBuild1080p, budget_max_usd: budget, style_pref: "rgb" }, c).map(caseOf);
+      for (const id of ["lian-li-lancool-216", "fractal-design-north"]) c.cases.find((x) => x.id === id)!.style_tags.push("showcase");
+      const caseAt = (budget: number) => recommend({ ...newBuild1080p, budget_max_usd: budget, style_pref: "showcase" }, c).map(caseOf);
       assert.deepEqual(new Set(caseAt(3000)), new Set(["lian-li-lancool-216"]), "$120 allowance: the $109 case");
       assert.deepEqual(new Set(caseAt(3600)), new Set(["fractal-design-north"]), "$144 allowance: the $139 case");
-      assert.deepEqual(new Set(caseAt(2000)), new Set(["lian-li-lancool-216"]), "nothing within $80: the cheapest RGB case");
+      assert.deepEqual(new Set(caseAt(2000)), new Set(["lian-li-lancool-216"]), "nothing within $80: the cheapest showcase case");
     });
 
     it("puts the style preference ahead of airflow", () => {

@@ -114,7 +114,7 @@ def architecture():
     s.text(1178, 428, "Versioned snapshot", size=21, weight=700, fill=INK)
     for i, t in enumerate(["public/data/catalog/", "+ manifest.json", "public/data/*.json"]):
         s.text(1178, 460 + 24 * i, t, size=16, fill=BODY, family=MONO)
-    s.text(1178, 548, "285722258047 · Dec 1, 2026", size=15, fill=MUTED)
+    s.text(1178, 548, "ca902a7ca0bf · Dec 1, 2026", size=15, fill=MUTED)
     s.text(1178, 574, "Deployed to GitHub Pages", size=15, fill=MUTED)
     s.text(1178, 596, "on every push to main", size=15, fill=MUTED)
 
@@ -149,7 +149,7 @@ def architecture():
     s.rect(60, 790, 1800, 56, fill=TINT[PURPLE][0], stroke=TINT[PURPLE][1], rx=14)
     s.badge(84, 805, "M0", PURPLE)
     s.text(146, 825, "Shared types, validators & fixtures (src/types/)", size=20, weight=700, fill=INK)
-    s.text(720, 825, "One contract imported by the pipeline, the engines and the UI. 216 automated tests.", size=18, fill=BODY)
+    s.text(720, 825, "One contract imported by the pipeline, the engines and the UI. 217 automated tests.", size=18, fill=BODY)
     s.rect(60, 858, 1800, 56, fill=TINT[AMBER][0], stroke=TINT[AMBER][1], rx=14)
     s.text(84, 893, "Tunable rules (config/*.json)", size=20, weight=700, fill=INK)
     s.text(720, 893, "Scoring weights · memory & storage tiers · CPU headroom · value floor · platforms · gates", size=18, fill=BODY)
@@ -218,7 +218,7 @@ def ownership():
     s.text(x + 18, y + 46, "Ground rules", size=22, weight=700, fill=INK)
     rules = ["Edit only your own directories", "Contract changes go through M0", "Tunable numbers live in config/",
              "No network calls from the engines", "~My PC's live TechPowerUp search is", "~the one open exception (plan §9)",
-             "npm test: 216 tests must pass"]
+             "npm test: 217 tests must pass"]
     for j, r in enumerate(rules):
         note = r.startswith("~")
         s.text(x + 18 + (14 if note else 0), y + 84 + 28 * j, ("" if note else "• ") + r.lstrip("~"), size=15 if note else 17, fill=MUTED if note else BODY)
@@ -250,7 +250,7 @@ def status():
          ["Best fit · best value · top performance + reasons", "Memory/storage tiers, CPU headroom, AM5 longevity"],
          ["PSU quality tiers · Micro Center bundles", "Memory warning wording for non-gaming builds"]),
         ("M5", "Snapshot & validation", built,
-         ["Versioned snapshot + manifest (285722258047)", "Gates: invalid data, count drops, price swings"],
+         ["Versioned snapshot + manifest (ca902a7ca0bf)", "Gates: invalid data, count drops, price swings"],
          ["Price confidence and a maximum price age"]),
         ("M6", "Frontend UI", built,
          ["7 pages incl. My PC, results, saved builds", "Per-game FPS, share links, light/dark, step bar"],
@@ -281,7 +281,7 @@ def status():
         w = 30 + 11 * len(d)
         s.pill(x, 956, w, 38, d, PANEL, "#94a3b8", INK, size=17)
         x += w + 16
-    s.pill(1600, 956, 236, 38, "✓ 216 tests passing", TINT[GREEN][0], GREEN, GREEN, size=17)
+    s.pill(1600, 956, 236, 38, "✓ 217 tests passing", TINT[GREEN][0], GREEN, GREEN, size=17)
     s.save("status")
 
 
