@@ -13,10 +13,10 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { modelKey } from "../../src/build/format.ts";
 import type { Catalog, GameFps, GameFpsChart } from "../../src/types/catalog.ts";
-import type { Cpu, GpuFamily } from "../../src/types/parts.ts";
+import type { Case, Cpu, GpuFamily } from "../../src/types/parts.ts";
 import { assertValid } from "../../src/types/validate.ts";
 import { gameFps as gameFpsCheck, validateCatalog } from "../../src/types/validators.ts";
-import { GN_RESOLUTIONS, gnCpuPerGame, gnGamingFps, gnGpuFps, gnGpuPerGame, readGnCsv, type GnGameChart, type GnGaming, type GnRow, type GpuFpsField } from "./gn.ts";
+import { GN_RESOLUTIONS, readGnCaseCsv, gnCpuPerGame, gnGamingFps, gnGpuFps, gnGpuPerGame, readGnCsv, type GnGameChart, type GnGaming, type GnRow, type GpuFpsField } from "./gn.ts";
 import { PASSMARK_CSV, readPassmarkCsv } from "./passmark.ts";
 import { normalizeIndex, readBlenderCpus, readGpuSheet, type BlenderScore, type GpuSheetRow } from "./sources.ts";
 
@@ -42,6 +42,11 @@ const GN_MIN_GAMES = 3; // fewest games before a CPU's or GPU's GN result is use
 // GN's games gets about an even split, and one in a single GN chart barely moves. With only one source,
 // that source is used (GN alone needs GN_MIN_GAMES).
 const GN_GPU_CSV = "data/gn_gpu_perf/gn_gpu_benchmarks.csv";
+// Case thermals: each case's `gn_labels` in cases.json name the configurations GN tested (e.g. "Fractal
+// Design North (Mesh)"); a case with several (mesh/glass panel, fan modes) gets the warmest, so its
+// rating holds whichever version is bought.
+const GN_CASE_CSV = "data/gn_case_perf/gn_case_benchmarks.csv";
+const GN_CASE_SOURCE = "GamersNexus case benchmark, Full Torture at 27 dBA noise-normalized (data/gn_case_perf)";
 export const SHEET_WEIGHT = 10;
 const GN_GPU_REFERENCE = "rtx-5090";
 const GN_GPU_BRIDGE = "rtx-4090"; // stands in for the 5090 on the charts that leave it out
@@ -59,6 +64,7 @@ const CPU_REFERENCE_PASSMARK = "AMD Ryzen 5 5600X";
 type CpuRow = Omit<Cpu, "perf" | "source"> & { gaming_fps: number | null; blender_name: string | null; passmark_name: string | null; source?: string };
 type GpuFamilyRow = Omit<GpuFamily, "perf" | "upscaler" | "source"> & { sheet: string | null; source?: string };
 type PartRow = { id: string; source?: string };
+type CaseRow = Omit<Case, "thermals" | "source"> & { gn_labels?: string[]; source?: string };
 
 export const PART_FILES = ["cpus", "gpu_families", "gpu_variants", "motherboards", "memory", "psus", "cases", "coolers", "storage"] as const;
 type PartFile = (typeof PART_FILES)[number];
@@ -69,6 +75,7 @@ export interface Inputs {
   bench: unknown;
   gnCsv: string;
   gnGpuCsv: string;
+  gnCaseCsv?: string; // without it, cases get thermals: null
   passmarkCsv: string;
   lookupNames?: { cpu: string[]; gpu: string[] }; // for the report's "selectable on My PC" check
 }
@@ -192,6 +199,19 @@ export function buildCandidates(inputs: Inputs): { catalog: Omit<Catalog, "price
   });
 
   const plain = <T>(file: PartFile) => (inputs.sheets[file] as PartRow[]).map((row) => ({ ...row, source: curated(row) }) as T);
+  const gnCases = inputs.gnCaseCsv ? readGnCaseCsv(inputs.gnCaseCsv) : new Map();
+  const cases: Case[] = (inputs.sheets.cases as CaseRow[]).map(({ gn_labels = [], ...row }) => {
+    const tested = gn_labels.map((label) => {
+      const t = gnCases.get(label);
+      if (inputs.gnCaseCsv && !t) throw new Error(`cases ${row.id}: no "${label}" in ${GN_CASE_CSV}`);
+      return t;
+    }).filter((t) => t !== undefined);
+    const warmest = tested.sort((a, b) => b.cpu_c + b.gpu_c - (a.cpu_c + a.gpu_c))[0];
+    const thermals = warmest
+      ? { cpu_c: warmest.cpu_c, gpu_c: warmest.gpu_c, rank: warmest.rank, of: warmest.of, source: `${GN_CASE_SOURCE}: "${warmest.label}"` }
+      : null;
+    return { ...row, thermals, source: curated(row) };
+  });
   const catalog: Omit<Catalog, "prices"> = {
     cpus,
     gpu_families,
@@ -199,7 +219,7 @@ export function buildCandidates(inputs: Inputs): { catalog: Omit<Catalog, "price
     motherboards: plain("motherboards"),
     memory: plain("memory"),
     psus: plain("psus"),
-    cases: plain("cases"),
+    cases,
     coolers: plain("coolers"),
     storage: plain("storage"),
   };
@@ -398,6 +418,7 @@ function main() {
     bench: JSON.parse(read(BENCH)),
     gnCsv: read(GN_CSV),
     gnGpuCsv: read(GN_GPU_CSV),
+    gnCaseCsv: read(GN_CASE_CSV),
     passmarkCsv: read(PASSMARK_CSV),
     lookupNames: { cpu: names("public/data/cpu.json"), gpu: names("public/data/gpu.json") },
   });
@@ -410,6 +431,7 @@ function main() {
   const gnGpuCount = (f: GpuFpsField) => report.gnGpu.rows.filter((r) => r.fps[f].gn !== null).length;
   console.log(`GPU FPS blended with GamersNexus (1080p / 1440p / 4K): ${FPS_FIELDS.map(gnGpuCount).join(" / ")} of ${report.counts.gpu_families} families; the rest from ${GPU_SHEET} alone`);
   console.log(`CPU gaming_fps from GamersNexus: ${report.gn.used.length} of ${report.counts.cpus} (${report.gn.games.length} games)`);
+  console.log(`Case thermals from GamersNexus: ${catalog.cases.filter((c) => c.thermals).length} of ${report.counts.cases}`);
   if (report.cpuWithoutGamingFps.length) console.log(`CPUs without gaming_fps: ${report.cpuWithoutGamingFps.join(", ")}`);
 }
 

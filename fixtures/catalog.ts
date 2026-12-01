@@ -131,7 +131,7 @@ const pcCase = (
   radiator_mm_supported: number[], style_tags: Case["style_tags"],
 ): Case => ({
   id, name, manufacturer, size_class, supported_mb_form_factors: boards, supported_psu_form_factors: psus,
-  max_gpu_length_mm, max_cooler_height_mm, radiator_mm_supported, style_tags, source: SOURCE,
+  max_gpu_length_mm, max_cooler_height_mm, radiator_mm_supported, style_tags, thermals: null, source: SOURCE,
 });
 
 export const cases: Case[] = [

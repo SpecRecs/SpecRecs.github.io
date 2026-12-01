@@ -6,6 +6,7 @@ Turns GN benchmark chart images into CSVs. macOS only: OCR uses the built-in Vis
 |---|---|---|
 | CPU | `data/cpu_game_perf/*.png` | `data/cpu_game_perf/gn_cpu_benchmarks.csv` |
 | GPU | `data/gn_gpu_perf/*.png` | `data/gn_gpu_perf/gn_gpu_benchmarks.csv` |
+| Case thermals | `data/gn_case_perf/*.png` | `data/gn_case_perf/gn_case_benchmarks.csv` (typed in, then checked: see below) |
 
 ```
 swiftc -O -o /tmp/gn_ocr pipeline/specs/gn_charts/ocr.swift
@@ -38,3 +39,17 @@ Checked against hand-read values:
   entered by hand (Baldur's Gate 3 4K ×4, Wukong 1440p and 4K, Cyberpunk 1440p). Dragon's Dogma 2
   1080p lists 97.7 below 97.5 in GN's own chart; the row is kept as printed.
 - Re-running the current extractor on the CPU images reproduces every committed CPU average.
+
+## Case thermal charts
+
+The case charts put two value labels on every row, and they overlap, so OCR can't read them. The values
+are typed into `data/gn_case_perf/transcription.csv` (chart order) and checked against the bars:
+
+```
+python3 -I pipeline/specs/gn_charts/extract_cases.py /tmp/gn_ocr data/gn_case_perf/transcription.csv \
+  data/gn_case_perf/gn_case_benchmarks.csv data/gn_case_perf/*.png
+```
+
+It fails if a value is more than 0.4 C from its bar (where a label hides a bar's end, the bar is only a
+lower bound) or a chart's blue values aren't in sorted order. Checked 2026-12-01: all 244 CPU and GPU
+values within 0.4 C; 98 of 122 VRM/DRAM values, the other 24 under hidden bar ends.

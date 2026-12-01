@@ -13,7 +13,7 @@
 // Remaining ties go to the cheaper build, then to the sorted part IDs, so results are deterministic.
 import type { PartCategory } from "../types/common.ts";
 import type { Reason, Recommendation, RecommendationCategory, RecommendedPart, Warning } from "../types/recommendation.ts";
-import type { Candidate, Context, Slot } from "./builds.ts";
+import { coolsWell, type Candidate, type Context, type Slot } from "./builds.ts";
 import { TERMS, type Term } from "./config.ts";
 import { gainPct, gamingEstimate, metric, perfEstimate, type System } from "./perf.ts";
 
@@ -181,6 +181,10 @@ export function toRecommendation(ctx: Context, s: Scored, categories: Recommenda
   if (Number.isFinite(ctx.budget)) reasons.push({ type: "budget_fit", total_cost_usd: c.cost_usd, budget_max_usd: ctx.budget });
   if (c.cpu?.price && upgradeable(ctx, c.cpu.part.socket)) {
     reasons.push({ type: "platform_upgradeable", socket: c.cpu.part.socket });
+  }
+  if (c.case?.price && coolsWell(c.case.part, ctx.config.case_airflow_max_c)) {
+    const t = c.case.part.thermals!;
+    reasons.push({ type: "case_airflow", case_name: c.case.part.name, rank: t.rank, of: t.of });
   }
   if (c.cpu?.price && c.cpu.part.bundled_cooler === true && !has("cooler") && (!upgrade || !current.cooler)) {
     reasons.push({ type: "bundled_cooler", cpu_name: c.cpu.part.name });

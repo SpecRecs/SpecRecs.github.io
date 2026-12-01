@@ -46,6 +46,8 @@ export type Reason =
   | { type: "preference_match"; preference: "size" | "style"; component: PartCategory; value: string }
   // The build uses the cooler that ships with its new CPU instead of buying one.
   | { type: "bundled_cooler"; cpu_name: string }
+  // The case is among the best-cooling in GamersNexus's tests (config.case_airflow_max_c).
+  | { type: "case_airflow"; case_name: string; rank: number; of: number }
   // The new CPU's socket will get new CPUs (config/platforms.json): it can be upgraded in place later.
   | { type: "platform_upgradeable"; socket: Socket };
 

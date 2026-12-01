@@ -52,6 +52,10 @@ export interface EngineConfig {
   // best (ranked) performance the budget allows, so a big budget gets a near-top build for less, not
   // the cheapest build in the catalog.
   value_floor: number;
+  // A case "cools well" when the mean of its GamersNexus CPU and GPU temperatures over room temperature
+  // (CaseThermals) is at most this; 46 is about the best third of the cases GN has tested. Builds use
+  // the cheapest such case that fits, and fall back to any case only when none does.
+  case_airflow_max_c: number;
   // Prices older than this, relative to the newest price in the catalog, get a price_stale warning.
   stale_price_days: number;
   // Storage for new builds: at least min_gb, raised to the largest tier whose cheapest drive costs at
@@ -84,6 +88,7 @@ assertValid(
     imbalance_ratio: num({ min: 1 }),
     cpu_headroom: num({ min: 1 }),
     value_floor: num({ min: 0, max: 1 }),
+    case_airflow_max_c: num({ min: 0 }),
     stale_price_days: num({ min: 0 }),
     storage: obj<EngineConfig["storage"]>({ min_gb: num({ min: 0 }), tiers }),
     memory: obj<EngineConfig["memory"]>({

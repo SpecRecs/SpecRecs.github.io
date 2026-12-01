@@ -57,6 +57,7 @@ describe("buildCandidates", () => {
     bench: JSON.parse(read("public/data/bench.json")),
     gnCsv: read("data/cpu_game_perf/gn_cpu_benchmarks.csv"),
     gnGpuCsv: read("data/gn_gpu_perf/gn_gpu_benchmarks.csv"),
+    gnCaseCsv: read("data/gn_case_perf/gn_case_benchmarks.csv"),
     passmarkCsv: read("data/cpu_single/passmark_single_thread.csv"),
   };
 

@@ -194,7 +194,18 @@ function storageCaps(ctx: Context): number[] {
 const capsBelow = (rule: MemoryRule, top: number) =>
   [Infinity, ...[...new Set([...rule.tiers.map((t) => t.gb), rule.min_gb])].filter((gb) => gb < top).sort((a, b) => b - a)];
 
-function solve(ctx: Context, p: Primary, styleOnly: boolean, memoryCap = Infinity, storageCap = Infinity): Candidate | null {
+// A case cools well when GamersNexus's CPU and GPU temperatures for it average at most
+// config.case_airflow_max_c. Cases GN hasn't tested don't count.
+export const coolsWell = (c: Case, maxC: number) => !!c.thermals && (c.thermals.cpu_c + c.thermals.gpu_c) / 2 <= maxC;
+
+// Case filters to try, in order: the style preference and good airflow first, then each alone, then
+// any case. The first that gives a build for the CPU × GPU pair wins.
+const CASE_FILTERS = [
+  { style: true, airflow: true }, { style: true, airflow: false }, { style: false, airflow: true }, { style: false, airflow: false },
+] as const;
+type CaseFilter = (typeof CASE_FILTERS)[number];
+
+function solve(ctx: Context, p: Primary, filter: CaseFilter, memoryCap = Infinity, storageCap = Infinity): Candidate | null {
   const { request, catalog } = ctx;
   const cpu = p.cpu?.part;
   const gpu = p.gpu?.part;
@@ -204,8 +215,10 @@ function solve(ctx: Context, p: Primary, styleOnly: boolean, memoryCap = Infinit
   const boards = memo(ctx, "opts:board", () => options(ctx, "motherboard", catalog.motherboards, (b) => size !== "small" || b.form_factor === "Mini-ITX"));
   const kits = memo(ctx, `opts:memory:${memoryCap}`, () =>
     options(ctx, "memory", catalog.memory, (m) => m.capacity_gb >= Math.min(ctx.memory.get(m.memory_type)!.gb, memoryCap)));
-  const cases = memo(ctx, `opts:case:${styleOnly}`, () =>
-    options(ctx, "case", catalog.cases, (c) => (!size || c.size_class === size) && (!styleOnly || c.style_tags.includes(style!))));
+  const maxC = ctx.config.case_airflow_max_c;
+  const cases = memo(ctx, `opts:case:${filter.style}:${filter.airflow}`, () =>
+    options(ctx, "case", catalog.cases, (c) =>
+      (!size || c.size_class === size) && (!filter.style || c.style_tags.includes(style!)) && (!filter.airflow || coolsWell(c, maxC))));
   const coolers = memo(ctx, "opts:cooler", () => options(ctx, "cooler", catalog.coolers));
   const psus = memo(ctx, "opts:psu", () => options(ctx, "psu", catalog.psus));
   const drives = memo(ctx, `opts:storage:${storageCap}`, () =>
@@ -286,7 +299,9 @@ export function candidates(ctx: Context): Candidate[] {
         if (cost(cpu) + cost(gpu) > ctx.budget) continue;
         const primary = { cpu, gpu, gpuFamily: family };
         const style = ctx.request.style_pref;
-        const c = (style && style !== "none" && solve(ctx, primary, true, cap, storageCap)) || solve(ctx, primary, false, cap, storageCap);
+        const filters = style && style !== "none" ? CASE_FILTERS : CASE_FILTERS.filter((f) => !f.style);
+        let c: Candidate | null = null;
+        for (const f of filters) if ((c = solve(ctx, primary, f, cap, storageCap))) break;
         if (c && !out.has(c.key)) out.set(c.key, c);
       }
     }

@@ -44,6 +44,8 @@ export function explain(reason: Reason): string {
       return `The ${PART[reason.component]} matches your ${reason.preference} preference (${reason.value}).`;
     case "platform_upgradeable":
       return `${platformName(reason.socket)} will get new CPUs, so you can upgrade the CPU later without a new motherboard or memory.`;
+    case "case_airflow":
+      return `The ${reason.case_name} keeps parts cool: #${reason.rank} of ${reason.of} cases in GamersNexus's thermal tests at the same noise level.`;
     case "bundled_cooler":
       return `Uses the cooler that comes in the box with the ${reason.cpu_name}, so there's no cooler to buy.`;
   }

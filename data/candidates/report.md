@@ -198,6 +198,8 @@ Null fields the compatibility engine will report as unknown (perf gaps are liste
 - `rtx-5090--asus-rog-astral-oc`: slot_width
 - `rtx-5090--asus-rog-astral-white-oc`: slot_width
 - `rx-9070--xfx-quicksilver-oc`: length_mm, slot_width, power_connectors
+- `cooler-master-td500-mesh-v2`: thermals
+- `cooler-master-nr200p-v2`: thermals
 - `thermalright-peerless-assassin-120-se`: rated_tdp_w
 - `noctua-nh-d15-g2`: rated_tdp_w
 - `arctic-liquid-freezer-iii-240`: rated_tdp_w

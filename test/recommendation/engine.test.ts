@@ -192,6 +192,47 @@ describe("recommend", () => {
     });
   });
 
+  describe("case airflow (GamersNexus thermals)", () => {
+    // Fixture prices: Corsair 4000D Airflow $94 (cheapest ATX case), Lian Li Lancool 216 $109.
+    const withThermals = (): Catalog => {
+      const c = catalog();
+      const set = (id: string, cpu_c: number, gpu_c: number, rank: number) =>
+        (c.cases.find((x) => x.id === id)!.thermals = { cpu_c, gpu_c, rank, of: 61, source: "test" });
+      set("corsair-4000d-airflow", 52.9, 48.7, 51); // mean 50.8: doesn't cool well
+      set("lian-li-lancool-216", 44.2, 42.9, 8); // mean 43.55: cools well
+      return c;
+    };
+    const caseOf = (r: Recommendation) => partId(r, "case");
+
+    it("buys the cheapest case that cools well, not just the cheapest case, and says so", () => {
+      const plain = recommend({ ...newBuild1080p, budget_max_usd: 3000 }, catalog());
+      assert.ok(plain.every((r) => caseOf(r) === "corsair-4000d-airflow"), "without thermals: the cheapest case");
+      const recs = recommend({ ...newBuild1080p, budget_max_usd: 3000 }, withThermals());
+      for (const r of recs) {
+        assert.equal(caseOf(r), "lian-li-lancool-216");
+        const reason = r.reasons.find((x) => x.type === "case_airflow");
+        assert.deepEqual(reason, { type: "case_airflow", case_name: "Lian Li LANCOOL 216 RGB", rank: 8, of: 61 });
+        assert.equal(explain(reason!), "The Lian Li LANCOOL 216 RGB keeps parts cool: #8 of 61 cases in GamersNexus's thermal tests at the same noise level.");
+      }
+    });
+
+    it("falls back to any case when no good-airflow case fits", () => {
+      // Small builds: the only Mini-ITX case has no GN data.
+      const recs = recommend({ ...newBuild1080p, budget_max_usd: 3000, size_pref: "small" }, withThermals());
+      assert.ok(recs.length > 0);
+      for (const r of recs) {
+        assert.equal(caseOf(r), "cooler-master-nr200p");
+        assert.ok(!r.reasons.some((x) => x.type === "case_airflow"));
+      }
+    });
+
+    it("puts the style preference ahead of airflow", () => {
+      // "value" style: only the 4000D is tagged, so it's chosen despite its thermals.
+      const recs = recommend({ ...newBuild1080p, budget_max_usd: 3000, style_pref: "value" }, withThermals());
+      for (const r of recs) assert.equal(caseOf(r), "corsair-4000d-airflow");
+    });
+  });
+
   describe("CPU headroom and the best value floor (new builds)", () => {
     const withConfig = (patch: Partial<typeof DEFAULT_ENGINE_CONFIG>) => ({ ...DEFAULT_ENGINE_CONFIG, ...patch });
     const card = (recs: Recommendation[], category: string) => recs.find((r) => r.categories.includes(category as never))!;

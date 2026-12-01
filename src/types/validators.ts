@@ -8,7 +8,7 @@ import {
 import type { CompatibilityConfig } from "./compatibility.ts";
 import { RULE_IDS } from "./compatibility.ts";
 import type {
-  AioCooler, AirCooler, Case, Cooler, Cpu, CpuPerf, GpuFamily, GpuPerf, GpuVariant, Memory, Motherboard, Psu, Storage,
+  AioCooler, AirCooler, Case, CaseThermals, Cooler, Cpu, CpuPerf, GpuFamily, GpuPerf, GpuVariant, Memory, Motherboard, Psu, Storage,
 } from "./parts.ts";
 import type { GamingEstimate, PerfEstimate, Reason, Recommendation, RecommendedPart, Warning } from "./recommendation.ts";
 import type { CurrentPart, CurrentSystem, UserRequest } from "./request.ts";
@@ -112,6 +112,7 @@ export const pcCase = obj<Case>({
   max_cooler_height_mm: nullable(positive()),
   radiator_mm_supported: nullable(arr(positive())),
   style_tags: arr(oneOf(STYLE_TAGS)),
+  thermals: nullable(obj<CaseThermals>({ cpu_c: num({ min: 0 }), gpu_c: num({ min: 0 }), rank: count(), of: count(), source: str() })),
 });
 
 const coolerBase = { ...base, supported_sockets: arr(oneOf(SOCKETS), { nonEmpty: true }), rated_tdp_w: nullable(positive()) };
@@ -241,6 +242,7 @@ export const reason = tagged<Reason>("type", {
     type: literal("platform_change"), requires: arr(category(), { nonEmpty: true }), cost_usd: usd(),
   }),
   bundled_cooler: obj<Of<Reason, "bundled_cooler">>({ type: literal("bundled_cooler"), cpu_name: str() }),
+  case_airflow: obj<Of<Reason, "case_airflow">>({ type: literal("case_airflow"), case_name: str(), rank: count(), of: count() }),
   platform_upgradeable: obj<Of<Reason, "platform_upgradeable">>({ type: literal("platform_upgradeable"), socket: oneOf(SOCKETS) }),
   keep_part: obj<Of<Reason, "keep_part">>({ type: literal("keep_part"), component: category(), part_name: str(), becomes_limit: optional(bool()) }),
   budget_fit: obj<Of<Reason, "budget_fit">>({ type: literal("budget_fit"), total_cost_usd: usd(), budget_max_usd: positive() }),

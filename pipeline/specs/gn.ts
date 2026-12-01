@@ -40,6 +40,24 @@ export function readGnCsv(csv: string): GnRow[] {
   }));
 }
 
+// GN case thermal charts (data/gn_case_perf/gn_case_benchmarks.csv, checked against the bars by
+// gn_charts/extract_cases.py): degrees C over room temperature per tested case configuration, ranked
+// by the mean of the CPU (P-core) and GPU temperatures, coolest first.
+export interface GnCaseThermals { label: string; cpu_c: number; gpu_c: number; rank: number; of: number }
+export function readGnCaseCsv(csv: string): Map<string, GnCaseThermals> {
+  const [header, ...rows] = parseCsv(csv);
+  const at = (name: string) => {
+    const i = header.indexOf(name);
+    if (i < 0) throw new Error(`GamersNexus case CSV: no "${name}" column`);
+    return i;
+  };
+  const [label, cpu, gpu] = [at("case_label"), at("cpu_pcore"), at("gpu")];
+  const all = rows.filter((r) => r.length > 1).map((r) => ({ label: r[label].trim(), cpu_c: Number(r[cpu]), gpu_c: Number(r[gpu]) }));
+  const mean = (t: { cpu_c: number; gpu_c: number }) => (t.cpu_c + t.gpu_c) / 2;
+  const sorted = [...all].sort((a, b) => mean(a) - mean(b));
+  return new Map(sorted.map((t) => [t.label, { ...t, rank: sorted.findIndex((s) => mean(s) === mean(t)) + 1, of: all.length }]));
+}
+
 // ---- Labels ----
 
 // CPU rows that aren't a stock retail CPU: overclocking profiles, non-default memory, other systems.

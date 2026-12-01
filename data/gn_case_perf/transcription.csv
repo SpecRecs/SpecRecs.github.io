@@ -1,0 +1,184 @@
+chart,row,case_label,blue,red
+CPU Thermals,1,Cooler Master HAF II 500,43.0,39.4
+CPU Thermals,2,Fractal Design Meshify 3 Ambience Pro RGB,44.0,40.3
+CPU Thermals,3,Lian Li Lancool 216 (Standard Mode),44.2,40.4
+CPU Thermals,4,Lian Li Lancool 207,44.5,40.6
+CPU Thermals,5,"HAVN HS420 (VGPU) (Antec Fans, Config B1)",44.5,40.9
+CPU Thermals,6,Antec Flux Pro,44.7,40.9
+CPU Thermals,7,Lian Li Lancool 217 (GPU Mode),44.8,41.0
+CPU Thermals,8,Fractal Design Torrent Compact,44.8,41.0
+CPU Thermals,9,HAVN BF 360 Flow,44.9,41.1
+CPU Thermals,10,Lian Li Lancool 217 (CPU Mode),45.1,41.3
+CPU Thermals,11,Phanteks Eclipse G400A D-RGB,45.2,41.4
+CPU Thermals,12,"HAVN HS420 (VGPU) (Antec Fans, Config A1)",45.9,42.1
+CPU Thermals,13,NZXT H5 Flow RGB 2024,45.9,42.0
+CPU Thermals,14,Lian Li Lancool 217 INF,46.0,42.0
+CPU Thermals,15,Fractal Design Torrent,46.0,42.1
+CPU Thermals,16,Fractal Design North XL (Mesh Side),46.1,42.4
+CPU Thermals,17,Fractal Design Epoch RGB,46.2,42.3
+CPU Thermals,18,HYTE X50 Air (Antec Flux Fans),46.3,42.6
+CPU Thermals,19,HYTE X50 (Antec Flux Fans),46.4,42.5
+CPU Thermals,20,Fractal Design Epoch,46.7,42.8
+CPU Thermals,21,Lian Li O11D EVO XL (Std. Fans) (Side Intake),46.8,43.3
+CPU Thermals,22,Antec 900 (2026),47.1,43.2
+CPU Thermals,23,Corsair Frame 4000D RS ARGB,47.1,43.3
+CPU Thermals,24,Antec Flux,47.1,43.6
+CPU Thermals,25,Montech XR Wood,47.2,43.5
+CPU Thermals,26,Fractal Design North XL (Glass Side),47.2,43.6
+CPU Thermals,27,*Antec Nine Hundred (2006) [31 dBA],47.6,44.0
+CPU Thermals,28,Fractal Design North (Mesh),47.8,44.2
+CPU Thermals,29,Lian Li Lancool 215,48.0,44.2
+CPU Thermals,30,Lian Li O11D EVO (Mesh) (Std. Fans) (Front Intake),48.2,44.6
+CPU Thermals,31,Thermalright TR-A70 ARGB (3x Side Intake),48.3,44.7
+CPU Thermals,32,Cooler Master MasterFrame 500 Mesh,49.4,45.7
+CPU Thermals,33,Fractal Design North (Glass),49.8,46.2
+CPU Thermals,34,Lian Li O11D EVO (Glass) (Std. Fans) (Side Intake),49.8,46.3
+CPU Thermals,35,Phanteks Eclipse P400A Digital,49.8,46.0
+CPU Thermals,36,Montech King 95 Pro (Glass Front),50.1,46.5
+CPU Thermals,37,Fractal Design Pop 2 Vision,50.2,46.5
+CPU Thermals,38,Phanteks XT Pro Ultra,50.6,47.1
+CPU Thermals,39,Antec Performance 1 FT,51.5,47.9
+CPU Thermals,40,Corsair 6500D Airflow (Std. Fans) (Front Intake),51.6,47.9
+CPU Thermals,41,SilverStone FARA 514X,51.6,47.8
+CPU Thermals,42,Fractal Design Meshify 2 Compact,52.1,48.3
+CPU Thermals,43,Fractal Design Pop Air RGB,52.2,48.5
+CPU Thermals,44,Montech HS02 Pro,52.2,48.4
+CPU Thermals,45,Montech HS01 Pro,52.2,48.5
+CPU Thermals,46,HYTE Y70 (Std. Fans) (Side Intake),52.8,49.0
+CPU Thermals,47,Corsair 4000D Airflow,52.9,49.0
+CPU Thermals,48,Montech HS01 Pro (Inverted),53.1,49.0
+CPU Thermals,49,TRYX FLOVA F50 (Performance),53.1,49.1
+CPU Thermals,50,Corsair 6500D Airflow (2x P12 Max) (Side Intake),53.3,49.3
+CPU Thermals,51,Corsair 6500X (2x P12 Max) (Side Intake),53.6,49.6
+CPU Thermals,52,TRYX LUCA L70 (Top PSU) (Std. Fans) (Side Intake),53.9,49.9
+CPU Thermals,53,be quiet! Light Base 600 LX,53.9,50.0
+CPU Thermals,54,Antec C8 ARGB,54.1,50.2
+CPU Thermals,55,HYTE Y70 (Std. Fans) (Bottom Intake),54.5,50.5
+CPU Thermals,56,Corsair 6500X (Std. Fans) (Bottom Intake),54.6,50.6
+CPU Thermals,57,Montech XR,56.2,52.5
+CPU Thermals,58,HYTE Y60,56.5,52.6
+CPU Thermals,59,SilverStone FARA 515XR,56.7,52.9
+CPU Thermals,60,Montech King 65 Pro,57.6,53.7
+CPU Thermals,61,Fractal Design Meshify C,58.0,54.1
+GPU Thermals,1,Fractal Design Torrent,40.4,45.2
+GPU Thermals,2,Antec Flux Pro,40.7,47.1
+GPU Thermals,3,"HAVN HS420 (VGPU) (Antec Fans, Config B1)",40.8,45.7
+GPU Thermals,4,Lian Li Lancool 207,41.6,46.7
+GPU Thermals,5,Cooler Master HAF II 500,41.7,44.3
+GPU Thermals,6,Antec 900 (2026),41.8,45.3
+GPU Thermals,7,Lian Li Lancool 217 (GPU Mode),42.0,45.3
+GPU Thermals,8,Antec C8 ARGB,42.2,47.5
+GPU Thermals,9,HYTE X50 Air (Antec Flux Fans),42.3,46.4
+GPU Thermals,10,*Antec Nine Hundred (2006) [31 dBA],42.4,46.5
+GPU Thermals,11,HAVN BF 360 Flow,42.5,46.9
+GPU Thermals,12,Lian Li O11D EVO (Glass) (Std. Fans) (Side Intake),42.7,48.3
+GPU Thermals,13,Fractal Design Meshify 3 Ambience Pro RGB,42.8,45.6
+GPU Thermals,14,Montech HS01 Pro (Inverted),42.9,46.3
+GPU Thermals,15,Lian Li Lancool 216 (Standard Mode),42.9,47.7
+GPU Thermals,16,Montech HS01 Pro,43.2,47.6
+GPU Thermals,17,Montech HS02 Pro,43.3,47.1
+GPU Thermals,18,TRYX LUCA L70 (Top PSU) (Std. Fans) (Side Intake),43.4,50.3
+GPU Thermals,19,"HAVN HS420 (VGPU) (Antec Fans, Config A1)",43.5,48.6
+GPU Thermals,20,Corsair 6500X (Std. Fans) (Bottom Intake),43.7,49.9
+GPU Thermals,21,HYTE X50 (Antec Flux Fans),43.7,48.5
+GPU Thermals,22,Fractal Design North XL (Mesh Side),43.8,49.7
+GPU Thermals,23,Fractal Design Pop 2 Vision,44.0,49.1
+GPU Thermals,24,Lian Li Lancool 217 (CPU Mode),44.1,48.1
+GPU Thermals,25,Lian Li Lancool 217 INF,44.7,49.4
+GPU Thermals,26,Fractal Design Epoch RGB,44.9,49.0
+GPU Thermals,27,Fractal Design North XL (Glass Side),45.0,51.0
+GPU Thermals,28,HYTE Y70 (Std. Fans) (Bottom Intake),45.0,51.4
+GPU Thermals,29,Corsair 6500X (2x P12 Max) (Side Intake),45.1,51.9
+GPU Thermals,30,Corsair Frame 4000D RS ARGB,45.2,49.3
+GPU Thermals,31,Lian Li O11D EVO XL (Std. Fans) (Side Intake),45.3,52.3
+GPU Thermals,32,Phanteks Eclipse G400A D-RGB,45.4,50.4
+GPU Thermals,33,Corsair 6500D Airflow (2x P12 Max) (Side Intake),45.6,52.8
+GPU Thermals,34,NZXT H5 Flow RGB 2024,45.7,51.3
+GPU Thermals,35,Antec Flux,45.8,50.3
+GPU Thermals,36,Fractal Design North (Mesh),46.1,50.6
+GPU Thermals,37,Fractal Design Epoch,46.2,50.7
+GPU Thermals,38,Lian Li O11D EVO (Mesh) (Std. Fans) (Front Intake),46.4,54.0
+GPU Thermals,39,Thermalright TR-A70 ARGB (3x Side Intake),46.4,51.1
+GPU Thermals,40,Montech XR Wood,46.5,51.3
+GPU Thermals,41,Phanteks XT Pro Ultra,47.2,53.8
+GPU Thermals,42,Corsair 6500D Airflow (Std. Fans) (Front Intake),47.3,55.0
+GPU Thermals,43,Antec Performance 1 FT,47.5,53.6
+GPU Thermals,44,HYTE Y70 (Std. Fans) (Side Intake),47.7,54.9
+GPU Thermals,45,Montech King 95 Pro (Glass Front),47.7,55.6
+GPU Thermals,46,Cooler Master MasterFrame 500 Mesh,48.1,53.0
+GPU Thermals,47,Fractal Design North (Glass),48.3,53.9
+GPU Thermals,48,Phanteks Eclipse P400A Digital,48.7,54.3
+GPU Thermals,49,Corsair 4000D Airflow,48.7,54.8
+GPU Thermals,50,Lian Li Lancool 215,48.9,54.5
+GPU Thermals,51,SilverStone FARA 514X,50.1,57.9
+GPU Thermals,52,TRYX FLOVA F50 (Performance),50.8,57.1
+GPU Thermals,53,Fractal Design Pop Air RGB,50.8,59.4
+GPU Thermals,54,Fractal Design Torrent Compact,51.9,58.3
+GPU Thermals,55,Fractal Design Meshify 2 Compact,52.1,58.8
+GPU Thermals,56,HYTE Y60,53.1,62.9
+GPU Thermals,57,SilverStone FARA 515XR,53.9,62.1
+GPU Thermals,58,be quiet! Light Base 600 LX,54.1,62.5
+GPU Thermals,59,Fractal Design Meshify C,57.0,64.9
+GPU Thermals,60,Montech King 65 Pro,57.2,66.5
+GPU Thermals,61,Montech XR,59.6,69.2
+VRM_DRAM Thermals,1,Cooler Master HAF II 500,25.0,20.2
+VRM_DRAM Thermals,2,Lian Li Lancool 217 (GPU Mode),25.5,18.1
+VRM_DRAM Thermals,3,Lian Li Lancool 217 (CPU Mode),25.7,20.0
+VRM_DRAM Thermals,4,HAVN BF 360 Flow,25.9,18.1
+VRM_DRAM Thermals,5,Antec Flux Pro,26.8,21.8
+VRM_DRAM Thermals,6,Fractal Design Meshify 3 Ambience Pro RGB,26.9,19.5
+VRM_DRAM Thermals,7,Lian Li Lancool 207,27.0,21.2
+VRM_DRAM Thermals,8,Phanteks Eclipse G400A D-RGB,27.9,22.2
+VRM_DRAM Thermals,9,HYTE X50 Air (Antec Flux Fans),28.1,21.7
+VRM_DRAM Thermals,10,Antec 900 (2026),28.1,20.2
+VRM_DRAM Thermals,11,Lian Li Lancool 216 (Standard Mode),28.2,23.4
+VRM_DRAM Thermals,12,"HAVN HS420 (VGPU) (Antec Fans, Config B1)",28.3,16.2
+VRM_DRAM Thermals,13,Fractal Design North XL (Mesh Side),28.4,23.4
+VRM_DRAM Thermals,14,Fractal Design Epoch RGB,28.9,22.1
+VRM_DRAM Thermals,15,Lian Li Lancool 217 INF,29.0,23.2
+VRM_DRAM Thermals,16,Fractal Design Torrent,29.1,21.3
+VRM_DRAM Thermals,17,*Antec Nine Hundred (2006) [31 dBA],29.1,23.1
+VRM_DRAM Thermals,18,"HAVN HS420 (VGPU) (Antec Fans, Config A1)",29.3,18.8
+VRM_DRAM Thermals,19,Antec Flux,29.5,25.0
+VRM_DRAM Thermals,20,Fractal Design Torrent Compact,29.5,23.9
+VRM_DRAM Thermals,21,HYTE X50 (Antec Flux Fans),29.6,22.6
+VRM_DRAM Thermals,22,Fractal Design North XL (Glass Side),29.8,24.9
+VRM_DRAM Thermals,23,Fractal Design Epoch,29.9,23.4
+VRM_DRAM Thermals,24,Lian Li O11D EVO XL (Std. Fans) (Side Intake),30.0,25.3
+VRM_DRAM Thermals,25,Corsair Frame 4000D RS ARGB,30.2,24.1
+VRM_DRAM Thermals,26,Montech King 95 Pro (Glass Front),30.7,20.9
+VRM_DRAM Thermals,27,Fractal Design North (Mesh),31.0,24.1
+VRM_DRAM Thermals,28,Thermalright TR-A70 ARGB (3x Side Intake),31.0,23.9
+VRM_DRAM Thermals,29,Fractal Design Pop 2 Vision,31.2,21.5
+VRM_DRAM Thermals,30,NZXT H5 Flow RGB 2024,31.2,24.5
+VRM_DRAM Thermals,31,TRYX FLOVA F50 (Performance),31.3,28.2
+VRM_DRAM Thermals,32,Cooler Master MasterFrame 500 Mesh,31.7,25.1
+VRM_DRAM Thermals,33,Lian Li O11D EVO (Glass) (Std. Fans) (Side Intake),31.8,22.1
+VRM_DRAM Thermals,34,Lian Li Lancool 215,32.2,24.6
+VRM_DRAM Thermals,35,Montech HS01 Pro,32.4,23.6
+VRM_DRAM Thermals,36,Antec Performance 1 FT,32.4,25.5
+VRM_DRAM Thermals,37,Montech HS02 Pro,32.5,24.8
+VRM_DRAM Thermals,38,Montech HS01 Pro (Inverted),32.6,24.7
+VRM_DRAM Thermals,39,Phanteks XT Pro Ultra,32.6,26.8
+VRM_DRAM Thermals,40,Phanteks Eclipse P400A Digital,32.7,26.7
+VRM_DRAM Thermals,41,Antec C8 ARGB,32.7,24.1
+VRM_DRAM Thermals,42,Montech XR Wood,32.7,24.9
+VRM_DRAM Thermals,43,Lian Li O11D EVO (Mesh) (Std. Fans) (Front Intake),32.8,23.8
+VRM_DRAM Thermals,44,Corsair 6500X (Std. Fans) (Bottom Intake),33.3,27.5
+VRM_DRAM Thermals,45,TRYX LUCA L70 (Top PSU) (Std. Fans) (Side Intake),33.4,27.3
+VRM_DRAM Thermals,46,Fractal Design North (Glass),33.6,25.9
+VRM_DRAM Thermals,47,SilverStone FARA 514X,33.7,28.4
+VRM_DRAM Thermals,48,Corsair 6500D Airflow (Std. Fans) (Front Intake),34.0,27.1
+VRM_DRAM Thermals,49,Corsair 6500X (2x P12 Max) (Side Intake),34.5,28.4
+VRM_DRAM Thermals,50,Fractal Design Meshify 2 Compact,34.7,27.5
+VRM_DRAM Thermals,51,Corsair 6500D Airflow (2x P12 Max) (Side Intake),34.8,28.7
+VRM_DRAM Thermals,52,HYTE Y70 (Std. Fans) (Bottom Intake),35.2,26.6
+VRM_DRAM Thermals,53,Corsair 4000D Airflow,35.4,29.5
+VRM_DRAM Thermals,54,be quiet! Light Base 600 LX,35.4,26.9
+VRM_DRAM Thermals,55,HYTE Y70 (Std. Fans) (Side Intake),35.9,29.6
+VRM_DRAM Thermals,56,Montech King 65 Pro,36.2,26.0
+VRM_DRAM Thermals,57,Fractal Design Pop Air RGB,36.3,30.9
+VRM_DRAM Thermals,58,HYTE Y60,37.2,29.4
+VRM_DRAM Thermals,59,Montech XR,37.5,27.2
+VRM_DRAM Thermals,60,Fractal Design Meshify C,38.5,32.9
+VRM_DRAM Thermals,61,SilverStone FARA 515XR,38.9,31.9

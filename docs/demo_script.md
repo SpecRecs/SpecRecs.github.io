@@ -5,7 +5,7 @@ A scripted walkthrough of an **upgrade** on the live site, <https://specrecs.git
 parts, the results (including what happens when the budget is too small), the per-game breakdown,
 saving, sharing, a new build, and a second purpose. About **12 minutes**; the optional parts add 3.
 
-Every number below was checked against the published catalog (version `d57e86bb35b9`, prices checked
+Every number below was checked against the published catalog (version `52804bec39ae`, prices checked
 **December 1, 2026**). If prices are refreshed (`npm run snapshot` after new rows in
 `prices_manual.csv`), re-run the walkthrough before presenting: totals and picks can change.
 
@@ -217,7 +217,7 @@ in limited-time discounts" (the case).
 3. **The CPUs fit the graphics cards.** Both are X3D gaming CPUs with plenty of headroom (the 7800X3D can
    drive about 205 FPS, well above the card's 148). The site leaves room for CPU-heavy games and a future
    graphics card upgrade.
-4. **Today's savings vs. tomorrow's upgrade.** Card 1's last reason: "AM5 will get new CPUs, so you can
+4. **Today's savings vs. tomorrow's upgrade.** One of card 1's reasons: "AM5 will get new CPUs, so you can
    upgrade the CPU later without a new motherboard or memory." Card 2's note: "No new CPUs are planned for
    AM4, so a future CPU upgrade would also need a new motherboard and memory." Part of the price gap is
    memory: DDR5 costs $553.09 here, DDR4 $279.99. **Say:** the site doesn't hide the trade-off; it shows
@@ -247,7 +247,7 @@ Click **Edit answers**. On the step bar:
   newer socket, so card 2 adds a new board and DDR5 memory. Its second reason says so: "The new CPU also
   needs a new motherboard and memory, so the full upgrade costs $672.98." The site shows the full cost,
   not the CPU's sticker price.
-- **What the extra money buys long-term.** Card 2's last reason: "AM5 will get new CPUs, so you can upgrade
+- **What the extra money buys long-term.** Card 2's reasons include: "AM5 will get new CPUs, so you can upgrade
   the CPU later without a new motherboard or memory." Card 1 has the matching note: "No new CPUs are planned
   for AM4, so a future CPU upgrade would also need a new motherboard and memory." **Say:** the cheap card is
   the better deal today, the pricier one is the better base for the next upgrade, and the site tells you

@@ -104,6 +104,17 @@ export interface Psu extends PartBase {
   connectors: ConnectorCounts | null;
 }
 
+// GamersNexus case thermals: temperatures over room temperature (21 C) under a full CPU + GPU load, with
+// every case's fans set to the same noise level (27 dBA). Lower is better.
+export interface CaseThermals {
+  cpu_c: number; // CPU (average P-core)
+  gpu_c: number;
+  // Rank by the mean of cpu_c and gpu_c among the `of` configurations GN tested (1 = coolest).
+  rank: number;
+  of: number;
+  source: string;
+}
+
 export interface Case extends PartBase {
   size_class: SizeClass;
   supported_mb_form_factors: BoardFormFactor[];
@@ -113,6 +124,7 @@ export interface Case extends PartBase {
   // Radiator sizes the case mounts, e.g. [240, 280, 360]. [] means none.
   radiator_mm_supported: number[] | null;
   style_tags: StyleTag[];
+  thermals: CaseThermals | null; // null: not in GamersNexus's charts
 }
 
 interface CoolerBase extends PartBase {

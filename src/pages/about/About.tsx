@@ -43,8 +43,9 @@ export function About() {
             <strong>We try every CPU and graphics card pairing</strong> in our catalog of current parts. For each,
             we add the cheapest motherboard, memory, storage, power supply, case and cooler that fit together:
             matching socket and memory type, enough slots, a case the card and cooler fit in, and a power
-            supply with the wattage and connectors the card needs. Anything we can't confirm is flagged, never
-            assumed.
+            supply with the wattage and connectors the card needs. For the case, we pick the cheapest one that
+            cooled well in GamersNexus's thermal tests, when one fits. Anything we can't confirm is flagged,
+            never assumed.
           </li>
           <li>
             <strong>We size memory and storage to your budget.</strong> Larger amounts come in once they cost a
@@ -78,6 +79,7 @@ export function About() {
         <ul className="sources">
           <li><strong>Prices:</strong> US retailers, gathered through <a href="https://pangoly.com/" target="_blank" rel="noopener">Pangoly</a>'s price comparison and checked by hand. Only in-stock offers are used.</li>
           <li><strong>Graphics card frame rates:</strong> our own gaming score sheet, blended with <a href="https://gamersnexus.net/" target="_blank" rel="noopener">GamersNexus</a> GPU benchmarks, which also supply the per-game figures.</li>
+          <li><strong>Case cooling:</strong> <a href="https://gamersnexus.net/" target="_blank" rel="noopener">GamersNexus</a> case thermal benchmarks.</li>
           <li><strong>CPU gaming limits:</strong> <a href="https://gamersnexus.net/" target="_blank" rel="noopener">GamersNexus</a> CPU benchmarks.</li>
           <li><strong>CPU single-thread scores:</strong> <a href="https://www.cpubenchmark.net/single-thread/" target="_blank" rel="noopener">PassMark</a>.</li>
           <li><strong>CPU multi-thread scores:</strong> <a href="https://opendata.blender.org/" target="_blank" rel="noopener">Blender Open Data</a> (public domain).</li>
