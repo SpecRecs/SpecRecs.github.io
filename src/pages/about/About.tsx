@@ -21,7 +21,7 @@ export function About() {
             <span className="avatar" aria-hidden="true">AM</span>
             <div>
               <strong>Alex McDonald</strong><span>M.S. Computer Science</span>
-              <a href="https://www.linkedin.com/in/alex-mcdonald-cs/" target="_blank" rel="noopener">LinkedIn ↗</a>
+              <a href="https://alex-mines.github.io/" target="_blank" rel="noopener">Personal site ↗</a>
             </div>
           </li>
         </ul>
