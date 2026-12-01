@@ -45,8 +45,11 @@ export const SOURCES: Manifest["sources"] = [
 
 // --- prices_manual.csv --------------------------------------------------------------------------
 
-// Columns are found by header; extra columns (in_stock, note) are for people and are dropped.
-export function readPricesCsv(csv: string): Price[] {
+// Columns are found by header; extra columns (note) are for people and are dropped. Only offers marked
+// in_stock "yes" are published, so the engine only recommends a part at a price it can be bought for;
+// "no" rows stay in the sheet as a record and are listed in the report. A part can have several rows
+// (e.g. an out-of-stock list price and a dearer in-stock offer); the engine uses the cheapest published.
+export function readPricesCsv(csv: string): { prices: Price[]; outOfStock: Price[] } {
   const [header = [], ...rows] = parseCsv(csv);
   const col = (name: string) => {
     const i = header.indexOf(name);
@@ -55,17 +58,24 @@ export function readPricesCsv(csv: string): Price[] {
   };
   const c = {
     id: col("product_id"), price: col("price_usd"), retailer: col("retailer"), condition: col("condition"),
-    checked: col("last_checked"), url: col("url"), source: col("source"),
+    checked: col("last_checked"), url: col("url"), stock: col("in_stock"), source: col("source"),
   };
-  return rows.filter((r) => r.some((f) => f.trim() !== "")).map((r) => ({
-    product_id: r[c.id].trim(),
-    price_usd: Number(r[c.price]),
-    retailer: r[c.retailer].trim(),
-    condition: r[c.condition].trim() as Price["condition"],
-    last_checked: r[c.checked].trim(),
-    url: r[c.url].trim() || null,
-    source: r[c.source].trim(),
-  }));
+  const prices: Price[] = [], outOfStock: Price[] = [];
+  for (const r of rows.filter((r) => r.some((f) => f.trim() !== ""))) {
+    const price: Price = {
+      product_id: r[c.id].trim(),
+      price_usd: Number(r[c.price]),
+      retailer: r[c.retailer].trim(),
+      condition: r[c.condition].trim() as Price["condition"],
+      last_checked: r[c.checked].trim(),
+      url: r[c.url].trim() || null,
+      source: r[c.source].trim(),
+    };
+    const stock = r[c.stock].trim();
+    if (stock !== "yes" && stock !== "no") throw new Error(`${PRICES_CSV}: ${price.product_id}: in_stock must be yes or no, not "${stock}"`);
+    (stock === "yes" ? prices : outOfStock).push(price);
+  }
+  return { prices, outOfStock };
 }
 
 // --- build and gate -----------------------------------------------------------------------------
@@ -73,6 +83,7 @@ export function readPricesCsv(csv: string): Price[] {
 export interface Inputs {
   parts: Omit<Catalog, "prices">;
   prices: Price[];
+  outOfStock?: Price[]; // offers left out because in_stock is "no"; listed in the report only
   previous: Snapshot | null; // the published snapshot, if any
   builtAt: string; // ISO date
   gate?: GateConfig;
@@ -87,7 +98,8 @@ export interface Report {
   forced: string[]; // gate problems overridden by --force
   counts: Record<CatalogFile, number>;
   previousCounts: Record<CatalogFile, number> | null;
-  unpriced: string[]; // purchasable parts with no price (the engine never recommends them)
+  unpriced: string[]; // purchasable parts with no in-stock price (the engine never recommends them)
+  outOfStock: Price[];
   moves: PriceMove[]; // cheapest-price changes since the published snapshot, largest first
   version: string;
 }
@@ -104,7 +116,7 @@ const cheapest = (prices: Price[]) => {
 // One record per line, so diffs show which record changed.
 export const toJson = (rows: unknown[]) => `[\n${rows.map((r) => JSON.stringify(r)).join(",\n")}\n]\n`;
 
-export function buildSnapshot({ parts, prices, previous, builtAt, gate = DEFAULT_GATE, force = false }: Inputs): { snapshot: Snapshot | null; report: Report } {
+export function buildSnapshot({ parts, prices, outOfStock = [], previous, builtAt, gate = DEFAULT_GATE, force = false }: Inputs): { snapshot: Snapshot | null; report: Report } {
   const catalog: Catalog = { ...parts, prices };
   const counts = Object.fromEntries(CATALOG_FILES.map((f) => [f, catalog[f]?.length ?? 0])) as Record<CatalogFile, number>;
   const hard: string[] = []; // never overridable
@@ -148,7 +160,7 @@ export function buildSnapshot({ parts, prices, previous, builtAt, gate = DEFAULT
   const version = createHash("sha256").update(CATALOG_FILES.map((f) => toJson(catalog[f] ?? [])).join("")).digest("hex").slice(0, 12);
   const ok = hard.length === 0 && (soft.length === 0 || force);
   const report: Report = {
-    ok, problems: ok ? [] : [...hard, ...soft], forced: ok && force ? soft : [], counts, previousCounts: prevCounts, unpriced, moves, version,
+    ok, problems: ok ? [] : [...hard, ...soft], forced: ok && force ? soft : [], counts, previousCounts: prevCounts, unpriced, outOfStock, moves, version,
   };
   if (!ok) return { snapshot: null, report };
   const manifest: Manifest = { version, built_at: builtAt, counts, sources: SOURCES };
@@ -174,11 +186,15 @@ export function reportMarkdown(r: Report, builtAt: string): string {
     "|---|---|---|",
     ...CATALOG_FILES.map((f) => `| ${f} | ${r.counts[f]} | ${r.previousCounts?.[f] ?? "—"} |`),
     "",
-    "## Purchasable parts without a price",
+    "## Purchasable parts without an in-stock price",
     "",
     "The engine never recommends these:",
     "",
     ...list(r.unpriced.map((id) => `\`${id}\``)),
+    "",
+    "## Out-of-stock offers (not published)",
+    "",
+    ...list(r.outOfStock.map((p) => `\`${p.product_id}\`: $${p.price_usd} at ${p.retailer}`)),
     "",
     "## Price changes since the previous snapshot",
     "",
@@ -203,7 +219,7 @@ function main() {
   const read = (p: string) => readFileSync(join(ROOT, p), "utf8");
   const parts = Object.fromEntries(PART_FILES.map((f) => [f, JSON.parse(read(`${CANDIDATES}/${f}.json`))])) as Omit<Catalog, "prices">;
   const out = join(ROOT, OUT);
-  const { snapshot, report } = buildSnapshot({ parts, prices: readPricesCsv(read(PRICES_CSV)), previous: readPublished(out), builtAt, force });
+  const { snapshot, report } = buildSnapshot({ parts, ...readPricesCsv(read(PRICES_CSV)), previous: readPublished(out), builtAt, force });
 
   mkdirSync(join(ROOT, dirname(REPORT)), { recursive: true });
   writeFileSync(join(ROOT, REPORT), reportMarkdown(report, builtAt));

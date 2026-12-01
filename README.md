@@ -28,7 +28,7 @@ npm test           # unit and scenario tests (node --test)
 | `src/build/` | "My PC" page: `sources.ts` (data sources and mappers), `search.ts` (search, no DOM), `main.ts` (UI) |
 | `public/data/` | Lookup datasets for the My PC page, served as `/data/*.json`. Rebuild with `npm run data` |
 | `public/data/catalog/`, `pipeline/snapshot/` | The published candidate snapshot (parts, prices, `manifest.json`) and its build: `npm run snapshot`, gated by `config/snapshot.json`; run report in `data/snapshot/report.md` |
-| `data/source/prices_manual.csv` | Hand-collected prices (2026-11-30), the snapshot's price input until M3 |
+| `data/source/prices_manual.csv` | Hand-collected prices (2026-11-30), the snapshot's price input until M3; only rows with `in_stock` = `yes` are published |
 | `scripts/build_data.mjs` | Downloads and cleans the datasets |
 | `data/source/candidates/` | Curated candidate sheets: the parts the engine may recommend. Edit these; see its README |
 | `pipeline/specs/`, `data/candidates/` | Candidate import (`npm run candidates`) and its output: validated candidate files plus `report.md` |

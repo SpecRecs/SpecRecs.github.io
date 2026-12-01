@@ -25,7 +25,7 @@ describe("buildSnapshot gate", () => {
   });
 
   it("refuses an empty price file", () => {
-    const { snapshot, report } = buildSnapshot({ ...base, prices: readPricesCsv("product_id,price_usd,retailer,condition,last_checked,url,source\n") });
+    const { snapshot, report } = buildSnapshot({ ...base, prices: readPricesCsv("product_id,price_usd,retailer,condition,last_checked,url,in_stock,source\n").prices });
     assert.equal(snapshot, null);
     assert.ok(report.problems.includes("prices is empty"));
   });
@@ -64,12 +64,20 @@ describe("buildSnapshot gate", () => {
 });
 
 describe("readPricesCsv", () => {
+  const header = "note,product_id,price_usd,retailer,condition,last_checked,url,in_stock,source\n";
   it("reads columns by name, drops extra columns, and maps an empty url to null", () => {
-    const csv = 'note,product_id,price_usd,retailer,condition,last_checked,url,source\n"a, b",ryzen-5-5600x,129.5,Amazon,new,2026-11-30,,manual\n';
-    assert.deepEqual(readPricesCsv(csv), [
+    const csv = `${header}"a, b",ryzen-5-5600x,129.5,Amazon,new,2026-11-30,,yes,manual\n`;
+    assert.deepEqual(readPricesCsv(csv).prices, [
       { product_id: "ryzen-5-5600x", price_usd: 129.5, retailer: "Amazon", condition: "new", last_checked: "2026-11-30", url: null, source: "manual" },
     ]);
   });
+  it("publishes only in-stock offers, so a part is priced at what it can be bought for", () => {
+    const csv = `${header},rtx-5070,549.99,Best Buy,new,2026-11-30,,no,manual\n,rtx-5070,899.99,Newegg,new,2026-11-30,,yes,manual\n`;
+    const { prices, outOfStock } = readPricesCsv(csv);
+    assert.deepEqual(prices.map((p) => p.price_usd), [899.99]);
+    assert.deepEqual(outOfStock.map((p) => p.price_usd), [549.99]);
+  });
+  it("fails when in_stock isn't yes or no", () => assert.throws(() => readPricesCsv(`${header},x,1,A,new,2026-11-30,,,manual\n`), /in_stock must be yes or no/));
   it("fails when a column is missing", () => assert.throws(() => readPricesCsv("product_id,price_usd\nx,1"), /retailer/));
 });
 
@@ -83,20 +91,21 @@ describe("published snapshot (public/data/catalog/)", () => {
 
   it("matches the current candidate sheets and prices (rerun npm run snapshot if this fails)", () => {
     const parts = Object.fromEntries(CATALOG_FILES.filter((f) => f !== "prices").map((f) => [f, JSON.parse(read(`data/candidates/${f}.json`))]));
-    const rebuilt = buildSnapshot({ parts: parts as Inputs["parts"], prices: readPricesCsv(read("data/source/prices_manual.csv")), previous: null, builtAt: "2026-11-30" });
+    const rebuilt = buildSnapshot({ parts: parts as Inputs["parts"], ...readPricesCsv(read("data/source/prices_manual.csv")), previous: null, builtAt: "2026-11-30" });
     assert.equal(rebuilt.snapshot?.manifest.version, snapshot.manifest.version);
   });
 
+  // Budgets reflect in-stock prices only (2026-11-30): the cheapest new build is about $1,800, $2,100 for Mini-ITX.
   it("gives recommendations for the demo walkthroughs", () => {
     const cur = (candidate_id: string) => ({ name: candidate_id, lookup_id: null, candidate_id, specs: {} });
     const upgrade = { cpu: cur("ryzen-5-5600x"), gpu: cur("rtx-3060-12gb"), motherboard: cur("msi-mag-b550-tomahawk"), memory: cur("corsair-vengeance-lpx-32gb-ddr4-3200-cl16"), psu: cur("corsair-rm750e") };
     const demos = {
-      "new 1440p": { mode: "new", purpose: "gaming", budget_max_usd: 1500, resolution: "1440p" },
+      "new 1440p": { mode: "new", purpose: "gaming", budget_max_usd: 2000, resolution: "1440p" },
       "new 4k": { mode: "new", purpose: "gaming", budget_max_usd: 2500, resolution: "4k" },
-      "new small": { mode: "new", purpose: "gaming", budget_max_usd: 1800, resolution: "1440p", size_pref: "small" },
-      "new general": { mode: "new", purpose: "general", budget_max_usd: 1200 },
+      "new small": { mode: "new", purpose: "gaming", budget_max_usd: 2400, resolution: "1440p", size_pref: "small" },
+      "new general": { mode: "new", purpose: "general", budget_max_usd: 1800 },
       "gpu upgrade": { mode: "upgrade", purpose: "gaming", budget_max_usd: 600, resolution: "1440p", current_system: upgrade },
-      "platform upgrade": { mode: "upgrade", purpose: "productivity", budget_max_usd: 900, current_system: upgrade },
+      "platform upgrade": { mode: "upgrade", purpose: "productivity", budget_max_usd: 1000, current_system: upgrade },
     } as const;
     for (const [label, request] of Object.entries(demos)) {
       const recs = recommend(structuredClone(request) as Parameters<typeof recommend>[0], snapshot);
