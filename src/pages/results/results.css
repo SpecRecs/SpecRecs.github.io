@@ -59,3 +59,22 @@ a.button {
   border: 1px solid var(--line); border-radius: 6px;
 }
 a.button:hover { color: var(--text); border-color: var(--muted); }
+
+/* Headline FPS that opens to the per-game breakdown. */
+.game-fps summary { cursor: pointer; list-style: none; }
+.game-fps summary::-webkit-details-marker { display: none; }
+.game-fps-hint {
+  display: inline-block; margin-left: 8px; font-size: 0.78rem; color: var(--accent);
+  border-bottom: 1px dashed currentColor;
+}
+.game-fps-hint::after { content: " ▾"; }
+.game-fps[open] .game-fps-hint::after { content: " ▴"; }
+.game-fps summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.game-fps table { width: 100%; border-collapse: collapse; margin: 8px 0 4px; font-size: 0.85rem; }
+.game-fps th, .game-fps td { text-align: left; padding: 5px 4px; border-top: 1px solid var(--line); vertical-align: top; }
+.game-fps thead th { border-top: none; color: var(--muted); font-weight: 400; font-size: 0.75rem; }
+.game-fps tbody th { font-weight: 600; }
+.game-fps .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.game-fps thead th:nth-child(2) { text-align: right; }
+.game-settings { display: block; color: var(--muted); font-size: 0.75rem; font-weight: 400; }
+.game-fps-note { margin: 4px 0 0; color: var(--muted); font-size: 0.75rem; }

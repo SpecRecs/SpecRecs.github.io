@@ -2,12 +2,14 @@ import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } 
 import { loadBuild } from "../../build/store.ts";
 import { date, pct, usd } from "../../explanations/index.ts";
 import { DEFAULT_ENGINE_CONFIG, explain, explainWarning, recommend } from "../../recommendation/index.ts";
-import type { Snapshot } from "../../types/catalog.ts";
+import type { GameFps, Snapshot } from "../../types/catalog.ts";
 import type { Recommendation } from "../../types/recommendation.ts";
-import type { UserRequest } from "../../types/request.ts";
-import { loadSnapshot } from "./catalog.ts";
+import type { Resolution, UserRequest } from "../../types/request.ts";
+import { loadGameFps, loadSnapshot } from "./catalog.ts";
 import { matchCurrent } from "./current.ts";
-import { CATEGORY_LABEL, COMPONENT_LABEL, RESOLUTION_LABEL, discounts, emptyMessage, isGaming, partNames, type Discount } from "./view.ts";
+import {
+  CATEGORY_LABEL, COMPONENT_LABEL, RESOLUTION_LABEL, discounts, emptyMessage, isGaming, partNames, perGameFps, systemParts, type Discount,
+} from "./view.ts";
 
 const MY_PC_PAGE = "build.html";
 
@@ -74,6 +76,17 @@ function Picks({ snapshot, request, title, heading, actions }: {
     [request, current, snapshot],
   );
   const nameOf = useMemo(() => partNames(snapshot), [snapshot]);
+  const [games, setGames] = useState<GameFps | null>(null);
+  useEffect(() => {
+    let live = true;
+    if (isGaming(request)) void loadGameFps().then((g) => live && setGames(g));
+    return () => { live = false; };
+  }, [request]);
+  const perGameOf = (r: Recommendation) => {
+    if (!games || !r.perf_estimate.gaming) return null;
+    const { cpu, gpu } = systemParts(r, snapshot, current?.system);
+    return perGameFps(games, cpu, gpu, r.perf_estimate.gaming.resolution);
+  };
   const saleOf = useMemo(() => discounts(snapshot.prices), [snapshot]);
   const checked = snapshot.prices.reduce((latest, p) => (p.last_checked > latest ? p.last_checked : latest), "");
 
@@ -89,7 +102,10 @@ function Picks({ snapshot, request, title, heading, actions }: {
         ? <p className="panel lead">{emptyMessage(request, DEFAULT_ENGINE_CONFIG)}</p>
         : (
           <div className="recs">
-            {recs.map((r) => <Card key={r.parts.map((p) => p.part_id).join("|")} rec={r} request={request} nameOf={nameOf} saleOf={saleOf} />)}
+            {recs.map((r) => (
+              <Card key={r.parts.map((p) => p.part_id).join("|")} rec={r} request={request} nameOf={nameOf} saleOf={saleOf}
+                perGame={perGameOf(r)} />
+            ))}
           </div>
         )}
 
@@ -117,8 +133,9 @@ function CurrentParts({ matched, unmatched }: { matched: string[]; unmatched: st
   );
 }
 
-function Card({ rec, request, nameOf, saleOf }: {
+function Card({ rec, request, nameOf, saleOf, perGame }: {
   rec: Recommendation; request: UserRequest; nameOf: (id: string) => string; saleOf: ReturnType<typeof discounts>;
+  perGame: ReturnType<typeof perGameFps> | null;
 }) {
   const gaming = rec.perf_estimate.gaming;
   const { single, multi } = rec.perf_estimate;
@@ -135,10 +152,7 @@ function Card({ rec, request, nameOf, saleOf }: {
       </p>
       {saved > 0 && <p className="rec-savings">Includes {usd(saved)} in limited-time discounts</p>}
       {isGaming(request) && gaming ? (
-        <p className="rec-perf">
-          About {gaming.fps} FPS at {RESOLUTION_LABEL[gaming.resolution]}
-          <span className="muted"> · limited by the {gaming.limited_by.toUpperCase()}</span>
-        </p>
+        <GamingFps fps={gaming.fps} resolution={gaming.resolution} limitedBy={gaming.limited_by} perGame={perGame ?? []} />
       ) : single !== null && multi !== null && (
         <p className="rec-perf">
           CPU single-thread {single}, multi-thread {multi}
@@ -171,6 +185,45 @@ function Card({ rec, request, nameOf, saleOf }: {
         </>
       )}
     </article>
+  );
+}
+
+// The headline FPS. When GamersNexus measured this build's GPU, it opens to the per-game numbers.
+function GamingFps({ fps, resolution, limitedBy, perGame }: {
+  fps: number; resolution: Resolution; limitedBy: "cpu" | "gpu"; perGame: ReturnType<typeof perGameFps>;
+}) {
+  const headline = (
+    <>
+      About {fps} FPS at {RESOLUTION_LABEL[resolution]}
+      <span className="muted"> · limited by the {limitedBy.toUpperCase()}</span>
+    </>
+  );
+  if (perGame.length === 0) return <p className="rec-perf">{headline}</p>;
+  const gpuOnly = perGame.some((g) => !g.cpuMeasured);
+  return (
+    <details className="rec-perf game-fps">
+      <summary>{headline}<span className="game-fps-hint">Per-game FPS</span></summary>
+      <table>
+        <caption className="sr-only">Estimated FPS per game at {RESOLUTION_LABEL[resolution]}</caption>
+        <thead>
+          <tr><th scope="col">Game</th><th scope="col">FPS</th><th scope="col">Limit</th></tr>
+        </thead>
+        <tbody>
+          {perGame.map((g) => (
+            <tr key={g.game}>
+              <th scope="row">{g.game}<span className="game-settings">{g.settings}</span></th>
+              <td className="num">{g.fps}</td>
+              <td>{g.limitedBy.toUpperCase()}{!g.cpuMeasured && <span aria-label=" (CPU not tested in this game)">*</span>}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="game-fps-note">
+        Measured by GamersNexus in each game: GPUs tested with a Ryzen 7 9800X3D, CPU limits at 1080p with an RTX 5090.
+        Each figure is the lower of the two. The headline also averages a wider set of games, so it can differ.
+        {gpuOnly && <> * GamersNexus didn't test this CPU in that game, so it shows the GPU result.</>}
+      </p>
+    </details>
   );
 }
 

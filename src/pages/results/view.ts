@@ -1,9 +1,9 @@
 // Labels and lookups for the results page. Display only: every number shown comes from recommend().
 import type { EngineConfig } from "../../recommendation/index.ts";
-import { CATALOG_FILES, type Catalog, type Price } from "../../types/catalog.ts";
+import { CATALOG_FILES, type Catalog, type GameFps, type Price } from "../../types/catalog.ts";
 import type { PartCategory } from "../../types/common.ts";
-import type { RecommendationCategory } from "../../types/recommendation.ts";
-import type { Resolution, UserRequest } from "../../types/request.ts";
+import type { Recommendation, RecommendationCategory } from "../../types/recommendation.ts";
+import type { CurrentSystem, Resolution, UserRequest } from "../../types/request.ts";
 import { usd } from "../../explanations/index.ts";
 
 export const CATEGORY_LABEL: Record<RecommendationCategory, string> = {
@@ -51,4 +51,46 @@ export function emptyMessage(request: UserRequest, config: EngineConfig): string
   return request.mode === "upgrade"
     ? `Nothing in our catalog beats your current system by at least ${config.min_gain_pct}% for ${budget}. Try a bigger budget, or check your current parts.`
     : `No complete build fits in ${budget}. Try a bigger budget.`;
+}
+
+// The CPU and GPU family a recommended build ends up with: the ones it buys, else the user's current ones
+// (upgrades). null when unknown.
+export function systemParts(rec: Recommendation, catalog: Catalog, current?: CurrentSystem): { cpu: string | null; gpu: string | null } {
+  const bought = (c: string) => rec.parts.find((p) => p.component === c)?.part_id;
+  const variant = bought("gpu");
+  const family = variant ? catalog.gpu_variants.find((v) => v.id === variant)?.family_id : undefined;
+  return {
+    cpu: bought("cpu") ?? current?.cpu?.candidate_id ?? null,
+    gpu: family ?? current?.gpu?.candidate_id ?? null,
+  };
+}
+
+export interface GameRow {
+  game: string;
+  settings: string; // the GPU chart's settings, without the resolution: "Ultra"
+  fps: number; // the lower of the GPU's FPS and, when measured, the CPU's FPS in that game
+  limitedBy: "cpu" | "gpu";
+  cpuMeasured: boolean; // false: GN has no CPU result for this game and CPU, so fps is the GPU result alone
+}
+
+// Per-game estimates for one CPU + GPU at a resolution, from GN's measured FPS. Games the GPU wasn't
+// tested in at that resolution are left out.
+export function perGameFps(data: GameFps, cpu: string | null, gpu: string | null, resolution: Resolution): GameRow[] {
+  if (!gpu) return [];
+  const rows: GameRow[] = [];
+  for (const g of data.games) {
+    const chart = g.gpu[resolution];
+    const gpuFps = chart?.fps.find((e) => e.id === gpu)?.fps;
+    if (!chart || gpuFps === undefined) continue;
+    const cpuFps = cpu ? g.cpu?.fps.find((e) => e.id === cpu)?.fps : undefined;
+    const cpuLimited = cpuFps !== undefined && cpuFps < gpuFps;
+    rows.push({
+      game: g.name,
+      settings: chart.settings.replace(/^[^/]*\//, "").replace(/ \| /g, ", "),
+      fps: Math.round(cpuLimited ? cpuFps : gpuFps),
+      limitedBy: cpuLimited ? "cpu" : "gpu",
+      cpuMeasured: cpuFps !== undefined,
+    });
+  }
+  return rows;
 }

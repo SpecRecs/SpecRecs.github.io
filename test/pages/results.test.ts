@@ -6,7 +6,11 @@ import { fixtureCatalog } from "../../fixtures/catalog.ts";
 import { upgrade5600x3060 } from "../../fixtures/requests.ts";
 import type { Build, Part } from "../../src/build/types.ts";
 import { matchCurrent } from "../../src/pages/results/current.ts";
-import { discounts, emptyMessage, partNames } from "../../src/pages/results/view.ts";
+import { discounts, emptyMessage, partNames, perGameFps, systemParts } from "../../src/pages/results/view.ts";
+import type { GameFps } from "../../src/types/catalog.ts";
+import { readFileSync } from "node:fs";
+import { validate } from "../../src/types/validate.ts";
+import { gameFps as gameFpsCheck } from "../../src/types/validators.ts";
 import { DEFAULT_ENGINE_CONFIG, explainWarning, recommend } from "../../src/recommendation/index.ts";
 import type { Warning } from "../../src/types/recommendation.ts";
 
@@ -120,5 +124,45 @@ describe("explainWarning", () => {
       "Costs $972, more than your preferred $900.",
       "The Intel Arc B580 Limited Edition price was last checked Oct 1, 2026, so it may have changed.",
     ]);
+  });
+});
+
+describe("per-game FPS", () => {
+  const data: GameFps = {
+    source: "test", gpu_test_system: "AMD Ryzen 7 9800X3D", cpu_test_system: "NVIDIA RTX 5090",
+    games: [
+      { name: "CPU-heavy", gpu: { "1440p": { settings: "1440p/Ultra", fps: [{ id: "rtx-5070", fps: 150 }] } }, cpu: { settings: "1080p/High", fps: [{ id: "ryzen-5-5600x", fps: 120.4 }] } },
+      { name: "GPU-heavy", gpu: { "1440p": { settings: "1440p/Ultra | NO FSR/DLSS", fps: [{ id: "rtx-5070", fps: 60.6 }] } }, cpu: { settings: "1080p/High", fps: [{ id: "ryzen-5-5600x", fps: 200 }] } },
+      { name: "No CPU chart", gpu: { "1440p": { settings: "1440p/High", fps: [{ id: "rtx-5070", fps: 90 }] } }, cpu: null },
+      { name: "4K only", gpu: { "4k": { settings: "4K/Ultra", fps: [{ id: "rtx-5070", fps: 40 }] } }, cpu: null },
+      { name: "Other GPU", gpu: { "1440p": { settings: "1440p/Ultra", fps: [{ id: "rtx-5090", fps: 300 }] } }, cpu: null },
+    ],
+  };
+
+  it("takes the lower of the GPU and CPU result per game, and skips games the GPU wasn't tested in", () => {
+    assert.deepEqual(perGameFps(data, "ryzen-5-5600x", "rtx-5070", "1440p"), [
+      { game: "CPU-heavy", settings: "Ultra", fps: 120, limitedBy: "cpu", cpuMeasured: true },
+      { game: "GPU-heavy", settings: "Ultra, NO FSR/DLSS", fps: 61, limitedBy: "gpu", cpuMeasured: true },
+      { game: "No CPU chart", settings: "High", fps: 90, limitedBy: "gpu", cpuMeasured: false },
+    ]);
+  });
+
+  it("shows GPU results alone for a CPU GN didn't test, and nothing without a GPU", () => {
+    assert.deepEqual(perGameFps(data, "core-i5-14400f", "rtx-5070", "1440p").map((r) => [r.fps, r.cpuMeasured]), [[150, false], [61, false], [90, false]]);
+    assert.deepEqual(perGameFps(data, "ryzen-5-5600x", null, "1440p"), []);
+  });
+
+  it("finds the build's CPU and GPU family from bought parts, else the current parts", () => {
+    const [rec] = recommend(upgrade5600x3060, fixtureCatalog);
+    const { cpu, gpu } = systemParts(rec, fixtureCatalog, upgrade5600x3060.current_system);
+    const boughtGpu = rec.parts.find((p) => p.component === "gpu");
+    const boughtCpu = rec.parts.find((p) => p.component === "cpu");
+    assert.equal(gpu, boughtGpu ? fixtureCatalog.gpu_variants.find((v) => v.id === boughtGpu.part_id)!.family_id : upgrade5600x3060.current_system!.gpu!.candidate_id);
+    assert.equal(cpu, boughtCpu ? boughtCpu.part_id : upgrade5600x3060.current_system!.cpu!.candidate_id);
+  });
+
+  it("the published game_fps.json is valid", () => {
+    const published: unknown = JSON.parse(readFileSync(new URL("../../public/data/catalog/game_fps.json", import.meta.url), "utf8"));
+    assert.deepEqual(validate(gameFpsCheck, published), []);
   });
 });

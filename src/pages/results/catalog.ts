@@ -1,8 +1,8 @@
 // Loads the published candidate snapshot (public/data/catalog/, written by M5's npm run snapshot) and
 // checks it before the engine sees it, so a bad deploy shows an error instead of wrong builds.
-import { CATALOG_FILES, type Catalog, type Manifest, type Snapshot } from "../../types/catalog.ts";
+import { CATALOG_FILES, type Catalog, type GameFps, type Manifest, type Snapshot } from "../../types/catalog.ts";
 import { formatIssues, validate } from "../../types/validate.ts";
-import { manifest as manifestCheck, validateCatalog } from "../../types/validators.ts";
+import { gameFps as gameFpsCheck, manifest as manifestCheck, validateCatalog } from "../../types/validators.ts";
 
 const DIR = "data/catalog/"; // relative to the page; both pages sit at the site root
 
@@ -31,4 +31,28 @@ export function loadSnapshot(): Promise<Snapshot> {
   })();
   pending.catch(() => { pending = undefined; }); // let a retry fetch again
   return pending;
+}
+
+let pendingGames: Promise<GameFps | null> | undefined;
+
+// The per-game FPS breakdown (game_fps.json). Optional: if it's missing or invalid, the results page
+// simply shows no breakdown, so failures resolve to null instead of throwing.
+export function loadGameFps(): Promise<GameFps | null> {
+  pendingGames ??= fetch(`${DIR}game_fps.json`)
+    .then((res) => (res.ok ? res.json() : null))
+    .then((data: unknown) => {
+      if (data === null) return null;
+      const issues = validate(gameFpsCheck, data, "game_fps");
+      if (issues.length) {
+        console.error(`game_fps.json is invalid:\n${formatIssues(issues)}`);
+        return null;
+      }
+      return data as GameFps;
+    })
+    .catch((e: unknown) => {
+      console.error(e);
+      pendingGames = undefined; // let a later render try again
+      return null;
+    });
+  return pendingGames;
 }
