@@ -195,6 +195,9 @@ export function toRecommendation(ctx: Context, s: Scored, categories: Recommenda
   if (c.case?.price && request.style_pref && request.style_pref !== "none" && c.case.part.style_tags.includes(request.style_pref)) {
     reasons.push({ type: "preference_match", preference: "style", component: "case", value: request.style_pref });
   }
+  if (c.memory?.price && request.style_pref === "rgb" && c.memory.part.rgb === true) {
+    reasons.push({ type: "preference_match", preference: "style", component: "memory", value: "rgb" });
+  }
 
   return {
     categories,
@@ -238,6 +241,13 @@ function warnings(ctx: Context, s: Scored, has: (k: PartCategory) => boolean): W
   if (kit && kit.capacity_gb < recommended) {
     const target = ctx.memory.get(kit.memory_type);
     out.push({ type: "memory_below_preferred", capacity_gb: kit.capacity_gb, preferred_gb: recommended, preferred_price_usd: target?.preferred_price_usd ?? null });
+  }
+
+  // A case that ships without fans needs some bought separately (not in the total).
+  if (c.case?.price && c.case.part.fans_included === false) out.push({ type: "case_no_fans", case_name: c.case.part.name });
+  // RGB asked for, but the memory bought isn't RGB (none of its type in stock, or over budget with it).
+  if (c.memory?.price && ctx.request.style_pref === "rgb" && c.memory.part.rgb !== true) {
+    out.push({ type: "rgb_memory_unavailable", memory_type: c.memory.part.memory_type });
   }
 
   // A new CPU on a socket with no CPUs coming: say so, so users can weigh it against the savings.

@@ -236,6 +236,37 @@ describe("recommend", () => {
       assert.deepEqual(new Set(caseAt(2000)), new Set(["lian-li-lancool-216"]), "nothing within $80: the cheapest showcase case");
     });
 
+    it("gives RGB builds RGB memory, and says so when it can't", () => {
+      // Fixture RGB kits: 64 GB DDR5 ($229) and 16 GB DDR4 ($49).
+      const recs = recommend({ ...newBuild1080p, budget_max_usd: 3000, style_pref: "rgb" }, catalog());
+      assert.ok(recs.length > 0);
+      for (const r of recs) {
+        const kit = fixtureCatalog.memory.find((m) => m.id === partId(r, "memory"))!;
+        const fallback = r.warnings.find((w) => w.type === "rgb_memory_unavailable");
+        if (kit.rgb) {
+          assert.ok(r.reasons.some((x) => x.type === "preference_match" && x.component === "memory"));
+          assert.equal(fallback, undefined);
+        } else {
+          assert.deepEqual(fallback, { type: "rgb_memory_unavailable", memory_type: kit.memory_type });
+          assert.equal(explainWarning(fallback!), `No RGB ${kit.memory_type} memory fits this build, so it uses plain memory.`);
+        }
+      }
+      assert.ok(recs.some((r) => fixtureCatalog.memory.find((m) => m.id === partId(r, "memory"))!.rgb), "some build gets RGB memory");
+      const plain = recommend({ ...newBuild1080p, budget_max_usd: 3000 }, catalog());
+      assert.ok(plain.every((r) => !r.warnings.some((w) => w.type === "rgb_memory_unavailable")), "only for the RGB style");
+    });
+
+    it("warns when the case ships without fans", () => {
+      const c = withThermals();
+      c.cases.find((x) => x.id === "lian-li-lancool-216")!.fans_included = false;
+      for (const r of recommend({ ...newBuild1080p, budget_max_usd: 3000 }, c)) {
+        const w = r.warnings.find((x) => x.type === "case_no_fans");
+        assert.deepEqual(w, { type: "case_no_fans", case_name: "Lian Li LANCOOL 216 RGB" });
+        assert.equal(explainWarning(w!), "The Lian Li LANCOOL 216 RGB comes without fans. Buy case fans separately; they aren't in this total.");
+      }
+      assert.ok(recommend({ ...newBuild1080p, budget_max_usd: 3000 }, withThermals()).every((r) => !r.warnings.some((x) => x.type === "case_no_fans")));
+    });
+
     it("puts the style preference ahead of airflow", () => {
       // "value" style: only the 4000D is tagged, so it's chosen despite its thermals.
       const recs = recommend({ ...newBuild1080p, budget_max_usd: 3000, style_pref: "value" }, withThermals());

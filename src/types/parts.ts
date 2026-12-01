@@ -125,6 +125,7 @@ export interface Case extends PartBase {
   radiator_mm_supported: number[] | null;
   style_tags: StyleTag[];
   thermals: CaseThermals | null; // null: not in GamersNexus's charts
+  fans_included: boolean | null; // false: ships without fans (builds get a case_no_fans warning)
 }
 
 interface CoolerBase extends PartBase {

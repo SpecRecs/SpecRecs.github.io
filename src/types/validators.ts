@@ -112,6 +112,7 @@ export const pcCase = obj<Case>({
   max_cooler_height_mm: nullable(positive()),
   radiator_mm_supported: nullable(arr(positive())),
   style_tags: arr(oneOf(STYLE_TAGS)),
+  fans_included: nullable(bool()),
   thermals: nullable(obj<CaseThermals>({ cpu_c: num({ min: 0 }), gpu_c: num({ min: 0 }), rank: count(), of: count(), source: str() })),
 });
 
@@ -262,6 +263,8 @@ export const warning = tagged<Warning>("type", {
   }),
   price_stale: obj<Of<Warning, "price_stale">>({ type: literal("price_stale"), product_id: id(), last_checked: isoDate() }),
   platform_dead_end: obj<Of<Warning, "platform_dead_end">>({ type: literal("platform_dead_end"), socket: oneOf(SOCKETS) }),
+  case_no_fans: obj<Of<Warning, "case_no_fans">>({ type: literal("case_no_fans"), case_name: str() }),
+  rgb_memory_unavailable: obj<Of<Warning, "rgb_memory_unavailable">>({ type: literal("rgb_memory_unavailable"), memory_type: oneOf(MEMORY_TYPES) }),
   storage_below_preferred: obj<Of<Warning, "storage_below_preferred">>({
     type: literal("storage_below_preferred"), capacity_gb: positive({ int: true }), preferred_gb: positive({ int: true }), preferred_price_usd: nullable(positive()),
   }),

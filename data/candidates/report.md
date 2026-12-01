@@ -222,10 +222,12 @@ Null fields the compatibility engine will report as unknown (perf gaps are liste
 - `rtx-5090--asus-rog-astral-oc`: slot_width
 - `rtx-5090--asus-rog-astral-white-oc`: slot_width
 - `rx-9070--xfx-quicksilver-oc`: length_mm, slot_width, power_connectors
-- `cooler-master-td500-mesh-v2`: thermals
-- `cooler-master-nr200p-v2`: thermals
+- `fractal-design-north`: fans_included
+- `cooler-master-td500-mesh-v2`: fans_included, thermals
+- `cooler-master-nr200p-v2`: fans_included, thermals
+- `corsair-4000d-airflow`: fans_included
 - `lian-li-lancool-205m`: thermals
-- `fractal-design-pop-mini-air`: thermals
+- `fractal-design-pop-mini-air`: fans_included, thermals
 - `cooler-master-masterbox-q300l`: thermals
 - `montech-air-100-argb`: thermals
 - `thermaltake-s100-tg`: thermals

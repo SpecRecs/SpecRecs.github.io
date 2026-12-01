@@ -53,7 +53,7 @@ export const STEPS: Step[] = [
   {
     id: "style", kind: "choice", field: "style_pref", title: "Any style preference?", short: "Style",
     choices: [
-      { value: "rgb", label: "RGB", hint: "Lit fans or lighting in the case." },
+      { value: "rgb", label: "RGB", hint: "Lit fans in the case, and RGB memory when it fits." },
       { value: "showcase", label: "Showcase", hint: "A glass front and side to show off the parts; a bigger case as the budget grows." },
       { value: "minimal", label: "Minimal", hint: "A plain, understated case." },
       { value: "value", label: "Maximum price-to-performance" },

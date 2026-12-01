@@ -222,7 +222,8 @@ function styleCaseOrder(ctx: Context): Id[] {
   return [...within, ...over].map((s) => s.part.id);
 }
 
-function solve(ctx: Context, p: Primary, filter: CaseFilter, memoryCap = Infinity, storageCap = Infinity): Candidate | null {
+// rgbMemory: only RGB memory kits (the RGB style; candidates() falls back to any kit when none fits).
+function solve(ctx: Context, p: Primary, filter: CaseFilter, memoryCap = Infinity, storageCap = Infinity, rgbMemory = false): Candidate | null {
   const { request, catalog } = ctx;
   const cpu = p.cpu?.part;
   const gpu = p.gpu?.part;
@@ -230,8 +231,8 @@ function solve(ctx: Context, p: Primary, filter: CaseFilter, memoryCap = Infinit
   const style = request.style_pref && request.style_pref !== "none" ? request.style_pref : null;
 
   const boards = memo(ctx, "opts:board", () => options(ctx, "motherboard", catalog.motherboards, (b) => size !== "small" || b.form_factor === "Mini-ITX"));
-  const kits = memo(ctx, `opts:memory:${memoryCap}`, () =>
-    options(ctx, "memory", catalog.memory, (m) => m.capacity_gb >= Math.min(ctx.memory.get(m.memory_type)!.gb, memoryCap)));
+  const kits = memo(ctx, `opts:memory:${memoryCap}:${rgbMemory}`, () =>
+    options(ctx, "memory", catalog.memory, (m) => m.capacity_gb >= Math.min(ctx.memory.get(m.memory_type)!.gb, memoryCap) && (!rgbMemory || m.rgb === true)));
   const maxC = ctx.config.case_airflow_max_c;
   const cases = memo(ctx, `opts:case:${filter.style}:${filter.airflow}:${filter.only ?? ""}`, () =>
     options(ctx, "case", catalog.cases, (c) =>
@@ -249,7 +250,7 @@ function solve(ctx: Context, p: Primary, filter: CaseFilter, memoryCap = Infinit
     const motherboard = board?.part;
     if (base + cost(board) > ctx.budget) continue;
     // Board, memory and storage depend only on the CPU.
-    const platformParts = memo(ctx, `platform:${idOf(cpu)}|${idOf(motherboard)}|${memoryCap}|${storageCap}`, () => {
+    const platformParts = memo(ctx, `platform:${idOf(cpu)}|${idOf(motherboard)}|${memoryCap}|${storageCap}|${rgbMemory}`, () => {
       if (!fits({ cpu, motherboard })) return null;
       const memory = first(kits, (m) => fits({ cpu, motherboard, memory: m }));
       if (memory === undefined) return null;
@@ -320,8 +321,14 @@ export function candidates(ctx: Context): Candidate[] {
         // A budget-scaled style tries its cases one by one (styleCaseOrder) before the usual filters.
         const showcase: CaseFilter[] = styleCaseOrder(ctx).map((only) => ({ style: true, airflow: false, only }));
         const filters = style && style !== "none" ? [...showcase, ...CASE_FILTERS] : CASE_FILTERS.filter((f) => !f.style);
+        // The RGB style wants RGB memory too; a pair that can't have it (no RGB kit of its memory type, or
+        // over budget with one) falls back to plain memory, and the card says so.
+        const memoryChoices = style === "rgb" ? [true, false] : [false];
         let c: Candidate | null = null;
-        for (const f of filters) if ((c = solve(ctx, primary, f, cap, storageCap))) break;
+        for (const rgb of memoryChoices) {
+          for (const f of filters) if ((c = solve(ctx, primary, f, cap, storageCap, rgb))) break;
+          if (c) break;
+        }
         if (c && !out.has(c.key)) out.set(c.key, c);
       }
     }

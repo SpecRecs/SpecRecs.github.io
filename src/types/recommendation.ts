@@ -1,6 +1,6 @@
 // The M4 contract: recommend(request, snapshot) -> Recommendation[], and explain(reason) -> string.
 // The frontend only renders these; it never computes scores (docs/agent-plan.md §3).
-import type { Id, IsoDate, PartCategory, Socket } from "./common.ts";
+import type { MemoryType, Id, IsoDate, PartCategory, Socket } from "./common.ts";
 import type { RuleId } from "./compatibility.ts";
 import type { Mode, Resolution } from "./request.ts";
 
@@ -66,7 +66,11 @@ export type Warning =
   // The same for the new build's drive (EngineConfig.storage).
   | { type: "storage_below_preferred"; capacity_gb: number; preferred_gb: number; preferred_price_usd: number | null }
   // The new CPU's socket gets no new CPUs: a later CPU upgrade also needs a new board and memory.
-  | { type: "platform_dead_end"; socket: Socket };
+  | { type: "platform_dead_end"; socket: Socket }
+  // The case ships without fans (Case.fans_included false).
+  | { type: "case_no_fans"; case_name: string }
+  // The RGB style was asked for, but this build's memory isn't RGB.
+  | { type: "rgb_memory_unavailable"; memory_type: MemoryType };
 
 // recommend() returns only distinct builds (1-3). A build that wins several categories is returned
 // once, with every category it won, in best_fit, best_value, performance order.

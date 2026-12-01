@@ -96,6 +96,10 @@ export function explainWarning(warning: Warning, nameOf: (id: string) => string 
       return `Costs ${usd(warning.total_cost_usd)}, more than your preferred ${usd(warning.budget_preferred_usd)}.`;
     case "price_stale":
       return `The ${nameOf(warning.product_id)} price was last checked ${date(warning.last_checked)}, so it may have changed.`;
+    case "case_no_fans":
+      return `The ${warning.case_name} comes without fans. Buy case fans separately; they aren't in this total.`;
+    case "rgb_memory_unavailable":
+      return `No RGB ${warning.memory_type} memory fits this build, so it uses plain memory.`;
     case "platform_dead_end":
       return `No new CPUs are planned for ${platformName(warning.socket)}, so a future CPU upgrade would also need a new motherboard and memory.`;
     case "storage_below_preferred":
