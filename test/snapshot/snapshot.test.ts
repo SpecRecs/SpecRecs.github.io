@@ -9,6 +9,7 @@ import { parseSnapshot } from "../../src/pages/results/catalog.ts";
 import { cheapestBudget } from "../../src/pages/results/view.ts";
 import { recommend } from "../../src/recommendation/index.ts";
 import { CATALOG_FILES, type Snapshot } from "../../src/types/catalog.ts";
+import type { UserRequest } from "../../src/types/request.ts";
 
 const read = (p: string) => readFileSync(new URL(`../../${p}`, import.meta.url), "utf8");
 const { prices, ...parts } = structuredClone(fixtureCatalog);
@@ -180,6 +181,23 @@ describe("published snapshot (public/data/catalog/)", () => {
       recommend({ mode: "new", purpose: "gaming", budget_max_usd: budget, resolution: "1440p", style_pref }, snapshot)
         .every((r) => snapshot.cases.find((c) => c.id === r.parts.find((p) => p.component === "case")?.part_id)!.style_tags.includes(style_pref));
     for (const style of ["rgb", "showcase", "minimal"] as const) for (const b of [1500, 2500, 5000]) assert.ok(tagged(b, style), `${style} $${b}`);
+  });
+
+  // The cooler allowance: 2.5% of the budget (4% for CPUs of 120 W and up) buys the best-cooling cooler.
+  it("gives bigger budgets better coolers, liquid first for RGB and Showcase", () => {
+    const coolers = (budget: number, extra: Partial<UserRequest> = {}) =>
+      new Set(recommend({ mode: "new", purpose: "gaming", budget_max_usd: budget, resolution: "1440p", ...extra }, snapshot)
+        .map((r) => snapshot.coolers.find((c) => c.id === r.parts.find((p) => p.component === "cooler")?.part_id)));
+    for (const c of coolers(2000)) assert.ok(!c || c.type === "air", "$2,000: a tower (or the box cooler)");
+    for (const c of coolers(5000)) assert.equal(c?.type, "aio", "$5,000: liquid");
+    for (const c of coolers(5000, { style_pref: "rgb" })) assert.ok(c?.type === "aio" && c.rgb, "RGB: a lit liquid cooler");
+    for (const c of coolers(5000, { size_pref: "small" })) assert.ok(!c || c.type === "air", "the Mini-ITX case has no 360 mount");
+    const hot = recommend({ mode: "new", purpose: "productivity", budget_max_usd: 2500 }, snapshot);
+    for (const r of hot) {
+      const cpu = snapshot.cpus.find((c) => c.id === r.parts.find((p) => p.component === "cpu")?.part_id)!;
+      const cooler = snapshot.coolers.find((c) => c.id === r.parts.find((p) => p.component === "cooler")?.part_id);
+      if (cpu.tdp_w! >= 120 && cooler) assert.equal(cooler.type, "aio", `${cpu.id}: a hot CPU gets liquid sooner`);
+    }
   });
 
   // The platform term is a small tilt: best fit picks AM5 only when it doesn't cost frame rate, compared with

@@ -60,6 +60,8 @@ export interface Candidate {
   psu?: Slot<Psu>;
   case?: Slot<Case>;
   cooler?: Slot<Cooler>;
+  // Set when the cooler allowance bought a better cooler: the one the build would have had otherwise.
+  coolerUpgradedFrom?: Slot<Cooler>;
   storage?: Slot<Storage>;
   cost_usd: number;
   report: CompatibilityReport;
@@ -194,6 +196,18 @@ function storageCaps(ctx: Context): number[] {
 const capsBelow = (rule: MemoryRule, top: number) =>
   [Infinity, ...[...new Set([...rule.tiers.map((t) => t.gb), rule.min_gb])].filter((gb) => gb < top).sort((a, b) => b - a)];
 
+// The coolers the cooler allowance (config.cooler) can buy, best first: priced coolers with a GamersNexus
+// result costing at most the allowance, coolest first. RGB and Showcase builds try RGB coolers, then liquid
+// ones, first. New builds only: upgrades keep the cooler they have when it fits.
+function coolerUpgrades(ctx: Context, coolers: (Slot<Cooler> | null)[], hot: boolean): Slot<Cooler>[] {
+  if (ctx.mode !== "new") return [];
+  const allowance = ctx.budget * (hot ? ctx.config.cooler.hot_budget_share : ctx.config.cooler.budget_share);
+  const within = coolers.filter((s): s is Slot<Cooler> => !!s?.price && !!s.part.thermals && s.price.price_usd <= allowance);
+  const style = ctx.request.style_pref;
+  const group = (s: Slot<Cooler>) => (style === "rgb" || style === "showcase" ? (s.part.rgb ? 0 : s.part.type === "aio" ? 1 : 2) : 0);
+  return within.sort((a, b) => group(a) - group(b) || a.part.thermals!.cpu_c - b.part.thermals!.cpu_c || a.price!.price_usd - b.price!.price_usd);
+}
+
 // Air coolers shorter than this are low-profile (for small cases); see solve().
 export const LOW_PROFILE_MM = 100;
 
@@ -248,6 +262,8 @@ function solve(ctx: Context, p: Primary, filter: CaseFilter, memoryCap = Infinit
     const low = (s: Slot<Cooler> | null) => !!s?.price && s.part.type === "air" && s.part.height_mm !== null && s.part.height_mm < LOW_PROFILE_MM; // never the one already owned
     return [...opts.filter((s) => !low(s)), ...opts.filter(low)];
   });
+  const hot = (cpu?.tdp_w ?? 0) >= ctx.config.cooler.hot_cpu_tdp_w;
+  const upgrades = memo(ctx, `opts:cooler-upgrades:${hot}`, () => coolerUpgrades(ctx, coolers, hot));
   const psus = memo(ctx, "opts:psu", () => options(ctx, "psu", catalog.psus));
   const drives = memo(ctx, `opts:storage:${storageCap}`, () =>
     (ctx.mode === "new" ? priced(ctx, catalog.storage.filter((s) => s.capacity_gb >= Math.min(ctx.storage.gb, storageCap))) : []));
@@ -277,10 +293,18 @@ function solve(ctx: Context, p: Primary, filter: CaseFilter, memoryCap = Infinit
       const socket = cpu?.socket ?? motherboard?.socket ?? "-";
       // A new CPU with a cooler in the box needs no other in a new build: "keep the box cooler" is free.
       const boxed = ctx.mode === "new" && !!p.cpu?.price && cpu?.bundled_cooler === true;
-      const cooler = boxed ? null
-        : memo(ctx, `cooler:${socket}|${idOf(c)}`, () => first(coolers, (k) => fits({ cooler: k, cpu, motherboard, case: c })));
       const psu = memo(ctx, `psu:${cpu ? cpu.tdp_w : "-"}|${idOf(gpu)}|${idOf(c)}`, () => first(psus, (s) => fits({ psu: s, cpu, gpu, case: c })));
-      if (cooler === undefined || psu === undefined) continue;
+      if (psu === undefined) continue;
+      // The cooler: the best one the allowance buys (coolerUpgrades) that fits the case and what's left of
+      // the budget, else the cheapest that fits.
+      const room = ctx.budget - (platform + cost(pcCase) + cost(psu));
+      const fitsCooler = (k: Slot<Cooler> | null) =>
+        cost(k) <= room && memo(ctx, `cooler:${socket}|${idOf(c)}|${idOf(k?.part)}`, () => fits({ cooler: k?.part, cpu, motherboard, case: c }));
+      const plain = boxed ? null : coolers.find(fitsCooler);
+      const better = boxed ? undefined : upgrades.find(fitsCooler);
+      const cooler = better ?? plain;
+      if (cooler === undefined) continue;
+      const upgradedFrom = better && plain && better !== plain ? plain : undefined;
       const total = platform + cost(pcCase) + cost(cooler) + cost(psu);
       if (total > ctx.budget || (best && total >= best.cost_usd)) continue;
 
@@ -291,7 +315,7 @@ function solve(ctx: Context, p: Primary, filter: CaseFilter, memoryCap = Infinit
       const report = checkBuild(parts);
       if (!report.valid) continue; // the pairwise checks should make this unreachable
       const slots = { cpu: p.cpu ?? undefined, gpu: p.gpu ?? undefined, motherboard: board ?? undefined, memory: memory ?? undefined, psu: psu ?? undefined, case: pcCase ?? undefined, cooler: cooler ?? undefined, storage };
-      best = { ...slots, gpuFamily: p.gpuFamily, cost_usd: total, report, key: keyOf(slots) };
+      best = { ...slots, gpuFamily: p.gpuFamily, coolerUpgradedFrom: upgradedFrom, cost_usd: total, report, key: keyOf(slots) };
     }
   }
   return best;

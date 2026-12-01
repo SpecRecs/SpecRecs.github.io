@@ -143,7 +143,7 @@ export const cases: Case[] = [
 
 const air = (
   id: string, name: string, manufacturer: string, supported_sockets: Cooler["supported_sockets"], rated_tdp_w: number | null, height_mm: number,
-): Cooler => ({ id, name, manufacturer, type: "air", supported_sockets, rated_tdp_w, height_mm, source: SOURCE });
+): Cooler => ({ id, name, manufacturer, type: "air", supported_sockets, rated_tdp_w, height_mm, rgb: false, thermals: null, source: SOURCE });
 
 const ALL_SOCKETS: Cooler["supported_sockets"] = ["AM4", "AM5", "LGA1700", "LGA1851"];
 
@@ -154,7 +154,7 @@ export const coolers: Cooler[] = [
   air("noctua-nh-l9a-am5", "Noctua NH-L9a-AM5", "Noctua", ["AM5"], 65, 37),
   {
     id: "arctic-liquid-freezer-iii-360", name: "ARCTIC Liquid Freezer III 360", manufacturer: "ARCTIC", type: "aio",
-    supported_sockets: ALL_SOCKETS, rated_tdp_w: 300, radiator_mm: 360, source: SOURCE,
+    supported_sockets: ALL_SOCKETS, rated_tdp_w: 300, radiator_mm: 360, rgb: false, thermals: null, source: SOURCE,
   },
 ];
 

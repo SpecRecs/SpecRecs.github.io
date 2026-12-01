@@ -58,6 +58,20 @@ export function readGnCaseCsv(csv: string): Map<string, GnCaseThermals> {
   return new Map(sorted.map((t) => [t.label, { ...t, rank: sorted.findIndex((s) => mean(s) === mean(t)) + 1, of: all.length }]));
 }
 
+// GN CPU cooler chart (data/gn_cooler_perf/gn_cooler_benchmarks.csv, checked against the bars by
+// gn_charts/extract_cases.py): CPU (Tdie) degrees C over room temperature per cooler, ranked coolest first.
+export interface GnCoolerThermals { label: string; cpu_c: number; rank: number; of: number }
+export function readGnCoolerCsv(csv: string): Map<string, GnCoolerThermals> {
+  const [header, ...rows] = parseCsv(csv);
+  const [label, tdie] = ["cooler_label", "tdie"].map((n) => {
+    const i = header.indexOf(n);
+    if (i < 0) throw new Error(`GamersNexus cooler CSV: no "${n}" column`);
+    return i;
+  });
+  const all = rows.filter((r) => r.length > 1).map((r) => ({ label: r[label].trim(), cpu_c: Number(r[tdie]) })).sort((a, b) => a.cpu_c - b.cpu_c);
+  return new Map(all.map((t) => [t.label, { ...t, rank: all.findIndex((s) => s.cpu_c === t.cpu_c) + 1, of: all.length }]));
+}
+
 // ---- Labels ----
 
 // CPU rows that aren't a stock retail CPU: overclocking profiles, non-default memory, other systems.

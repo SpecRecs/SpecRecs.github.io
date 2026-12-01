@@ -5,7 +5,7 @@ A scripted walkthrough of an **upgrade** on the live site, <https://specrecs.git
 parts, the results (including what happens when the budget is too small), the per-game breakdown,
 saving, sharing, a new build, and a second purpose. About **12 minutes**; the optional parts add 3.
 
-Every number below was checked against the published catalog (version `0f247ed74026`, prices checked
+Every number below was checked against the published catalog (version `40973a4ecdfc`, prices checked
 **December 1, 2026**). If prices are refreshed (`npm run snapshot` after new rows in
 `prices_manual.csv`), re-run the walkthrough before presenting: totals and picks can change.
 
@@ -197,18 +197,18 @@ Click **Saved** in the header.
 
 | | Card 1: Best fit · Top performance | Card 2: Best value |
 |---|---|---|
-| Total | **$3,705.60** | **$2,140.80** |
+| Total | **$3,735.68** | **$2,170.88** |
 | CPU | AMD Ryzen 7 7800X3D, $339 | AMD Ryzen 7 5800X3D, $369.99 |
 | GPU | Gigabyte GeForce RTX 5080 WINDFORCE OC SFF, $2,199.99 | ASRock Radeon RX 9070 XT Steel Legend, $999.99 |
 | Board and memory | MSI PRO B650M-A WiFi ($167.68), Crucial Pro 32GB DDR5-5600 ($553.09) | ASUS TUF Gaming B550-PLUS WiFi II, TeamGroup T-Force Delta RGB 32GB DDR4-3200 ($209.99 with code `BFF428`) |
 | FPS at 1440p | About 148, limited by the GPU | About 128, limited by the GPU |
 
-Both cards also have a 2 TB drive, a cooler, a power supply and the **NZXT H5 Flow RGB (2024)** case
-($69.98). Card 2 also says "Includes $20 in limited-time discounts" (the memory).
+Both cards also have a 2 TB drive, a power supply, the **NZXT H5 Flow RGB (2024)** case ($69.98) and an
+**ID-Cooling FX360 Pro** 360 mm liquid cooler ($64.98). Card 2 also says "Includes $20 in limited-time discounts" (the memory).
 
 **Talking points:**
 
-1. **It doesn't spend money for nothing.** Card 1's reasons say "Uses $3,705.60 of your $5,000 budget",
+1. **It doesn't spend money for nothing.** Card 1's reasons say "Uses $3,735.68 of your $5,000 budget",
    and it's also the top performance pick: nothing that fits in $5,000 is faster. **Say:** the budget is
    a limit, not a target.
 2. **Best value at a big budget is still a high-end PC.** It gets 86% of the frame rate (128 vs 148 FPS)
@@ -222,9 +222,11 @@ Both cards also have a 2 TB drive, a cooler, a power supply and the **NZXT H5 Fl
    AM4, so a future CPU upgrade would also need a new motherboard and memory." Part of the price gap is
    memory: DDR5 costs $553.09 here, DDR4 $209.99. **Say:** the site doesn't hide the trade-off; it shows
    both sides and lets you choose.
-5. **Even the case is chosen on data.** Both cards' reasons include: "The NZXT H5 Flow RGB (2024) keeps
-   parts cool: #20 of 61 cases in GamersNexus's thermal tests at the same noise level." The site buys the
-   cheapest case that cooled well in GN's tests, not just the cheapest case.
+5. **Even the case and cooler are chosen on data.** Both cards' reasons include: "The NZXT H5 Flow RGB
+   (2024) keeps parts cool: #20 of 61 cases in GamersNexus's thermal tests at the same noise level", and
+   "The ID-Cooling FX360 Pro keeps the CPU about 7 °C cooler than the Thermalright Peerless Assassin 120 SE
+   in GamersNexus's tests, for $30.08 more." The site buys the cheapest case that cooled well in GN's tests,
+   and at a big budget spends a little more (up to 2.5% of it) on the best cooler that money gets.
 
 ## Act 8 (optional): Same PC, different job (2 minutes)
 

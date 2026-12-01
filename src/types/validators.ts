@@ -8,7 +8,7 @@ import {
 import type { CompatibilityConfig } from "./compatibility.ts";
 import { RULE_IDS } from "./compatibility.ts";
 import type {
-  AioCooler, AirCooler, Case, CaseThermals, Cooler, Cpu, CpuPerf, GpuFamily, GpuPerf, GpuVariant, Memory, Motherboard, Psu, Storage,
+  AioCooler, AirCooler, Case, CaseThermals, Cooler, CoolerThermals, Cpu, CpuPerf, GpuFamily, GpuPerf, GpuVariant, Memory, Motherboard, Psu, Storage,
 } from "./parts.ts";
 import type { GamingEstimate, PerfEstimate, Reason, Recommendation, RecommendedPart, Warning } from "./recommendation.ts";
 import type { CurrentPart, CurrentSystem, UserRequest } from "./request.ts";
@@ -116,7 +116,10 @@ export const pcCase = obj<Case>({
   thermals: nullable(obj<CaseThermals>({ cpu_c: num({ min: 0 }), gpu_c: num({ min: 0 }), rank: count(), of: count(), source: str() })),
 });
 
-const coolerBase = { ...base, supported_sockets: arr(oneOf(SOCKETS), { nonEmpty: true }), rated_tdp_w: nullable(positive()) };
+const coolerBase = {
+  ...base, supported_sockets: arr(oneOf(SOCKETS), { nonEmpty: true }), rated_tdp_w: nullable(positive()), rgb: nullable(bool()),
+  thermals: nullable(obj<CoolerThermals>({ cpu_c: num({ min: 0 }), rank: count(), of: count(), source: str() })),
+};
 
 export const cooler = tagged<Cooler>("type", {
   air: obj<AirCooler>({ ...coolerBase, type: literal("air"), height_mm: nullable(positive()) }),
@@ -244,6 +247,10 @@ export const reason = tagged<Reason>("type", {
     type: literal("platform_change"), requires: arr(category(), { nonEmpty: true }), cost_usd: usd(),
   }),
   bundled_cooler: obj<Of<Reason, "bundled_cooler">>({ type: literal("bundled_cooler"), cpu_name: str() }),
+  cooler_upgrade: obj<Of<Reason, "cooler_upgrade">>({
+    type: literal("cooler_upgrade"), cooler_name: str(), rank: count(), of: count(),
+    compared_to: nullable(obj<{ cooler_name: string; delta_c: number; extra_usd: number }>({ cooler_name: str(), delta_c: num(), extra_usd: num({ min: 0 }) })),
+  }),
   case_airflow: obj<Of<Reason, "case_airflow">>({ type: literal("case_airflow"), case_name: str(), rank: count(), of: count() }),
   platform_upgradeable: obj<Of<Reason, "platform_upgradeable">>({ type: literal("platform_upgradeable"), socket: oneOf(SOCKETS) }),
   keep_part: obj<Of<Reason, "keep_part">>({ type: literal("keep_part"), component: category(), part_name: str(), becomes_limit: optional(bool()) }),

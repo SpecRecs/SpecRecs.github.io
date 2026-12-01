@@ -1,4 +1,4 @@
-"""Check the hand transcription of GamersNexus case thermal charts against the bars, and write the CSV.
+"""Check the hand transcription of GamersNexus case and CPU cooler thermal charts against the bars, and write the CSV.
 
 The case charts draw two bars per case (blue, red) with value labels that overlap each other, so OCR
 can't read them reliably. Instead, the values are typed in from the charts
@@ -20,7 +20,15 @@ BLUE, RED = (66, 133, 244), (224, 102, 102)
 TICK = re.compile(r"^\d{1,3}\.\d$")
 TOLERANCE = 0.4  # C; a bar is about 4 px per C
 COVERED_MAX = 3.0  # C; how far a covered bar can run on under its label
-SERIES = {"CPU Thermals": ("cpu_pcore", "cpu_allcore"), "GPU Thermals": ("gpu", "gpu_memory"), "VRM_DRAM Thermals": ("vrm_vcc", "spd_hub")}
+SERIES = {
+    "CPU Thermals": ("cpu_pcore", "cpu_allcore"), "GPU Thermals": ("gpu", "gpu_memory"), "VRM_DRAM Thermals": ("vrm_vcc", "spd_hub"),
+    "CPU Cooler Benchmark": ("tdie", "iod_hotspot"),  # cooler chart: CPU (Tdie) and I/O die temperatures
+}
+# What the output CSV holds, by kind of chart: the label column, the value columns, the sort column.
+OUTPUT = {
+    "case": (["case_label", "cpu_pcore", "cpu_allcore", "gpu", "gpu_memory", "vrm_vcc", "spd_hub"], "gpu"),
+    "cooler": (["cooler_label", "tdie", "iod_hotspot"], "tdie"),
+}
 
 
 def close(px, c, tol=40):
@@ -63,7 +71,7 @@ def bars(path):
     """Measured (blue, red) values per row, top to bottom."""
     im = Image.open(path).convert("RGB")
     words = [json.loads(l) for l in subprocess.run([OCR, path], capture_output=True, text=True, check=True).stdout.splitlines() if l.strip()]
-    ticks = [w for w in words if TICK.match(w["text"]) and w["y"] > im.height - 120]
+    ticks = [w for w in words if TICK.match(w["text"]) and w["y"] > im.height * 0.85]  # the axis row, at any resolution
     bottom = max(w["y"] for w in ticks)
     ticks = [w for w in ticks if abs(w["y"] - bottom) < 8]
     vs, ps = [float(w["text"]) for w in ticks], [w["x"] + w["w"] / 2 for w in ticks]
@@ -78,6 +86,7 @@ def bars(path):
     return [(measure(b, BLUE), measure(r, RED)) for b, r in zip(blues, reds)]
 
 
+label_of = lambda r: r.get("case_label") or r["cooler_label"]
 typed = {}
 for row in csv.DictReader(open(TRANSCRIPTION)):
     typed.setdefault(row["chart"], []).append(row)
@@ -100,16 +109,17 @@ for path in IMAGES:
             elif covered and 0 < d <= COVERED_MAX:
                 bounded += 1  # a label hides the bar's end: the bar is only a lower bound
             else:
-                problems.append(f"{chart} row {r['row']} {r['case_label']}: {name} typed {typed_v}, bar {bar_v:.2f}{' (end covered)' if covered else ''}")
-            merged.setdefault(r["case_label"], {})[name] = typed_v
+                problems.append(f"{chart} row {r['row']} {label_of(r)}: {name} typed {typed_v}, bar {bar_v:.2f}{' (end covered)' if covered else ''}")
+            merged.setdefault(label_of(r), {})[name] = typed_v
     print(f"{chart}: {strict} of {2 * len(rows)} values within {TOLERANCE} C of their bar; {bounded} above a bar whose end a label hides")
 
 if problems:
     raise SystemExit("\n".join(problems))
-cols = ["case_label", "cpu_pcore", "cpu_allcore", "gpu", "gpu_memory", "vrm_vcc", "spd_hub"]
+kind = "cooler" if all("Cooler" in k for k in typed) else "case"
+cols, sort_by = OUTPUT[kind]
 with open(OUT, "w", newline="") as f:
     w = csv.writer(f)
     w.writerow(cols)
-    for label, v in sorted(merged.items(), key=lambda kv: kv[1]["gpu"]):
+    for label, v in sorted(merged.items(), key=lambda kv: kv[1][sort_by]):
         w.writerow([label] + [v[c] for c in cols[1:]])
-print(f"wrote {OUT}: {len(merged)} cases")
+print(f"wrote {OUT}: {len(merged)} {kind}s")

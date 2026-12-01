@@ -198,6 +198,18 @@ export function toRecommendation(ctx: Context, s: Scored, categories: Recommenda
   if (c.cpu?.price && upgradeable(ctx, c.cpu.part.socket)) {
     reasons.push({ type: "platform_upgradeable", socket: c.cpu.part.socket });
   }
+  if (c.cooler?.price && c.coolerUpgradedFrom && c.cooler.part.thermals) {
+    const to = c.cooler.part, from = c.coolerUpgradedFrom.part;
+    reasons.push({
+      type: "cooler_upgrade", cooler_name: to.name, rank: to.thermals!.rank, of: to.thermals!.of,
+      compared_to: from.thermals
+        ? { cooler_name: from.name, delta_c: Math.round((from.thermals.cpu_c - to.thermals!.cpu_c) * 10) / 10, extra_usd: Math.round((c.cooler.price.price_usd - c.coolerUpgradedFrom.price!.price_usd) * 100) / 100 }
+        : null,
+    });
+  }
+  if (c.cooler?.price && request.style_pref === "rgb" && c.cooler.part.rgb === true) {
+    reasons.push({ type: "preference_match", preference: "style", component: "cooler", value: "rgb" });
+  }
   if (c.case?.price && coolsWell(c.case.part, ctx.config.case_airflow_max_c)) {
     const t = c.case.part.thermals!;
     reasons.push({ type: "case_airflow", case_name: c.case.part.name, rank: t.rank, of: t.of });

@@ -275,6 +275,69 @@ describe("recommend", () => {
     });
   });
 
+  describe("cooler allowance (GamersNexus cooler results)", () => {
+    // Fixture coolers: Hyper 212 $29, Peerless Assassin SE $35, Liquid Freezer III 360 $99 (needs a 360 mm
+    // radiator mount). Allowance: 2.5% of the budget, 4% for CPUs of 120 W and up.
+    const withCoolerData = (rgbHyper = false): Catalog => {
+      const c = catalog();
+      const set = (id: string, cpu_c: number, rank: number) => (c.coolers.find((x) => x.id === id)!.thermals = { cpu_c, rank, of: 23, source: "test" });
+      set("cooler-master-hyper-212", 66.0, 21);
+      set("thermalright-peerless-assassin-120-se", 63.4, 18);
+      set("arctic-liquid-freezer-iii-360", 54.7, 6);
+      c.coolers.find((x) => x.id === "cooler-master-hyper-212")!.rgb = rgbHyper;
+      return c;
+    };
+    const coolerOf = (r: Recommendation) => partId(r, "cooler");
+    const cpuTdp = (r: Recommendation) => fixtureCatalog.cpus.find((x) => x.id === partId(r, "cpu"))!.tdp_w!;
+
+    it("buys the best-cooling cooler within the allowance, and says what it gains", () => {
+      // $2,000: up to $50 (or $80 for a 120 W+ CPU): the Peerless Assassin, not the cheaper Hyper 212.
+      for (const r of recommend({ ...newBuild1080p, budget_max_usd: 2000 }, withCoolerData())) {
+        if (!coolerOf(r)) continue;
+        assert.equal(coolerOf(r), "thermalright-peerless-assassin-120-se");
+        const reason = r.reasons.find((x) => x.type === "cooler_upgrade");
+        assert.deepEqual(reason, {
+          type: "cooler_upgrade", cooler_name: "Thermalright Peerless Assassin 120 SE", rank: 18, of: 23,
+          compared_to: { cooler_name: "Cooler Master Hyper 212 Black", delta_c: 2.6, extra_usd: 6 },
+        });
+        assert.equal(explain(reason!), "The Thermalright Peerless Assassin 120 SE keeps the CPU about 3 °C cooler than the Cooler Master Hyper 212 Black in GamersNexus's tests, for $6 more.");
+      }
+    });
+
+    it("moves to liquid cooling as the budget grows, sooner for hot CPUs", () => {
+      // $3,000: $75 for most CPUs, $120 for 120 W+ ones, which reaches the $99 liquid cooler.
+      for (const r of recommend({ ...newBuild1080p, budget_max_usd: 3000 }, withCoolerData())) {
+        if (!coolerOf(r)) continue;
+        assert.equal(coolerOf(r), cpuTdp(r) >= 120 ? "arctic-liquid-freezer-iii-360" : "thermalright-peerless-assassin-120-se", partId(r, "cpu"));
+      }
+      // $4,000: $100 for every CPU.
+      for (const r of recommend({ ...newBuild1080p, budget_max_usd: 4000 }, withCoolerData())) if (coolerOf(r)) assert.equal(coolerOf(r), "arctic-liquid-freezer-iii-360");
+    });
+
+    it("takes a tower when the case can't mount the radiator", () => {
+      // Small builds: the NR200P mounts 240/280 mm radiators only.
+      for (const r of recommend({ ...newBuild1080p, budget_max_usd: 5000, size_pref: "small" }, withCoolerData())) {
+        if (coolerOf(r)) assert.notEqual(coolerOf(r), "arctic-liquid-freezer-iii-360");
+      }
+    });
+
+    it("prefers an RGB cooler for RGB builds, within the allowance", () => {
+      const recs = recommend({ ...newBuild1080p, budget_max_usd: 2000, style_pref: "rgb" }, withCoolerData(true));
+      for (const r of recs) {
+        if (!coolerOf(r)) continue;
+        assert.equal(coolerOf(r), "cooler-master-hyper-212", "lit, though the Peerless Assassin cools better");
+        assert.ok(r.reasons.some((x) => x.type === "preference_match" && x.component === "cooler"));
+      }
+    });
+
+    it("changes nothing without cooler results", () => {
+      for (const r of recommend({ ...newBuild1080p, budget_max_usd: 5000 }, catalog())) {
+        if (coolerOf(r)) assert.equal(coolerOf(r), "cooler-master-hyper-212", "the cheapest that fits");
+        assert.ok(!r.reasons.some((x) => x.type === "cooler_upgrade"));
+      }
+    });
+  });
+
   describe("CPU headroom and the best value floor (new builds)", () => {
     const withConfig = (patch: Partial<typeof DEFAULT_ENGINE_CONFIG>) => ({ ...DEFAULT_ENGINE_CONFIG, ...patch });
     const card = (recs: Recommendation[], category: string) => recs.find((r) => r.categories.includes(category as never))!;

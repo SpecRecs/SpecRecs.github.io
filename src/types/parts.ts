@@ -128,9 +128,20 @@ export interface Case extends PartBase {
   fans_included: boolean | null; // false: ships without fans (builds get a case_no_fans warning)
 }
 
+// GamersNexus CPU cooler result: the CPU's temperature over room temperature (21 C) on an overclocked
+// Ryzen 7 9800X3D (~157 W), with every cooler at the same noise level (25 dBA). Lower is better.
+export interface CoolerThermals {
+  cpu_c: number;
+  rank: number; // among the `of` coolers GN tested (1 = coolest)
+  of: number;
+  source: string;
+}
+
 interface CoolerBase extends PartBase {
   supported_sockets: Socket[];
   rated_tdp_w: number | null;
+  rgb: boolean | null; // lit fans or pump (the RGB and Showcase styles prefer these)
+  thermals: CoolerThermals | null; // null: not on GamersNexus's chart
 }
 
 export interface AirCooler extends CoolerBase {

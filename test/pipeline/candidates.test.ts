@@ -60,6 +60,7 @@ describe("buildCandidates", () => {
     gnCsv: read("data/cpu_game_perf/gn_cpu_benchmarks.csv"),
     gnGpuCsv: read("data/gn_gpu_perf/gn_gpu_benchmarks.csv"),
     gnCaseCsv: read("data/gn_case_perf/gn_case_benchmarks.csv"),
+    gnCoolerCsv: read("data/gn_cooler_perf/gn_cooler_benchmarks.csv"),
     passmarkCsv: read("data/cpu_single/passmark_single_thread.csv"),
   };
 
@@ -77,6 +78,15 @@ describe("buildCandidates", () => {
     const wrong = structuredClone(real);
     (wrong.sheets.cases as { size_class: string }[])[0].size_class = "medium";
     assert.throws(() => buildCandidates(wrong), /largest board makes it "large"/);
+  });
+
+  it("gives coolers their GamersNexus results", () => {
+    const { catalog } = buildCandidates(real);
+    const t = (id: string) => catalog.coolers.find((c) => c.id === id)!.thermals;
+    assert.deepEqual([t("thermalright-peerless-assassin-120-se")!.cpu_c, t("thermalright-peerless-assassin-120-se")!.rank, t("thermalright-peerless-assassin-120-se")!.of], [63.4, 18, 23]);
+    assert.equal(t("id-cooling-fx360-pro")!.cpu_c, 56.5);
+    assert.equal(t("noctua-nh-l12s"), null, "not on GN's chart");
+    assert.equal(catalog.coolers.find((c) => c.id === "montech-hyperflow-argb-360")!.rgb, true);
   });
 
   it("gives cases GamersNexus thermals, using the warmest tested setup", () => {

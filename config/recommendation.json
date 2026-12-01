@@ -9,6 +9,11 @@
   "style_case_budget_share": {
     "showcase": 0.04
   },
+  "cooler": {
+    "budget_share": 0.025,
+    "hot_cpu_tdp_w": 120,
+    "hot_budget_share": 0.04
+  },
   "stale_price_days": 14,
   "storage": {
     "min_gb": 500,
