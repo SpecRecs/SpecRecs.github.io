@@ -40,7 +40,8 @@ export type Reason =
   | { type: "upgrade_value"; component: PartCategory; percent_gain: number; cost_usd: number }
   // A CPU change that needs a new board and/or memory; cost_usd is the full cascading cost.
   | { type: "platform_change"; requires: PartCategory[]; cost_usd: number }
-  | { type: "keep_part"; component: PartCategory; part_name: string }
+  // becomes_limit: after the upgrade, this kept part is what limits gaming FPS.
+  | { type: "keep_part"; component: PartCategory; part_name: string; becomes_limit?: boolean }
   | { type: "budget_fit"; total_cost_usd: number; budget_max_usd: number }
   | { type: "preference_match"; preference: "size" | "style"; component: PartCategory; value: string }
   // The build uses the cooler that ships with its new CPU instead of buying one.

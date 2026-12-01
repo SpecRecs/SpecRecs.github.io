@@ -255,6 +255,7 @@ describe("explain", () => {
     { type: "upgrade_value", component: "gpu", percent_gain: 39.6, cost_usd: 329 },
     { type: "platform_change", requires: ["motherboard", "memory"], cost_usd: 497 },
     { type: "keep_part", component: "cpu", part_name: "AMD Ryzen 5 5600X" },
+    { type: "keep_part", component: "cpu", part_name: "AMD Ryzen 5 3600", becomes_limit: true },
     { type: "budget_fit", total_cost_usd: 1442, budget_max_usd: 2500 },
     { type: "preference_match", preference: "size", component: "case", value: "small" },
   ];
@@ -266,6 +267,7 @@ describe("explain", () => {
       "+39.6% for $329: the most improvement per dollar.",
       "The new CPU also needs a new motherboard and memory, so the full upgrade costs $497.",
       "Your AMD Ryzen 5 5600X stays: it isn't what's holding this system back.",
+      "Your AMD Ryzen 5 3600 stays. With this upgrade it becomes the limit on frame rate, so upgrading it later would add more.",
       "Uses $1,442 of your $2,500 budget.",
       "The case matches your size preference (small).",
     ]);

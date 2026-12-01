@@ -241,7 +241,7 @@ export const reason = tagged<Reason>("type", {
     type: literal("platform_change"), requires: arr(category(), { nonEmpty: true }), cost_usd: usd(),
   }),
   bundled_cooler: obj<Of<Reason, "bundled_cooler">>({ type: literal("bundled_cooler"), cpu_name: str() }),
-  keep_part: obj<Of<Reason, "keep_part">>({ type: literal("keep_part"), component: category(), part_name: str() }),
+  keep_part: obj<Of<Reason, "keep_part">>({ type: literal("keep_part"), component: category(), part_name: str(), becomes_limit: optional(bool()) }),
   budget_fit: obj<Of<Reason, "budget_fit">>({ type: literal("budget_fit"), total_cost_usd: usd(), budget_max_usd: positive() }),
   preference_match: obj<Of<Reason, "preference_match">>({
     type: literal("preference_match"), preference: oneOf(["size", "style"]), component: category(), value: str(),

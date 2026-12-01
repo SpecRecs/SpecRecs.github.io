@@ -140,8 +140,12 @@ export function toRecommendation(ctx: Context, s: Scored, categories: Recommenda
       cost_usd: platform.reduce((t, [, slot]) => t + slot.price!.price_usd, 0),
     });
   }
-  if (upgrade && has("gpu") && !has("cpu") && current.cpu) reasons.push({ type: "keep_part", component: "cpu", part_name: current.cpu.name });
-  if (upgrade && has("cpu") && !has("gpu") && current.gpu) reasons.push({ type: "keep_part", component: "gpu", part_name: current.gpu.name });
+  // A kept part that ends up limiting gaming FPS is called out as such, not as "not the bottleneck".
+  const limitedBy = gamingEstimate(s.system, ctx.resolution)?.limited_by;
+  const keep = (component: "cpu" | "gpu", part_name: string) =>
+    reasons.push({ type: "keep_part", component, part_name, ...(limitedBy === component ? { becomes_limit: true } : {}) });
+  if (upgrade && has("gpu") && !has("cpu") && current.cpu) keep("cpu", current.cpu.name);
+  if (upgrade && has("cpu") && !has("gpu") && current.gpu) keep("gpu", current.gpu.name);
   if (upgrade && s.gain !== null && categories.includes("best_value")) {
     const main = has("gpu") ? "gpu" : has("cpu") ? "cpu" : buys[0][0];
     reasons.push({ type: "upgrade_value", component: main, percent_gain: s.gain, cost_usd: c.cost_usd });

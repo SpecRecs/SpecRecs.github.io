@@ -35,7 +35,9 @@ export function explain(reason: Reason): string {
     case "platform_change":
       return `The new CPU also needs a new ${list(reason.requires.map((k) => PART[k]))}, so the full upgrade costs ${usd(reason.cost_usd)}.`;
     case "keep_part":
-      return `Your ${reason.part_name} stays: it isn't what's holding this system back.`;
+      return reason.becomes_limit
+        ? `Your ${reason.part_name} stays. With this upgrade it becomes the limit on frame rate, so upgrading it later would add more.`
+        : `Your ${reason.part_name} stays: it isn't what's holding this system back.`;
     case "budget_fit":
       return `Uses ${usd(reason.total_cost_usd)} of your ${usd(reason.budget_max_usd)} budget.`;
     case "preference_match":

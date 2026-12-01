@@ -358,3 +358,36 @@ Not planned. Recorded so the research isn't lost.
   - **License:** CC BY-NC-SA 4.0 (attribution, non-commercial only, share-alike). Ruled out if SpecRecs ever earns money.
   - **Format:** tiers list product lines in free text (e.g. "Corsair | RMe 750/850W"), not models, so each catalog PSU would be matched by hand.
   - **Current catalog:** the Corsair RM750e, RM850e, RM1000e and SF750 are Tier A, and the MSI MAG A650BN ("MAG A-BN") is Tier C.
+
+### Remaining from plan.md (logged 2026-12-01)
+
+What the original plan (`docs/plan.md`) calls for that isn't built yet, roughly in priority order.
+
+**MVP gaps (plan.md §36)**
+
+- **Automated price collection (§36 item 1).** Prices are copied by hand from Pangoly in a browser (`prices_manual.csv`), because Pangoly's Cloudflare blocks the scraper from GitHub runners and home connections. Needs a source that allows automated access: Best Buy's official Products API (free key; `test/scrape_bestbuy.mjs` is a start) or retailer affiliate APIs. Then re-enable the schedule in `.github/workflows/prices.yml`. 86 parts wait in `data/source/pangoly_slugs_pending.csv` if the scraper becomes usable.
+- **Price validation (§36 item 2, §10–12, §30).** Only one listing per part, and the only check is the snapshot gate's 60% swing limit. Planned: several retailers per part, outlier detection, a trusted-price calculation, price confidence, and `config/price_validation.json` / `retailer_trust.json`.
+- **Scheduled benchmark imports.** GamersNexus charts (OCR), PassMark and Blender are refreshed by hand.
+
+**Data quality**
+
+- **GPU ray-tracing scores.** `rt` is null for all 65 GPU models, though gaming scoring weighs it 10% and top-performance ties use it.
+- **CPU gaming estimates** for the 7600X3D, 7700X, 12400F, 13600K and 14400F (not on GN's charts).
+- **GPU card lengths** for 12 of 43 cards (case fit reports "unknown").
+- **Verify hand-entered specs** against product pages: PSU connectors, case limits, board M.2 counts, and the parts added on 2026-12-01.
+- **Wider performance coverage for current parts.** Add older GPUs that GN already charts (GTX 1060/1070/1080 Ti, RTX 2060) as comparison-only models, so more My PC parts get upgrade estimates.
+- Open decisions in §9: live TechPowerUp calls on My PC, where the snapshot lives, the 9800X3D anchor.
+
+**Features (plan.md phases 4–6)**
+
+- **Bundles and local pricing (phase 4):** Micro Center and Newegg bundles, ZIP or store selection, local inventory. A design sketch: an opt-in "near a Micro Center?" question, bundles as their own catalog file, and the engine treating a bundle as one purchase that fills CPU + board + memory.
+- **Build comparison page (phase 5):** saved builds side by side (price, FPS, parts).
+- **Price confidence indicators (phase 5)** on result cards, once price validation exists.
+- **Freshness as "checked 42 minutes ago" and a maximum price age (§31).** Cards show the check date and warn after 14 days, but stale prices aren't excluded.
+- **Advanced (phase 6):** price history, price alerts, accounts, more workload profiles, international retailers, laptops.
+
+**UI follow-ups**
+
+- **Budget presets:** at 1440p, $2,000 and $3,000 both round to "About 130 FPS" (the next tier, the RTX 5080, starts near $3,360). Consider $3,500 as the top preset.
+- **Memory warning wording for non-gaming builds.** The `memory_below_preferred` text says "16 GB of memory runs most games well" for every purpose; productivity and general-use builds need their own sentence. (Productivity at $1,100 hits it: 32 GB DDR5 at $553.09 is $3 over its 50% share.)
+- **Ask for the GPU when it's missing.** An upgrade without a current GPU can't estimate gains; the results page could prompt for it up front instead of a warning on every card.

@@ -6,6 +6,7 @@ import { describe, it } from "node:test";
 import { fixtureCatalog } from "../../fixtures/catalog.ts";
 import { buildSnapshot, mergePrices, readPricesCsv, type Inputs } from "../../pipeline/snapshot/snapshot.ts";
 import { parseSnapshot } from "../../src/pages/results/catalog.ts";
+import { cheapestBudget } from "../../src/pages/results/view.ts";
 import { recommend } from "../../src/recommendation/index.ts";
 import { CATALOG_FILES, type Snapshot } from "../../src/types/catalog.ts";
 
@@ -134,5 +135,28 @@ describe("published snapshot (public/data/catalog/)", () => {
       assert.ok(recs.length > 0, `${label}: no recommendations`);
       for (const r of recs) assert.ok(r.total_cost_usd <= request.budget_max_usd, `${label}: over budget`);
     }
+  });
+
+  // docs/demo_script.md: the upgrade demo (Ryzen 5 3600 + RTX 3060 12 GB). If this fails after a price
+  // refresh, re-run the walkthrough and update the script's numbers.
+  it("still tells the upgrade demo's story", () => {
+    const cur = (candidate_id: string) => ({ name: candidate_id, lookup_id: null, candidate_id, specs: {} });
+    const pc = { cpu: cur("ryzen-5-3600"), gpu: cur("rtx-3060-12gb"), motherboard: cur("msi-mag-b550-tomahawk"), memory: cur("corsair-vengeance-lpx-16gb-ddr4-3200-cl16"), psu: cur("corsair-rm750e") };
+    const ask = (purpose: "gaming" | "productivity", budget: number) =>
+      recommend({ mode: "upgrade", purpose, budget_max_usd: budget, ...(purpose === "gaming" ? { resolution: "1440p" as const } : {}), current_system: structuredClone(pc) }, snapshot);
+    // Act 4: $400 is too little; the help offers the cheapest worthwhile upgrade, a GPU, kept under $500.
+    assert.equal(ask("gaming", 400).length, 0, "$400 finds nothing");
+    const cheapest = cheapestBudget({ mode: "upgrade", purpose: "gaming", budget_max_usd: 400, resolution: "1440p", current_system: structuredClone(pc) }, snapshot)!;
+    assert.ok(cheapest && cheapest.total > 400 && cheapest.total < 500, `cheapest upgrade ${cheapest?.total}`);
+    // Act 5: at $1,000 a GPU-only upgrade; the top pick is CPU-limited and says the 3600 becomes the limit.
+    const at1000 = ask("gaming", 1000);
+    assert.ok(at1000.length >= 2 && at1000.every((r) => r.parts.every((p) => p.component === "gpu")), "GPU-only picks at $1,000");
+    const top = at1000.find((r) => r.categories.includes("performance"))!;
+    assert.equal(top.perf_estimate.gaming?.limited_by, "cpu");
+    assert.ok(top.reasons.some((x) => x.type === "keep_part" && x.becomes_limit));
+    // Act 7: productivity at $700: a drop-in AM4 CPU, and a platform change with board + memory.
+    const prod = ask("productivity", 700);
+    assert.ok(prod.some((r) => r.parts.length === 1 && r.parts[0].component === "cpu"), "a drop-in CPU");
+    assert.ok(prod.some((r) => r.reasons.some((x) => x.type === "platform_change")), "a platform change");
   });
 });
