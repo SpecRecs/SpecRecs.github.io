@@ -10,6 +10,7 @@ import type { Recommendation } from "../../types/recommendation.ts";
 import type { Resolution, UserRequest } from "../../types/request.ts";
 import { loadGameFps, loadSnapshot } from "./catalog.ts";
 import { matchCurrent } from "./current.ts";
+import { HelpPanel } from "./HelpPanel.tsx";
 import {
   CATEGORY_LABEL, COMPONENT_LABEL, RESOLUTION_LABEL, answerChips, cheapestBudget, discounts, emptyMessage, isGaming, offerLinks, partNames, perGameFps,
   fpsTier, roundBudgetUp, systemParts, type Discount,
@@ -125,7 +126,7 @@ function Picks({ snapshot, request, title, heading, actions, onChangeBudget }: {
             ))}
           </div>
         )}
-
+      <HelpPanel request={request} recs={recs} currentParts={current?.matched ?? []} nameOf={nameOf} />
     </section>
   );
 }

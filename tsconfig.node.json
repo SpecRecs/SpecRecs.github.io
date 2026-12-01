@@ -6,5 +6,5 @@
     "lib": ["ES2022"],
     "types": ["node"]
   },
-  "include": ["test/**/*.ts", "fixtures", "src/types", "pipeline"]
+  "include": ["test/**/*.ts", "fixtures", "src/types", "pipeline", "worker"]
 }
