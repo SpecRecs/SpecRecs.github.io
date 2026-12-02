@@ -333,6 +333,18 @@ function fastestCards<T extends { gpu: Slot<GpuVariant> | null; family: GpuFamil
   return cards.filter((c) => top > 0 && fps(c) === top).sort((a, b) => cost(a.gpu) - cost(b.gpu));
 }
 
+// The CPU floor for new builds (config.cpu_floor_share): the fastest-in-games priced CPU costing at most
+// the purpose's share of the budget. null when the purpose has no floor or no CPU is that cheap.
+export function cpuFloor(ctx: Context): Cpu | null {
+  const share = ctx.mode === "new" ? ctx.config.cpu_floor_share[ctx.purpose] : undefined;
+  if (!share) return null;
+  return memo(ctx, "cpu-floor", () => {
+    const fps = (c: Cpu) => c.perf.gaming_fps ?? 0;
+    const affordable = priced(ctx, ctx.catalog.cpus).filter((s) => cost(s) <= share * ctx.budget && fps(s.part) > 0);
+    return affordable.reduce<Cpu | null>((best, s) => (!best || fps(s.part) > fps(best) ? s.part : best), null);
+  });
+}
+
 // Every candidate build within budget, deduplicated by the parts bought.
 export function candidates(ctx: Context): Candidate[] {
   const { catalog, current } = ctx;
@@ -340,8 +352,12 @@ export function candidates(ctx: Context): Candidate[] {
   const buyGpu = priced(ctx, catalog.gpu_variants);
   const familyOf = (v: GpuVariant) => ctx.families.get(v.family_id);
 
-  const cpuChoices: (Slot<Cpu> | null)[] =
-    ctx.mode === "new" ? buyCpu : [current.cpu ? { part: current.cpu, price: null } : null, ...buyCpu.filter((s) => s.part.id !== current.cpu?.id)];
+  // New builds: CPUs at least as fast in games as the CPU floor (cpuFloor), then any CPU if none fits.
+  const floor = cpuFloor(ctx);
+  const cpuLists: (Slot<Cpu> | null)[][] =
+    ctx.mode === "upgrade" ? [[current.cpu ? { part: current.cpu, price: null } : null, ...buyCpu.filter((s) => s.part.id !== current.cpu?.id)]]
+    : floor ? [buyCpu.filter((s) => (s.part.perf.gaming_fps ?? 0) >= floor.perf.gaming_fps!), buyCpu]
+    : [buyCpu];
   type GpuChoice = { gpu: Slot<GpuVariant> | null; family: GpuFamily | undefined };
   const cards: GpuChoice[] = buyGpu.map((g) => ({ gpu: g, family: familyOf(g.part) }));
   // Upgrades: null = keep the current GPU. New builds: a graphics card, except for purposes with an
@@ -373,6 +389,7 @@ export function candidates(ctx: Context): Candidate[] {
   // The RGB style wants RGB memory too; a build that can't have it (no RGB kit of its memory type, or over
   // budget with one) falls back to plain memory, and the card says so.
   const memoryChoices = style === "rgb" ? [true, false] : [false];
+  for (const cpuChoices of cpuLists) {
   for (const gpuChoices of gpuLists) {
   for (const filters of passes) {
     for (const [cap, storageCap] of caps) {
@@ -393,6 +410,7 @@ export function candidates(ctx: Context): Candidate[] {
       }
       if (out.size) return [...out.values()];
     }
+  }
   }
   }
   return [];

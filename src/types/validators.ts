@@ -247,6 +247,7 @@ export const reason = tagged<Reason>("type", {
     type: literal("platform_change"), requires: arr(category(), { nonEmpty: true }), cost_usd: usd(),
   }),
   bundled_cooler: obj<Of<Reason, "bundled_cooler">>({ type: literal("bundled_cooler"), cpu_name: str() }),
+  cpu_floor: obj<Of<Reason, "cpu_floor">>({ type: literal("cpu_floor"), cpu_name: str(), budget_max_usd: num({ min: 0 }) }),
   integrated_graphics: obj<Of<Reason, "integrated_graphics">>({ type: literal("integrated_graphics"), cpu_name: str(), card_from_budget_usd: num({ min: 0 }) }),
   cooler_upgrade: obj<Of<Reason, "cooler_upgrade">>({
     type: literal("cooler_upgrade"), cooler_name: str(), rank: count(), of: count(),

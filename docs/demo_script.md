@@ -220,7 +220,9 @@ Both cards also have a 2 TB drive, a power supply, the **NZXT H5 Flow RGB (2024)
    looks at builds close to the fastest your budget allows.
 3. **The CPUs fit the graphics cards.** Both are X3D gaming CPUs with plenty of headroom (the 7800X3D can
    drive about 205 FPS, well above the card's 148). The site leaves room for CPU-heavy games and a future
-   graphics card upgrade.
+   graphics card upgrade, and both cards say so: "At a $5,000 budget, the AMD Ryzen 7 7800X3D is faster in
+   games than this graphics card needs today…". Big gaming budgets always get a fast gaming CPU, even at 4K,
+   where the graphics card sets the frame rate.
 4. **Today's savings vs. tomorrow's upgrade.** One of card 1's reasons: "AM5 will get new CPUs, so you can
    upgrade the CPU later without a new motherboard or memory." Card 2's note: "No new CPUs are planned for
    AM4, so a future CPU upgrade would also need a new motherboard and memory." Part of the price gap is

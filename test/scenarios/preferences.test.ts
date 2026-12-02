@@ -172,6 +172,22 @@ describe("preference sweep: new builds", () => {
 
   // General use: integrated graphics below card_from_budget_usd, then a graphics card within
   // card_budget_share of the budget, the fastest that share buys, so the card grows with the budget.
+  // The CPU floor (config.cpu_floor_share): a big gaming budget buys a fast gaming CPU even at 4K, where the
+  // graphics card sets the frame rate and every CPU ties (a 5600X and 9600X won there before).
+  it("gives big gaming budgets an X3D CPU at every resolution, and says why when the card is the limit", () => {
+    let seen = 0;
+    for (const { request, recs, label } of withRecs) {
+      if (!request.purpose!.startsWith("gaming") || request.budget_max_usd! < 4000 || request.budget_max_usd! > 5000) continue;
+      if (request.size_pref !== "none" || request.style_pref !== "none") continue;
+      for (const r of recs) {
+        seen++;
+        assert.match(part(r, "cpu") ?? "", /x3d/, `${label}: ${part(r, "cpu")}`);
+        if (r.perf_estimate.gaming?.limited_by === "gpu") assert.ok(r.reasons.some((x) => x.type === "cpu_floor"), `${label}: no cpu_floor reason`);
+      }
+    }
+    assert.ok(seen > 0);
+  });
+
   it("uses integrated graphics for general use, then a card that grows with the budget", () => {
     const rule = DEFAULT_ENGINE_CONFIG.integrated_graphics.general!;
     const cardFps = new Map<string, { b: number; fps: number }[]>();

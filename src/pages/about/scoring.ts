@@ -97,6 +97,10 @@ export function budgetRules(config: EngineConfig): RuleRow[] {
       detail: `The cheapest case in your style that kept the CPU and graphics card at ${config.case_airflow_max_c} °C or less on average in GamersNexus's tests. Showcase style: the priciest showcase case costing up to ${pct(config.style_case_budget_share.showcase ?? 0)} of the budget.`,
     },
     {
+      rule: "Gaming CPU",
+      detail: `New gaming builds use a CPU at least as fast in games as the fastest one costing up to ${pct(config.cpu_floor_share.gaming ?? 0)} of the budget, so big budgets get a fast gaming CPU even when the graphics card sets the frame rate (as at 4K).`,
+    },
+    {
       rule: "CPU headroom",
       detail: `New gaming builds only count a CPU as keeping up with the graphics card when it can run ${Math.round((config.cpu_headroom - 1) * 100)}% faster than the card, leaving room for CPU-heavy games and a later card upgrade. Cards show the real estimate.`,
     },

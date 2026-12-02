@@ -69,6 +69,11 @@ export interface EngineConfig {
   // card_from_budget_usd; from there they buy a graphics card costing at most card_budget_share of the
   // budget. Either way, when nothing fits, the other choice is tried. Purposes not listed always buy a card.
   integrated_graphics: Partial<Record<Purpose, { card_from_budget_usd: number; card_budget_share: number }>>;
+  // New builds for these purposes use a CPU at least as fast in games (gaming_fps) as the fastest priced CPU
+  // costing at most this share of the budget, so a big budget gets a fast gaming CPU even when the graphics
+  // card limits today's FPS (at 4K every CPU ties): for 1% lows, CPU-heavy games and a later card upgrade.
+  // When no build fits with such a CPU, any CPU is allowed.
+  cpu_floor_share: Partial<Record<Purpose, number>>;
   cooler: { hot_cpu_tdp_w: number; budget_share: Record<Purpose, number>; hot_budget_share: Record<Purpose, number> };
   // Prices older than this, relative to the newest price in the catalog, get a price_stale warning.
   stale_price_days: number;
@@ -104,6 +109,7 @@ assertValid(
     value_floor: num({ min: 0, max: 1 }),
     case_airflow_max_c: num({ min: 0 }),
     style_case_budget_share: record(STYLE_TAGS, num({ min: 0, max: 1 })),
+    cpu_floor_share: record(PURPOSES, num({ min: 0, max: 1 })),
     integrated_graphics: record(PURPOSES, obj<{ card_from_budget_usd: number; card_budget_share: number }>({ card_from_budget_usd: num({ min: 0 }), card_budget_share: num({ min: 0, max: 1 }) })),
     cooler: obj<EngineConfig["cooler"]>({
       hot_cpu_tdp_w: num({ min: 0 }),

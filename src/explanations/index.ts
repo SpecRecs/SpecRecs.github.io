@@ -52,6 +52,8 @@ export function explain(reason: Reason): string {
       return `The ${reason.case_name} keeps parts cool: #${reason.rank} of ${reason.of} cases in GamersNexus's thermal tests at the same noise level.`;
     case "bundled_cooler":
       return `Uses the cooler that comes in the box with the ${reason.cpu_name}, so there's no cooler to buy.`;
+    case "cpu_floor":
+      return `At a ${usd(reason.budget_max_usd)} budget, the ${reason.cpu_name} is faster in games than this graphics card needs today: smoother in CPU-heavy games, with room for a faster card later.`;
     case "integrated_graphics":
       return `No graphics card: the ${reason.cpu_name}'s built-in graphics handle everyday use and video, but not modern games. Budgets from ${usd(reason.card_from_budget_usd)} add a graphics card.`;
   }

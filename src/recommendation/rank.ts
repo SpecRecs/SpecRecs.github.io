@@ -14,7 +14,7 @@
 import type { PartCategory } from "../types/common.ts";
 import type { Cpu } from "../types/parts.ts";
 import type { Reason, Recommendation, RecommendationCategory, RecommendedPart, Warning } from "../types/recommendation.ts";
-import { coolsWell, type Candidate, type Context, type Slot } from "./builds.ts";
+import { coolsWell, cpuFloor, type Candidate, type Context, type Slot } from "./builds.ts";
 import { TERMS, type Term } from "./config.ts";
 import { gainPct, gamingEstimate, metric, perfEstimate, type System } from "./perf.ts";
 
@@ -218,6 +218,13 @@ export function toRecommendation(ctx: Context, s: Scored, categories: Recommenda
   }
   if (c.cpu?.price && c.cpu.part.bundled_cooler === true && !has("cooler") && (!upgrade || !current.cooler)) {
     reasons.push({ type: "bundled_cooler", cpu_name: c.cpu.part.name });
+  }
+  // The CPU floor bought more CPU than today's FPS needs: say why (only when the card is the limit, which
+  // is when a cheaper CPU would have shown the same frame rate).
+  const floor = cpuFloor(ctx);
+  const est = gamingEstimate(s.system, ctx.resolution);
+  if (floor && c.cpu?.price && est?.limited_by === "gpu" && (c.cpu.part.perf.gaming_fps ?? 0) >= floor.perf.gaming_fps!) {
+    reasons.push({ type: "cpu_floor", cpu_name: c.cpu.part.name, budget_max_usd: ctx.budget });
   }
   const igpu = ctx.mode === "new" ? ctx.config.integrated_graphics[ctx.purpose] : undefined;
   if (igpu && !c.gpu && c.cpu?.price) {
