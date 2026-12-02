@@ -22,8 +22,8 @@ export function WelcomeNotice() {
         SpecRecs is a class project, so it may not be actively maintained. Use its picks as a starting point,
         and double-check prices and compatibility before you buy.
       </p>
-      <p>
-        Want a hand? I'm happy to help people pick out parts: <a href="/help.html" onClick={markNoticeSeen}>send me a message</a>, or use{" "}
+      <p className="welcome-note">
+        Want a hand? I'm happy to help you pick out parts: <a href="/help.html" onClick={markNoticeSeen}>send me a message</a>, or use{" "}
         <strong>Get personalized help</strong> on the results page to include your builds.
       </p>
       <p className="welcome-sign">Paul Lintzen</p>

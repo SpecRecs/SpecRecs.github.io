@@ -130,7 +130,7 @@ export function About() {
             <a href="https://gpuark.com/" target="_blank" rel="noopener">GPU Ark</a> (CC BY 4.0) and{" "}
             <a href="https://github.com/docyx/pc-part-dataset" target="_blank" rel="noopener">docyx/pc-part-dataset</a> (MIT).
           </li>
-          <li><strong>Logo font:</strong> Monoton by Vernon Adams, under the <a href="/fonts/OFL.txt">SIL Open Font License</a>.</li>
+          <li><strong>Fonts:</strong> Monoton by Vernon Adams (logo) and Caveat by The Caveat Project Authors (handwritten notes), both under the SIL Open Font License (<a href="/fonts/OFL.txt">Monoton</a>, <a href="/fonts/OFL-caveat.txt">Caveat</a>).</li>
         </ul>
       </section>
 
