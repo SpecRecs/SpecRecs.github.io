@@ -66,6 +66,31 @@ const mapDocyxStorage = (r: DocyxStorage): Part => {
 // "manual" shows a form. Dataset sources also keep their manual form as a fallback. bench names the
 // Blender score list (data/bench.json) to attach. To add a data source, add an entry.
 export const SOURCES = {
+  cpu: {
+    label: "CPU",
+    kind: "tpu",
+    endpoint: `${TPU}/cpu-specs/api/v1/chips`,
+    fallback: { file: "cpu", mapResult: mapDocyxCpu },
+    bench: "cpu",
+    example: "Ryzen 7 7800X3D",
+    mapResult: (r: TpuCpu): Part => ({
+      id: String(r.id),
+      name: r.name,
+      subtitle: [r.manufacturer, r.codename, r.released].filter(Boolean).join(" · "),
+      url: r.url,
+      source: "TechPowerUp",
+      perf: null,
+      specs: [
+        ["Cores / threads", `${fmt(r.cores)} / ${fmt(r.threads)}`],
+        ["Base clock", fmt(r.baseClockMhz, " MHz")],
+        ["L3 cache", fmtCache(r.cacheL3Kb)],
+        ["Process", fmt(r.processNm, " nm")],
+        ["Memory", `${fmt(r.memChannels)}ch @ ${fmt(r.memSpeedMhz, " MHz")}`],
+        ["TDP", fmt(r.tdpW, " W")],
+        ["Socket", r.socket ?? "—"],
+      ],
+    }),
+  },
   gpu: {
     label: "GPU",
     kind: "tpu",
@@ -92,31 +117,6 @@ export const SOURCES = {
         ["RT / Tensor cores", `${fmt(r.rtCores)} / ${fmt(r.tensorCores)}`],
         ["TDP", fmt(r.tdp, " W")],
         ["Interface", r.interface ?? "—"],
-      ],
-    }),
-  },
-  cpu: {
-    label: "CPU",
-    kind: "tpu",
-    endpoint: `${TPU}/cpu-specs/api/v1/chips`,
-    fallback: { file: "cpu", mapResult: mapDocyxCpu },
-    bench: "cpu",
-    example: "Ryzen 7 7800X3D",
-    mapResult: (r: TpuCpu): Part => ({
-      id: String(r.id),
-      name: r.name,
-      subtitle: [r.manufacturer, r.codename, r.released].filter(Boolean).join(" · "),
-      url: r.url,
-      source: "TechPowerUp",
-      perf: null,
-      specs: [
-        ["Cores / threads", `${fmt(r.cores)} / ${fmt(r.threads)}`],
-        ["Base clock", fmt(r.baseClockMhz, " MHz")],
-        ["L3 cache", fmtCache(r.cacheL3Kb)],
-        ["Process", fmt(r.processNm, " nm")],
-        ["Memory", `${fmt(r.memChannels)}ch @ ${fmt(r.memSpeedMhz, " MHz")}`],
-        ["TDP", fmt(r.tdpW, " W")],
-        ["Socket", r.socket ?? "—"],
       ],
     }),
   },
