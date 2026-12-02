@@ -46,11 +46,13 @@ const pick = (recs: Recommendation[], c: string) => recs.find((r) => r.categorie
 describe("preference sweep: new builds", () => {
   it("covers the grid", () => assert.ok(newRuns.length > 900 && withRecs.length > 700, `${newRuns.length} runs, ${withRecs.length} with builds`));
 
-  it("stays within budget, adds up, and buys every part", () => {
+  it("stays within budget, adds up, and buys every part (general use may skip the GPU for integrated graphics)", () => {
     for (const { request, recs, label } of withRecs) for (const r of recs) {
       assert.ok(r.total_cost_usd <= request.budget_max_usd! + 0.005, `${label}: over budget`);
       assert.ok(Math.abs(r.parts.reduce((t, p) => t + (p.price_usd ?? 0), 0) - r.total_cost_usd) < 0.02, `${label}: total`);
-      for (const c of ["cpu", "gpu", "motherboard", "memory", "psu", "case", "storage"]) assert.ok(part(r, c), `${label}: no ${c}`);
+      for (const c of ["cpu", "motherboard", "memory", "psu", "case", "storage"]) assert.ok(part(r, c), `${label}: no ${c}`);
+      const igpu = request.purpose === "general" && find(cat.cpus, part(r, "cpu"))?.integrated_graphics === true;
+      assert.ok(part(r, "gpu") || igpu, `${label}: no gpu`);
     }
   });
 
@@ -76,8 +78,12 @@ describe("preference sweep: new builds", () => {
       const perf = pick(recs, "performance");
       (series.get(key) ?? series.set(key, []).get(key)!).push({ b: request.budget_max_usd!, p: perf ? primary(request.purpose!, perf) : null });
     }
+    // General use is judged on single-thread speed, but from card_from_budget_usd part of the budget goes
+    // to a graphics card instead, so the CPU may step down once, at that switch.
+    const cardFrom = DEFAULT_ENGINE_CONFIG.integrated_graphics.general!.card_from_budget_usd;
     for (const [key, rows] of series) for (let i = 1; i < rows.length; i++) {
       if (rows[i - 1].p === null) continue;
+      if (key.startsWith("general ") && rows[i - 1].b < cardFrom && rows[i].b >= cardFrom) continue;
       assert.ok(rows[i].p !== null && rows[i].p! >= rows[i - 1].p!, `${key}: $${rows[i - 1].b} ${rows[i - 1].p} -> $${rows[i].b} ${rows[i].p}`);
     }
   });
@@ -164,17 +170,36 @@ describe("preference sweep: new builds", () => {
 
   // ---- Known issues (2026-12-01): not planned for now ----
 
-  it("uses integrated graphics for general use and productivity", { todo: "every new build buys a GPU (at least $390), even with a CPU that has integrated graphics" }, () => {
+  // General use: integrated graphics below card_from_budget_usd, then a graphics card within
+  // card_budget_share of the budget, the fastest that share buys, so the card grows with the budget.
+  it("uses integrated graphics for general use, then a card that grows with the budget", () => {
+    const rule = DEFAULT_ENGINE_CONFIG.integrated_graphics.general!;
+    const cardFps = new Map<string, { b: number; fps: number }[]>();
+    let integrated = 0, cards = 0;
     for (const { request, recs, label } of withRecs) {
-      if (request.purpose !== "general" && request.purpose !== "productivity") continue;
-      assert.ok(recs.some((r) => !part(r, "gpu")), `${label}: every card buys a GPU`);
+      if (request.purpose !== "general") continue;
+      const budget = request.budget_max_usd!;
+      for (const r of recs) {
+        const gpu = r.parts.find((p) => p.component === "gpu");
+        if (budget < rule.card_from_budget_usd) {
+          assert.ok(!gpu, `${label}: a card below $${rule.card_from_budget_usd}`);
+          assert.equal(find(cat.cpus, part(r, "cpu"))?.integrated_graphics, true, `${label}: no display output`);
+          assert.ok(r.reasons.some((x) => x.type === "integrated_graphics"), `${label}: the card doesn't say why there's no GPU`);
+          integrated++;
+        } else {
+          assert.ok(gpu, `${label}: no card`);
+          assert.ok(gpu.price_usd! <= rule.card_budget_share * budget + 0.005, `${label}: ${familyOf(r)} $${gpu.price_usd}`);
+          cards++;
+        }
+      }
+      const best = pick(recs, "best_fit");
+      const key = `${request.resolution} ${request.size_pref} ${request.style_pref}`;
+      if (best && budget >= rule.card_from_budget_usd) (cardFps.get(key) ?? cardFps.set(key, []).get(key)!).push({ b: budget, fps: best.perf_estimate.gaming?.fps ?? 0 });
     }
-  });
-
-  it("doesn't buy a high-end GPU for general use", { todo: "general use: top performance breaks single-thread ties on the gaming term, so a big budget buys an RTX 5080" }, () => {
-    for (const { request, recs, label } of withRecs) for (const r of recs) {
-      if (request.purpose !== "general" || !part(r, "gpu")) continue;
-      assert.ok(r.parts.find((p) => p.component === "gpu")!.price_usd! <= 0.4 * r.total_cost_usd, `${label}: ${familyOf(r)}`);
+    assert.ok(integrated > 0 && cards > 0, `${integrated} integrated, ${cards} with a card`);
+    for (const [key, rows] of cardFps) {
+      for (let i = 1; i < rows.length; i++) assert.ok(rows[i].fps >= rows[i - 1].fps, `${key}: $${rows[i - 1].b} ${rows[i - 1].fps} FPS -> $${rows[i].b} ${rows[i].fps}`);
+      if (rows.length > 2) assert.ok(rows.at(-1)!.fps > rows[0].fps, `${key}: the card never improves`);
     }
   });
 
@@ -215,6 +240,8 @@ describe("preference sweep: upgrades", () => {
     "Ryzen 5 3600 + RTX 3060": { cpu: cur("ryzen-5-3600"), gpu: cur("rtx-3060-12gb"), motherboard: cur("msi-mag-b550-tomahawk"), memory: cur("corsair-vengeance-lpx-16gb-ddr4-3200-cl16"), psu: cur("corsair-rm750e") },
     "Ryzen 5 5600X + RX 6700 XT": { cpu: cur("ryzen-5-5600x"), gpu: cur("rx-6700-xt"), motherboard: cur("msi-mag-b550-tomahawk"), memory: cur("corsair-vengeance-lpx-32gb-ddr4-3200-cl16"), psu: cur("corsair-rm750e") },
     "Core i5-12400F + RTX 3070": { cpu: cur("core-i5-12400f"), gpu: cur("rtx-3070"), motherboard: cur("msi-pro-b760m-a-wifi-ddr4"), memory: cur("corsair-vengeance-lpx-16gb-ddr4-3200-cl16"), psu: cur("msi-mag-a650bn") },
+    // A CPU the catalog doesn't have, so no gaming benchmark.
+    "Core i7-8700K + RTX 3070": { cpu: { name: "Intel Core i7-8700K", lookup_id: null, candidate_id: null, specs: {} }, gpu: cur("rtx-3070"), psu: cur("msi-mag-a650bn") },
     "Ryzen 7 7800X3D + RTX 4070": { cpu: cur("ryzen-7-7800x3d"), gpu: cur("rtx-4070"), motherboard: cur("asus-prime-b850-plus-wifi"), memory: cur("crucial-pro-32gb-ddr5-5600-cl46"), psu: cur("corsair-rm850e") },
     "Ryzen 5 3600 + RTX 2060 Super, nothing else known": { cpu: cur("ryzen-5-3600"), gpu: cur("rtx-2060-super") },
   };
@@ -245,7 +272,7 @@ describe("preference sweep: upgrades", () => {
     }
   });
 
-  // A current CPU without gaming benchmarks (the i5-12400F): the estimates assume it keeps up with the GPU,
+  // A current CPU without gaming benchmarks (the i7-8700K, not in the catalog): the estimates assume it keeps up with the GPU,
   // so the 15% minimum still applies, and every card says so. Before, every card swapped the CPU (a $245
   // i5-14600K the RTX 3070 limits anyway) with no gain shown.
   it("measures upgrades from a CPU without gaming benchmarks, and says what it assumed", () => {

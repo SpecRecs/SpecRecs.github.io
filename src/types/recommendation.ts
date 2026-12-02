@@ -46,6 +46,9 @@ export type Reason =
   | { type: "preference_match"; preference: "size" | "style"; component: PartCategory; value: string }
   // The build uses the cooler that ships with its new CPU instead of buying one.
   | { type: "bundled_cooler"; cpu_name: string }
+  // A new general-use build with no graphics card: the CPU's integrated graphics drive the display
+  // (config.integrated_graphics). card_from_budget_usd: the budget from which builds add a card.
+  | { type: "integrated_graphics"; cpu_name: string; card_from_budget_usd: number }
   // The cooler allowance (config.cooler) bought a better cooler than the cheapest that fits: how much cooler
   // it keeps the CPU than that one (null when GN didn't test it), and the extra cost.
   | { type: "cooler_upgrade"; cooler_name: string; rank: number; of: number; compared_to: { cooler_name: string; delta_c: number; extra_usd: number } | null }

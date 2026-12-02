@@ -1,6 +1,7 @@
 // Loads the published candidate snapshot (public/data/catalog/, written by M5's npm run snapshot) and
 // checks it before the engine sees it, so a bad deploy shows an error instead of wrong builds.
-import { CATALOG_FILES, type Catalog, type GameFps, type Manifest, type Snapshot } from "../../types/catalog.ts";
+import { CATALOG_FILES, type Catalog, type GameFps, type Manifest, type Price, type Snapshot } from "../../types/catalog.ts";
+import type { IsoDate } from "../../types/common.ts";
 import { formatIssues, validate } from "../../types/validate.ts";
 import { gameFps as gameFpsCheck, manifest as manifestCheck, validateCatalog } from "../../types/validators.ts";
 
@@ -16,6 +17,22 @@ export function parseSnapshot(files: Record<string, unknown>): Snapshot {
   return { ...catalog, manifest: files.manifest as Manifest };
 }
 
+// A sale that ended before today is gone: use the regular price again and drop the sale fields, so
+// builds and cards don't count on it. discount_ends is the last valid day (inclusive).
+export function expireDiscounts(prices: Price[], today: IsoDate): Price[] {
+  return prices.map((p) => {
+    if (!p.discount_ends || p.discount_ends >= today || p.regular_price_usd === undefined) return p;
+    const { regular_price_usd, discount_ends: _ends, promo_code: _code, ...rest } = p;
+    return { ...rest, price_usd: regular_price_usd };
+  });
+}
+
+// Today in the visitor's time zone, as YYYY-MM-DD.
+function localToday(): IsoDate {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}` as IsoDate;
+}
+
 let pending: Promise<Snapshot> | undefined;
 
 // Fetched once per page load.
@@ -27,7 +44,8 @@ export function loadSnapshot(): Promise<Snapshot> {
       if (!res.ok) throw new Error(`${DIR}${name}.json: HTTP ${res.status}`);
       return [name, await res.json()] as const;
     }));
-    return parseSnapshot(Object.fromEntries(bodies));
+    const snapshot = parseSnapshot(Object.fromEntries(bodies));
+    return { ...snapshot, prices: expireDiscounts(snapshot.prices, localToday()) };
   })();
   pending.catch(() => { pending = undefined; }); // let a retry fetch again
   return pending;

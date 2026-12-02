@@ -217,6 +217,10 @@ export function toRecommendation(ctx: Context, s: Scored, categories: Recommenda
   if (c.cpu?.price && c.cpu.part.bundled_cooler === true && !has("cooler") && (!upgrade || !current.cooler)) {
     reasons.push({ type: "bundled_cooler", cpu_name: c.cpu.part.name });
   }
+  const igpu = ctx.mode === "new" ? ctx.config.integrated_graphics[ctx.purpose] : undefined;
+  if (igpu && !c.gpu && c.cpu?.price) {
+    reasons.push({ type: "integrated_graphics", cpu_name: c.cpu.part.name, card_from_budget_usd: igpu.card_from_budget_usd });
+  }
   if (c.case?.price && request.size_pref && request.size_pref !== "none" && c.case.part.size_class === request.size_pref) {
     reasons.push({ type: "preference_match", preference: "size", component: "case", value: request.size_pref });
   }

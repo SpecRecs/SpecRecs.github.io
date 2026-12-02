@@ -93,6 +93,7 @@ export interface Report {
   cpuWithoutMulti: string[];
   cpuWithoutSingle: string[];
   cpuWithoutGamingFps: string[];
+  cpuFpsEstimated: string[];
   gn: { reference: string; referenceFps: number; anchorFps: number; anchorGpu: string; games: string[]; used: { id: string; fps: number; raw: number; games: number }[];
     tooFewGames: string[]; notInCatalog: string[]; skippedVariants: string[]; unknownLabels: string[] };
   gnGpu: {
@@ -111,6 +112,26 @@ export interface Report {
 }
 
 const curated = (row: PartRow) => row.source ?? `curated: ${SOURCE_DIR} (${CURATED_ON})`;
+
+// A CPU GN didn't chart gets its gaming FPS from the measured CPU closest to it in PassMark single-thread
+// speed, scaled by the single-thread ratio. Only like is compared with like: the same maker, and X3D
+// (extra cache, which single-thread scores don't show) only with X3D. Changes cpus in place.
+export function estimateGamingFps(cpus: Cpu[]) {
+  const x3d = (c: Cpu) => /x3d/i.test(c.id);
+  const measured = cpus.filter((c) => c.perf.gaming_fps !== null && c.perf.single !== null);
+  for (const c of cpus) {
+    if (c.perf.gaming_fps !== null || c.perf.single === null) continue;
+    const single = c.perf.single;
+    const near = measured
+      .filter((m) => m.manufacturer === c.manufacturer && x3d(m) === x3d(c))
+      .sort((a, b) => Math.abs(a.perf.single! - single) - Math.abs(b.perf.single! - single))[0];
+    if (!near) continue;
+    const ratio = single / near.perf.single!;
+    c.perf.gaming_fps = Math.round(near.perf.gaming_fps! * ratio);
+    c.perf.source = c.perf.source.replace("gaming_fps: none",
+      `gaming_fps: estimated, ${near.name} ${near.perf.gaming_fps} × PassMark single-thread ratio ${ratio.toFixed(3)}`);
+  }
+}
 
 // One FPS from the GPU sheet and GamersNexus (already on the sheet's scale), weighted by evidence: GN by
 // its game count, the sheet by SHEET_WEIGHT. Either source alone is used as is (GN needs GN_MIN_GAMES).
@@ -183,7 +204,7 @@ export function buildCandidates(inputs: Inputs): { catalog: Omit<Catalog, "price
 
   // CPUs: single from PassMark and multi from Blender, both normalized to the 5600X. gaming_fps from the
   // sheet when it gives one (a manual override), otherwise from GamersNexus when the CPU appears in
-  // enough games.
+  // enough games, otherwise estimated from single-thread speed (estimateGamingFps).
   const cpus: Cpu[] = (inputs.sheets.cpus as CpuRow[]).map(({ gaming_fps: sheetFps, blender_name, passmark_name, ...row }) => {
     const b: BlenderScore | undefined = blender_name ? blender.scores.get(blender_name) : undefined;
     if (blender_name && !b) throw new Error(`cpus ${row.id}: no "${blender_name}" in ${BENCH}`);
@@ -203,6 +224,7 @@ export function buildCandidates(inputs: Inputs): { catalog: Omit<Catalog, "price
       source: curated(row),
     };
   });
+  estimateGamingFps(cpus);
 
   const plain = <T>(file: PartFile) => (inputs.sheets[file] as PartRow[]).map((row) => ({ ...row, source: curated(row) }) as T);
   const gnCoolers = inputs.gnCoolerCsv ? readGnCoolerCsv(inputs.gnCoolerCsv) : new Map();
@@ -315,6 +337,7 @@ function makeReport(catalog: Omit<Catalog, "prices">, sheet: GpuSheetRow[], used
     cpuWithoutMulti: catalog.cpus.filter((c) => c.perf.multi === null).map((c) => c.id),
     cpuWithoutSingle: catalog.cpus.filter((c) => c.perf.single === null).map((c) => c.id),
     cpuWithoutGamingFps: catalog.cpus.filter((c) => c.perf.gaming_fps === null).map((c) => c.id),
+    cpuFpsEstimated: catalog.cpus.filter((c) => c.perf.source.includes("gaming_fps: estimated")).map((c) => `${c.id} ${c.perf.gaming_fps}`),
     unusedSheetRows: sheet.filter((r) => !used.has(r)).map((r) => `line ${r.line}: ${r.name} (${r.vram_gb} GB)`),
     nullFields,
     comparisonOnlyGpus: catalog.gpu_families.filter((g) => !withVariant.has(g.id)).map((g) => g.id),
@@ -348,7 +371,8 @@ export function reportMarkdown(r: Report): string {
     "## Score gaps",
     "",
     `- **GPU families without FPS** (not on the GPU sheet): ${list(r.gpuWithoutFps)}`,
-    `- **CPUs without gaming_fps** (not in enough GamersNexus 1080p charts): ${list(r.cpuWithoutGamingFps)}`,
+    `- **CPUs without gaming_fps** (not in enough GamersNexus 1080p charts, and no PassMark score to estimate from): ${list(r.cpuWithoutGamingFps)}`,
+    `- **CPU gaming_fps estimated** (closest measured CPU of the same maker and X3D class, times the PassMark single-thread ratio): ${list(r.cpuFpsEstimated)}`,
     `- **CPUs without a multi index** (not in Blender Open Data): ${list(r.cpuWithoutMulti)}`,
     `- **CPUs without a single index** (not on PassMark's single-thread chart): ${list(r.cpuWithoutSingle)}`,
     "- **Not sourced for any part yet:** GPU `rt`.",
@@ -449,6 +473,7 @@ function main() {
   console.log(`CPU gaming_fps from GamersNexus: ${report.gn.used.length} of ${report.counts.cpus} (${report.gn.games.length} games)`);
   console.log(`Case thermals from GamersNexus: ${catalog.cases.filter((c) => c.thermals).length} of ${report.counts.cases}`);
   console.log(`Cooler thermals from GamersNexus: ${catalog.coolers.filter((c) => c.thermals).length} of ${report.counts.coolers}`);
+  if (report.cpuFpsEstimated.length) console.log(`CPU gaming_fps estimated from PassMark: ${report.cpuFpsEstimated.join(", ")}`);
   if (report.cpuWithoutGamingFps.length) console.log(`CPUs without gaming_fps: ${report.cpuWithoutGamingFps.join(", ")}`);
 }
 

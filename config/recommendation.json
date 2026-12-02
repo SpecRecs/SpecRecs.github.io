@@ -9,6 +9,9 @@
   "style_case_budget_share": {
     "showcase": 0.04
   },
+  "integrated_graphics": {
+    "general": { "card_from_budget_usd": 1300, "card_budget_share": 0.3 }
+  },
   "cooler": {
     "hot_cpu_tdp_w": 120,
     "budget_share": {

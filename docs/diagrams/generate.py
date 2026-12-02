@@ -106,7 +106,7 @@ def architecture():
     panel(s, 460, 170, 670, 600, BLUE, "OFFLINE PIPELINE", "Node/TypeScript · run locally, then committed")
     box(s, 484, 244, 300, 134, "Lookup data", ["npm run data", "961 CPUs · 2,445 GPUs"], module="M1", mono=(0,))
     box(s, 484, 392, 300, 190, "Specs & performance", ["npm run candidates", "24 CPUs · 65 GPU models", "FPS: score sheet + GN blend", "Per-game FPS · CPU indexes"], module="M1", mono=(0,))
-    box(s, 484, 598, 300, 160, "Pricing", ["prices_manual.csv", "112 in-stock offers + discounts", "~Scraper and daily job paused"], module="M3", mono=(0,))
+    box(s, 484, 598, 300, 160, "Pricing", ["prices_manual.csv", "160 in-stock offers + discounts", "~Scraper and daily job paused"], module="M3", mono=(0,))
     box(s, 822, 392, 284, 222, "Snapshot & validation", ["npm run snapshot", "Checks data against types", "Refuses big count drops,", ">60% price moves, expired", "discounts; keeps good data"], module="M5", mono=(0,))
 
     # Snapshot
@@ -114,7 +114,7 @@ def architecture():
     s.text(1178, 428, "Versioned snapshot", size=21, weight=700, fill=INK)
     for i, t in enumerate(["public/data/catalog/", "+ manifest.json", "public/data/*.json"]):
         s.text(1178, 460 + 24 * i, t, size=16, fill=BODY, family=MONO)
-    s.text(1178, 548, "40973a4ecdfc · Dec 1, 2026", size=15, fill=MUTED)
+    s.text(1178, 548, "2f0ab7a3f226 · Dec 1, 2026", size=15, fill=MUTED)
     s.text(1178, 574, "Deployed to GitHub Pages", size=15, fill=MUTED)
     s.text(1178, 596, "on every push to main", size=15, fill=MUTED)
 
@@ -149,7 +149,7 @@ def architecture():
     s.rect(60, 790, 1800, 56, fill=TINT[PURPLE][0], stroke=TINT[PURPLE][1], rx=14)
     s.badge(84, 805, "M0", PURPLE)
     s.text(146, 825, "Shared types, validators & fixtures (src/types/)", size=20, weight=700, fill=INK)
-    s.text(720, 825, "One contract imported by the pipeline, the engines and the UI. 260 automated tests.", size=18, fill=BODY)
+    s.text(720, 825, "One contract imported by the pipeline, the engines and the UI. 265 automated tests.", size=18, fill=BODY)
     s.rect(60, 858, 1800, 56, fill=TINT[AMBER][0], stroke=TINT[AMBER][1], rx=14)
     s.text(84, 893, "Tunable rules (config/*.json)", size=20, weight=700, fill=INK)
     s.text(720, 893, "Scoring weights · memory & storage tiers · CPU headroom · value floor · platforms · gates", size=18, fill=BODY)
@@ -189,7 +189,7 @@ def ownership():
         ("M2", "Compatibility engine", "TypeScript · pure functions", ["src/compatibility/", "config/compatibility.json"],
          ["checkBuild(parts): 12 hard rules", "pass · fail · unknown, never assumed", "Every rule has pass + fail tests"]),
         ("M3", "Pricing", "Pangoly, copied by hand", ["pipeline/prices/", "data/source/prices_*.csv"],
-         ["112 in-stock prices + discounts", "Scraper + daily job built, paused:", "Cloudflare blocks automated access"]),
+         ["160 in-stock prices + discounts", "Scraper + daily job built, paused:", "Cloudflare blocks automated access"]),
         ("M4", "Recommendation engine", "TypeScript · in the browser", ["src/recommendation/ src/explanations/", "config/  test/scenarios/"],
          ["recommend(request, snapshot)", "Best fit · best value · top performance", "Reasons + warnings in plain text"]),
         ("M5", "Snapshot & validation", "Node/TypeScript + CI", ["pipeline/snapshot/  public/data/", ".github/workflows/"],
@@ -218,7 +218,7 @@ def ownership():
     s.text(x + 18, y + 46, "Ground rules", size=22, weight=700, fill=INK)
     rules = ["Edit only your own directories", "Contract changes go through M0", "Tunable numbers live in config/",
              "No network calls from the engines", "~My PC's live TechPowerUp search is", "~the one open exception (plan §9)",
-             "npm test: 258 tests pass, 2 todo"]
+             "npm test: 265 tests pass"]
     for j, r in enumerate(rules):
         note = r.startswith("~")
         s.text(x + 18 + (14 if note else 0), y + 84 + 28 * j, ("" if note else "• ") + r.lstrip("~"), size=15 if note else 17, fill=MUTED if note else BODY)
@@ -239,18 +239,18 @@ def status():
          ["Types + validators: parts, prices, requests, results", "Fixture catalog and requests for tests"], ["—"]),
         ("M1", "Specs & performance", built,
          ["Lookup: 961 CPUs · 2,445 GPUs (docyx, GPU Ark)", "Candidates: 24 CPUs · 65 GPUs, sheet + GN FPS"],
-         ["Ray-tracing scores (none yet)", "Card lengths for 12 of 43 cards; 5 CPU estimates"]),
+         ["Ray-tracing scores (none yet)", "Card lengths for 12 of 43 cards"]),
         ("M2", "Compatibility engine", built,
          ["12 hard rules: socket, memory, clearances, PSU", "Pass, fail and unknown results, all tested"],
          ["Check hand-entered specs against product pages"]),
         ("M3", "Pricing", ("Manual", TINT[AMBER][0], AMBER, AMBER),
-         ["112 in-stock prices from Pangoly, copied by hand", "Discounts with promo codes and end dates"],
+         ["160 in-stock prices (Pangoly, PCPartPicker)", "Discounts with promo codes and end dates"],
          ["Automated source (e.g. Best Buy's API)", "Several retailers per part + price validation"]),
         ("M4", "Recommendation engine", built,
          ["Best fit · best value · top performance + reasons", "Memory/storage tiers, CPU headroom, AM5 longevity"],
-         ["PSU quality tiers · Micro Center bundles", "Memory warning wording for non-gaming builds"]),
+         ["PSU quality tiers · Micro Center bundles", "Upgrades from an unknown current GPU"]),
         ("M5", "Snapshot & validation", built,
-         ["Versioned snapshot + manifest (40973a4ecdfc)", "Gates: invalid data, count drops, price swings"],
+         ["Versioned snapshot + manifest (2f0ab7a3f226)", "Gates: invalid data, count drops, price swings"],
          ["Price confidence and a maximum price age"]),
         ("M6", "Frontend UI", built,
          ["7 pages incl. My PC, results, saved builds", "Per-game FPS, share links, light/dark, step bar"],
@@ -281,7 +281,7 @@ def status():
         w = 30 + 11 * len(d)
         s.pill(x, 956, w, 38, d, PANEL, "#94a3b8", INK, size=17)
         x += w + 16
-    s.pill(1600, 956, 236, 38, "✓ 258 tests passing", TINT[GREEN][0], GREEN, GREEN, size=17)
+    s.pill(1600, 956, 236, 38, "✓ 265 tests passing", TINT[GREEN][0], GREEN, GREEN, size=17)
     s.save("status")
 
 

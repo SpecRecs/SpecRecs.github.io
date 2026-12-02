@@ -65,6 +65,10 @@ export interface EngineConfig {
   // still fits the case and the budget; otherwise the cheapest cooler that fits. Per purpose because
   // rendering and streaming load the CPU for long stretches, gaming much less. RGB and Showcase builds try
   // RGB coolers first, then liquid ones. CPUs that come with a cooler keep it.
+  // New builds for these purposes use the CPU's integrated graphics (CPUs without them are skipped) below
+  // card_from_budget_usd; from there they buy a graphics card costing at most card_budget_share of the
+  // budget. Either way, when nothing fits, the other choice is tried. Purposes not listed always buy a card.
+  integrated_graphics: Partial<Record<Purpose, { card_from_budget_usd: number; card_budget_share: number }>>;
   cooler: { hot_cpu_tdp_w: number; budget_share: Record<Purpose, number>; hot_budget_share: Record<Purpose, number> };
   // Prices older than this, relative to the newest price in the catalog, get a price_stale warning.
   stale_price_days: number;
@@ -100,6 +104,7 @@ assertValid(
     value_floor: num({ min: 0, max: 1 }),
     case_airflow_max_c: num({ min: 0 }),
     style_case_budget_share: record(STYLE_TAGS, num({ min: 0, max: 1 })),
+    integrated_graphics: record(PURPOSES, obj<{ card_from_budget_usd: number; card_budget_share: number }>({ card_from_budget_usd: num({ min: 0 }), card_budget_share: num({ min: 0, max: 1 }) })),
     cooler: obj<EngineConfig["cooler"]>({
       hot_cpu_tdp_w: num({ min: 0 }),
       budget_share: obj<Record<Purpose, number>>(Object.fromEntries(PURPOSES.map((p) => [p, num({ min: 0, max: 1 })])) as Shape<Record<Purpose, number>>),

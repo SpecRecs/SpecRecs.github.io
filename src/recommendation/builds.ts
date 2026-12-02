@@ -9,6 +9,7 @@ import type { BuildParts, CompatibilityReport } from "../types/compatibility.ts"
 import type { Case, Cooler, Cpu, GpuFamily, GpuVariant, Memory, Motherboard, Psu, Storage } from "../types/parts.ts";
 import type { CurrentPart, Mode, Purpose, Resolution, UserRequest } from "../types/request.ts";
 import type { EngineConfig, MemoryTier } from "./config.ts";
+import { FPS_FIELD } from "./perf.ts";
 
 // A part in a build: bought (at `price`) or already owned.
 export interface Slot<T> {
@@ -325,6 +326,13 @@ function keyOf(slots: Partial<Record<PartCategory, Slot<{ id: Id }> | undefined>
   return Object.values(slots).filter((s) => s?.price).map((s) => s!.part.id).sort().join(",");
 }
 
+// The fastest of these cards at the request's resolution, and any others that match it, cheapest first.
+function fastestCards<T extends { gpu: Slot<GpuVariant> | null; family: GpuFamily | undefined }>(ctx: Context, cards: T[]): T[] {
+  const fps = (c: T) => c.family?.perf[FPS_FIELD[ctx.resolution]] ?? 0;
+  const top = Math.max(0, ...cards.map(fps));
+  return cards.filter((c) => top > 0 && fps(c) === top).sort((a, b) => cost(a.gpu) - cost(b.gpu));
+}
+
 // Every candidate build within budget, deduplicated by the parts bought.
 export function candidates(ctx: Context): Candidate[] {
   const { catalog, current } = ctx;
@@ -334,10 +342,20 @@ export function candidates(ctx: Context): Candidate[] {
 
   const cpuChoices: (Slot<Cpu> | null)[] =
     ctx.mode === "new" ? buyCpu : [current.cpu ? { part: current.cpu, price: null } : null, ...buyCpu.filter((s) => s.part.id !== current.cpu?.id)];
-  const gpuChoices: { gpu: Slot<GpuVariant> | null; family: GpuFamily | undefined }[] =
-    ctx.mode === "new"
-      ? buyGpu.map((g) => ({ gpu: g, family: familyOf(g.part) }))
-      : [{ gpu: null, family: current.gpu }, ...buyGpu.map((g) => ({ gpu: g, family: familyOf(g.part) }))];
+  type GpuChoice = { gpu: Slot<GpuVariant> | null; family: GpuFamily | undefined };
+  const cards: GpuChoice[] = buyGpu.map((g) => ({ gpu: g, family: familyOf(g.part) }));
+  // Upgrades: null = keep the current GPU. New builds: a graphics card, except for purposes with an
+  // integrated_graphics rule (general use), which use the CPU's own graphics (gpu null, no family) below
+  // card_from_budget_usd, and from there the fastest card (at the request's resolution) costing at most
+  // card_budget_share of the budget, so the card grows with the budget (like the cooler allowance).
+  // Each list is tried in order until one gives a build.
+  const rule = ctx.mode === "new" ? ctx.config.integrated_graphics[ctx.purpose] : undefined;
+  const integrated: GpuChoice[] = [{ gpu: null, family: undefined }];
+  const gpuLists: GpuChoice[][] =
+    ctx.mode === "upgrade" ? [[{ gpu: null, family: current.gpu }, ...cards]]
+    : !rule ? [cards]
+    : ctx.budget < rule.card_from_budget_usd ? [integrated, cards]
+    : [fastestCards(ctx, cards.filter((c) => cost(c.gpu) <= rule.card_budget_share * ctx.budget)), integrated, cards];
 
   // The memory and storage targets apply to every build; only when no build at all fits the budget
   // with them does the search try smaller sizes: storage first (a second drive is the easier part to
@@ -355,12 +373,14 @@ export function candidates(ctx: Context): Candidate[] {
   // The RGB style wants RGB memory too; a build that can't have it (no RGB kit of its memory type, or over
   // budget with one) falls back to plain memory, and the card says so.
   const memoryChoices = style === "rgb" ? [true, false] : [false];
+  for (const gpuChoices of gpuLists) {
   for (const filters of passes) {
     for (const [cap, storageCap] of caps) {
       const out = new Map<string, Candidate>();
       for (const cpu of cpuChoices) {
         for (const { gpu, family } of gpuChoices) {
           if (ctx.mode === "upgrade" && !cpu?.price && !gpu) continue; // nothing bought
+          if (ctx.mode === "new" && !gpu && !cpu?.part.integrated_graphics) continue; // no display output
           if (cost(cpu) + cost(gpu) > ctx.budget) continue;
           const primary = { cpu, gpu, gpuFamily: family };
           let c: Candidate | null = null;
@@ -373,6 +393,7 @@ export function candidates(ctx: Context): Candidate[] {
       }
       if (out.size) return [...out.values()];
     }
+  }
   }
   return [];
 }

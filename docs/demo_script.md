@@ -5,7 +5,7 @@ A scripted walkthrough of an **upgrade** on the live site, <https://specrecs.git
 parts, the results (including what happens when the budget is too small), the per-game breakdown,
 saving, sharing, a new build, and a second purpose. About **12 minutes**; the optional parts add 3.
 
-Every number below was checked against the published catalog (version `40973a4ecdfc`, prices checked
+Every number below was checked against the published catalog (version `2f0ab7a3f226`, prices checked
 **December 1, 2026**). If prices are refreshed (`npm run snapshot` after new rows in
 `prices_manual.csv`), re-run the walkthrough before presenting: totals and picks can change.
 
@@ -34,8 +34,8 @@ Then, in Act 7:
    | AMD Ryzen 5 9600X | $169.00 at Newegg | $219.00 | $50 off, code `BFF34` | Dec 5 |
    | TeamGroup T-Force Delta RGB 32GB DDR4 (Act 7, card 2) | $209.99 at Newegg | $229.99 | $20 off, code `BFF428` | Dec 1 |
 
-   The site shows a discount until prices are next refreshed, so an expired one can still appear until
-   then. After a refresh past Dec 1, Act 7's card 2 costs $20 more.
+   The site drops a discount the day after it ends and goes back to the regular price, so from Dec 2,
+   Act 7's card 2 costs $20 more (and its picks may change). Present on Dec 1, or re-run the walkthrough.
 
 ---
 
@@ -190,9 +190,9 @@ Click **Saved** in the header.
 
    | $1,000 | $1,500 | $2,000 | $5,000 |
    |---|---|---|---|
-   | About 50 FPS | About 80 FPS | About 120 FPS | About 150 FPS |
+   | About 50 FPS | About 100 FPS | About 130 FPS | About 150 FPS |
 
-   **Say:** "$2,000 to $5,000 adds about 30 FPS. Let's see what that money actually buys." Click **$5,000**.
+   **Say:** "$2,000 to $5,000 adds about 20 FPS. Let's see what that money actually buys." Click **$5,000**.
 4. Click **Review** on the step bar: *New build · Gaming · Up to $5,000 · 1440p · No preference · No
    preference* → **Finish**.
 
@@ -263,8 +263,8 @@ Click **Edit answers**. On the step bar:
 - **The discount:** the 9600X is $169 only with code `BFF34` ($50 off, through Dec 5). The card shows the
   regular price struck through, the code and the end date.
 
-(Card 2 also shows a "16 GB of memory runs most games well" note. Its wording is written for gaming and
-is on the list of improvements; don't dwell on it.)
+(Card 2 also notes that 16 GB of memory "handles lighter editing and coding", and what a 32 GB kit would
+cost. The note is worded for the purpose: a gaming build's says games instead.)
 
 ## Act 9 (optional): About (30 seconds)
 

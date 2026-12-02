@@ -181,8 +181,19 @@ describe("buildCandidates", () => {
     const fps = (id: string) => catalog.cpus.find((c) => c.id === id)!.perf.gaming_fps;
     assert.equal(fps("ryzen-7-9800x3d"), 240); // RTX 5090's 1080p FPS on gpu-data.csv
     assert.ok(fps("ryzen-7-7800x3d")! < fps("ryzen-7-9800x3d")! && fps("ryzen-5-5600x")! < fps("ryzen-7-7800x3d")!);
-    assert.equal(fps("core-i5-14400f"), null, "not on GN's charts");
     assert.deepEqual(report.gn.unknownLabels, []);
+  });
+
+  it("estimates CPUs GN didn't chart from the closest measured CPU's PassMark single-thread score", () => {
+    const { catalog, report } = buildCandidates(real);
+    const cpu = (id: string) => catalog.cpus.find((c) => c.id === id)!;
+    const i5 = cpu("core-i5-14400f"); // not on GN's charts
+    assert.match(i5.perf.source, /gaming_fps: estimated, Intel /, "compared with an Intel CPU");
+    const ref = cpu("core-i5-14600k");
+    assert.equal(i5.perf.gaming_fps, Math.round(ref.perf.gaming_fps! * (i5.perf.single! / ref.perf.single!)));
+    // X3D only from X3D: the 7600X3D isn't scaled from a plain Ryzen 5.
+    assert.match(cpu("ryzen-5-7600x3d").perf.source, /estimated, AMD Ryzen \d \d+X3D /);
+    assert.ok(report.cpuFpsEstimated.some((s) => s.startsWith("core-i5-14400f ")));
   });
 });
 

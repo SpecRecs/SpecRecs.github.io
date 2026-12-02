@@ -9,7 +9,7 @@ export interface System {
   gpu?: GpuFamily;
 }
 
-const FPS_FIELD = { "1080p": "r1080_fps", "1440p": "r1440_fps", "4k": "r4k_fps" } as const;
+export const FPS_FIELD = { "1080p": "r1080_fps", "1440p": "r1440_fps", "4k": "r4k_fps" } as const;
 
 export function gamingEstimate({ cpu, gpu }: System, resolution: Resolution): GamingEstimate | null {
   const cpuCap = cpu?.perf.gaming_fps ?? null;
