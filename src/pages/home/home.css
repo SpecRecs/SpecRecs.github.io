@@ -1,8 +1,8 @@
 .home { max-width: 1100px; margin: 0 auto; padding: 0 16px; width: 100%; }
 
-.hero { text-align: center; padding: 56px 0 40px; }
-.hero-icon { width: 104px; height: 104px; filter: drop-shadow(0 6px 24px color-mix(in srgb, var(--brand) 35%, transparent)); }
-.hero-title { font-size: clamp(2.6rem, 9vw, 4.5rem); margin: 12px 0 8px; }
+.hero { text-align: center; padding: 40px 0 32px; }
+.hero-icon { width: 80px; height: 80px; filter: drop-shadow(0 6px 24px color-mix(in srgb, var(--brand) 35%, transparent)); }
+.hero-title { font-size: clamp(2.2rem, 7.5vw, 3.6rem); margin: 8px 0 8px; }
 .hero-pitch { font-size: clamp(1.05rem, 2.5vw, 1.3rem); color: var(--muted); max-width: 34em; margin: 0 auto 24px; }
 .hero-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 .hero-stats { color: var(--muted); font-size: 0.85rem; margin: 18px auto 0; max-width: 40em; }
