@@ -58,14 +58,15 @@ Then, in Act 7:
 1. **What are you planning?** → **Upgrade my PC** → **Next**.
    - **Point out the stepper** that appears at the top: *1 Your answers · 2 Your PC · 3 Upgrade options*.
      It only shows for upgrades.
-   - **Point out the step bar** in the survey card: *Plan · Use · Budget · Resolution · Size · Style ·
+   - **Point out the step bar** in the survey card: *Plan · Use · Resolution · Budget · Size · Style ·
      Review*. Each answered step can be clicked to jump straight back to it (used in Acts 7 and 8).
 2. **What will you mostly use it for?** → **Gaming** → **Next**.
-3. **What's your budget?** → type `400` in **Maximum budget (USD)** → **Next**.
+3. **What resolution do you game at?** → **1440p** → **Next**. (It's asked before the budget so the
+   budget buttons can show frame rates at your resolution.)
+4. **What's your budget?** → type `400` in **Maximum budget (USD)** → **Next**.
    - **Say:** "$400 is a deliberately small budget; watch what happens."
    - (The $1,000 to $5,000 preset buttons show what each budget buys *for new builds*. For upgrades they
      can't, because the site doesn't know your parts yet.)
-4. **What resolution do you game at?** → **1440p** → **Next**.
 5. **How big should the PC be?** → **No preference** → **Next**.
 6. **Any style preference?** → **Maximum price-to-performance** → **Next**.
 7. **Check your answers** → point out that every answer has **Edit** → **Next: enter your current parts**.
@@ -98,7 +99,7 @@ Click **See recommendations**.
 
 **What the results show:**
 
-- **The stepper** is on step 3, and **the answers bar** shows *Upgrade my PC · Gaming · Up to $400 · 1440p*
+- **The stepper** is on step 3, and **the answers bar** shows *Upgrade my PC · Gaming · 1440p · Up to $400*
   with **Edit answers**, **Edit current parts** and **Start over** next to it.
 - **"Comparing against your AMD Ryzen 5 3600, NVIDIA GeForce RTX 3060 12 GB, MSI MAG B550 TOMAHAWK,
   Corsair Vengeance LPX 16 GB, Corsair RM750e (2025)."** All five parts are recognized. (If a "Not in our
@@ -193,7 +194,7 @@ Click **Saved** in the header.
    | About 50 FPS | About 100 FPS | About 130 FPS | About 150 FPS |
 
    **Say:** "$2,000 to $5,000 adds about 20 FPS. Let's see what that money actually buys." Click **$5,000**.
-4. Click **Review** on the step bar: *New build · Gaming · Up to $5,000 · 1440p · No preference · Maximum
+4. Click **Review** on the step bar: *New build · Gaming · 1440p · Up to $5,000 · No preference · Maximum
    price-to-performance* → **Finish**.
 
 **Two cards:**

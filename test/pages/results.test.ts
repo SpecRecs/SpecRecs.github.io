@@ -213,7 +213,7 @@ describe("atLeast", () => {
 describe("answers bar", () => {
   it("lists the answers in survey order, leaving out 'no preference'", () => {
     assert.deepEqual(answerChips({ mode: "new", purpose: "gaming", budget_max_usd: 2000, resolution: "1440p", size_pref: "none", style_pref: "rgb" }),
-      ["New build", "Gaming", "Up to $2,000", "1440p", "RGB"]);
+      ["New build", "Gaming", "1440p", "Up to $2,000", "RGB"]);
     assert.deepEqual(answerChips({ mode: "upgrade", purpose: "productivity", budget_max_usd: 800, budget_preferred_usd: 600 }),
       ["Upgrade my PC", "Productivity", "Around $600, up to $800"], "no resolution for productivity");
   });

@@ -177,8 +177,8 @@ function BudgetPresets({ request, pick }: { request: UserRequest; pick: (n: numb
   const [catalog, setCatalog] = useState<Snapshot | null>(null);
   useEffect(() => { loadSnapshot().then(setCatalog, () => setCatalog(null)); }, []);
   const newBuild = request.mode !== "upgrade";
-  // Hints depend on purpose (and resolution, once answered); resolution comes after budget, so 1440p
-  // stands in until then.
+  // Hints depend on purpose and resolution (asked just before budget for gaming, so the tiles show FPS at
+  // the visitor's own resolution; 1440p only stands in if it's somehow unanswered).
   const hints = useMemo(
     () => (catalog && newBuild ? PRESETS.map((b) => presetHint(request, catalog, b)) : []),
     [catalog, newBuild, request.purpose, request.resolution],

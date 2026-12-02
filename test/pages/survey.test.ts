@@ -11,11 +11,13 @@ describe("survey progress bar", () => {
   it("lets a new user open only the first step", () => assert.equal(reach({}), "mode"));
 
   it("reaches as far as the first unanswered step, never past it", () => {
-    assert.equal(reach({ mode: "new", purpose: "gaming" }), "budget");
-    assert.equal(reach({ mode: "new", purpose: "gaming", budget_max_usd: 1500 }), "resolution");
+    // Gaming asks the resolution before the budget, so the budget tiles can show FPS at that resolution.
+    assert.equal(reach({ mode: "new", purpose: "gaming" }), "resolution");
+    assert.equal(reach({ mode: "new", purpose: "gaming", resolution: "4k" }), "budget");
+    assert.equal(reach({ mode: "new", purpose: "general" }), "budget", "no resolution step outside gaming");
     // An answer later on doesn't open steps past a missing one.
-    assert.equal(reach({ mode: "new", purpose: "gaming", size_pref: "none", style_pref: "none" }), "budget");
-    assert.equal(reach({ mode: "new", purpose: "gaming", budget_max_usd: 0 }), "budget", "an invalid budget counts as missing");
+    assert.equal(reach({ mode: "new", purpose: "gaming", budget_max_usd: 1500, size_pref: "none", style_pref: "none" }), "resolution");
+    assert.equal(reach({ mode: "new", purpose: "gaming", resolution: "1440p", budget_max_usd: 0 }), "budget", "an invalid budget counts as missing");
   });
 
   it("opens the review once everything is answered", () => {

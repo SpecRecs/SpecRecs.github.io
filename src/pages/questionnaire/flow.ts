@@ -32,7 +32,6 @@ export const STEPS: Step[] = [
       { value: "productivity", label: "Productivity", hint: "Editing, rendering, compiling." },
     ],
   },
-  { id: "budget", kind: "budget", title: "What's your budget?", short: "Budget" },
   {
     id: "resolution", kind: "choice", field: "resolution", title: "What resolution do you game at?", short: "Resolution",
     choices: [
@@ -41,6 +40,7 @@ export const STEPS: Step[] = [
       { value: "4k", label: "4K" },
     ],
   },
+  { id: "budget", kind: "budget", title: "What's your budget?", short: "Budget" },
   {
     id: "size", kind: "choice", field: "size_pref", title: "How big should the PC be?", short: "Size",
     choices: [
