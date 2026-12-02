@@ -5,6 +5,7 @@
 import { modelKey } from "../../build/format.ts";
 import type { Build, Part } from "../../build/types.ts";
 import type { Catalog } from "../../types/catalog.ts";
+import { memoryGenOf, memoryTypesOf, socketOf } from "../../build/compat.ts";
 import { MEMORY_TYPES, SOCKETS, type MemoryType, type Socket } from "../../types/common.ts";
 import type { Memory, Motherboard, Psu } from "../../types/parts.ts";
 import type { CurrentPart, CurrentSystem } from "../../types/request.ts";
@@ -43,8 +44,6 @@ const num = (part: Part, ...labels: string[]) => {
   return undefined;
 };
 
-// A board's memory type follows from its socket; LGA1700 boards come in both, named "... DDR4" when DDR4.
-const SOCKET_MEMORY: Partial<Record<Socket, MemoryType>> = { AM4: "DDR4", AM5: "DDR5", LGA1200: "DDR4", LGA1851: "DDR5" };
 const FORM_FACTOR: Record<string, Motherboard["form_factor"]> = {
   ATX: "ATX", "Micro ATX": "Micro-ATX", "Micro-ATX": "Micro-ATX", "Mini ITX": "Mini-ITX", "Mini-ITX": "Mini-ITX", EATX: "E-ATX", "E-ATX": "E-ATX",
 };
@@ -57,14 +56,16 @@ export function lookupSpecs(category: "memory", part: Part): Partial<Memory>;
 export function lookupSpecs(category: "psu", part: Part): Partial<Psu>;
 export function lookupSpecs(category: "motherboard" | "memory" | "psu", part: Part): Partial<Motherboard | Memory | Psu> {
   if (category === "motherboard") {
-    const socket = spec(part, "Socket") as Socket | null;
+    // The same socket and memory-type reading the My PC search uses (src/build/compat.ts).
+    const socket = socketOf("motherboard", part) as Socket | null;
     if (!socket || !SOCKETS.includes(socket)) return {};
-    const memory_type = socket === "LGA1700" ? (/DDR4/i.test(part.name) ? "DDR4" : "DDR5") : SOCKET_MEMORY[socket];
+    const types = memoryTypesOf("motherboard", part);
+    const memory_type = types?.length === 1 && MEMORY_TYPES.includes(types[0] as MemoryType) ? (types[0] as MemoryType) : undefined;
     if (!memory_type) return {};
     return defined({ socket, memory_type, form_factor: FORM_FACTOR[spec(part, "Form factor") ?? ""], memory_slots: num(part, "Memory slots"), max_memory_gb: num(part, "Max memory") });
   }
   if (category === "memory") {
-    const memory_type = spec(part, "Type") as MemoryType | null;
+    const memory_type = memoryGenOf(part) as MemoryType | null;
     if (!memory_type || !MEMORY_TYPES.includes(memory_type)) return {};
     const modules = (spec(part, "Kit") ?? "").match(/^(\d+)\s*x/i);
     return defined({ memory_type, capacity_gb: num(part, "Total", "Capacity"), speed_mt_s: num(part, "Speed"), module_count: modules ? Number(modules[1]) : undefined });

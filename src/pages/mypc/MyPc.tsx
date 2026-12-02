@@ -2,6 +2,7 @@
 // (src/build/store.ts) for the results page's upgrade recommendations. Searching and the data sources
 // live in src/build/ (search.ts, sources.ts); this file is only the UI.
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { buildIssues, searchFilter } from "../../build/compat.ts";
 import { isAbort, isDatasetLoaded, runSearch } from "../../build/search.ts";
 import { SOURCES } from "../../build/sources.ts";
 import { loadBuild, saveBuild } from "../../build/store.ts";
@@ -40,9 +41,15 @@ export function MyPc() {
         </ul>
       </div>
 
+      {buildIssues(build).length > 0 && (
+        <div className="build-issues" role="status">
+          {buildIssues(build).map((issue) => <p key={issue}>⚠ {issue}</p>)}
+        </div>
+      )}
+
       <div className="mypc-grid">
         {ENTRIES.map(([key, src]) => (
-          <PartCard key={key} id={key} src={src} parts={build[key] ?? []} catalog={catalog}
+          <PartCard key={key} id={key} src={src} parts={build[key] ?? []} catalog={catalog} build={build}
             onChange={(parts) => setParts(key, parts)} />
         ))}
       </div>
@@ -54,8 +61,8 @@ export function MyPc() {
   );
 }
 
-function PartCard({ id, src, parts, catalog, onChange }: {
-  id: string; src: Source; parts: Part[]; catalog: Catalog | null; onChange: (parts: Part[]) => void;
+function PartCard({ id, src, parts, catalog, build, onChange }: {
+  id: string; src: Source; parts: Part[]; catalog: Catalog | null; build: Build; onChange: (parts: Part[]) => void;
 }) {
   const add = (part: Part) => onChange(src.multiple ? [...parts, part] : [part]);
   const list = (
@@ -78,7 +85,7 @@ function PartCard({ id, src, parts, catalog, onChange }: {
   return (
     <section className="card">
       <h2>{src.label}</h2>
-      <Search src={src} onPick={add} />
+      <Search src={src} onPick={add} filterKey={searchFilterKey(id, build)} filter={() => searchFilter(id, build)} />
       {list}
       {src.multiple && <p className="hint">Search again to add more drives.</p>}
       {src.fields && (
@@ -91,8 +98,13 @@ function PartCard({ id, src, parts, catalog, onChange }: {
   );
 }
 
-// Search as you type (debounced; a newer query cancels the one in flight).
-function Search({ src, onPick }: { src: Source; onPick: (p: Part) => void }) {
+// What the fit filter depends on (the other parts' names), so a search reruns when one changes.
+const searchFilterKey = (id: string, build: Build) =>
+  ["cpu", "motherboard", "ram"].filter((k) => k !== id).map((k) => build[k]?.[0]?.name ?? "").join("|");
+
+// Search as you type (debounced; a newer query cancels the one in flight). Results are narrowed to parts
+// that fit the ones already entered (compat.ts searchFilter).
+function Search({ src, onPick, filter, filterKey }: { src: Source; onPick: (p: Part) => void; filter: () => ReturnType<typeof searchFilter>; filterKey: string }) {
   const [query, setQuery] = useState("");
   const [state, setState] = useState<{ parts: Part[]; note: string }>({ parts: [], note: "" });
   const controller = useRef<AbortController | undefined>(undefined);
@@ -106,7 +118,7 @@ function Search({ src, onPick }: { src: Source; onPick: (p: Part) => void }) {
       const current = (controller.current = new AbortController());
       setState({ parts: [], note: src.kind === "dataset" && !isDatasetLoaded(src.file) ? "Loading parts…" : "Searching…" });
       try {
-        const { parts, more, freeTierOnly } = await runSearch(src, q, current.signal);
+        const { parts, more, freeTierOnly } = await runSearch(src, q, current.signal, filter());
         if (current.signal.aborted) return;
         if (!parts.length) {
           setState({ parts: [], note: freeTierOnly && !hasFallback ? "No matches in the free dataset." : `No matches. ${more}`.trim() });
@@ -119,7 +131,7 @@ function Search({ src, onPick }: { src: Source; onPick: (p: Part) => void }) {
       }
     }, src.kind === "dataset" ? 150 : 300);
     return () => clearTimeout(timer);
-  }, [query, src, hasFallback]);
+  }, [query, src, hasFallback, filterKey]); // filter() reads the build; filterKey tracks it
 
   const pick = (p: Part) => {
     onPick(p);
