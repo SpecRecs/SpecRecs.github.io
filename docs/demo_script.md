@@ -20,7 +20,7 @@ history at commit `2014391`.
 
 Then, in Act 7:
 
-> "A friend wants a brand-new high-end PC for 1440p and could spend up to **$5,000**. Do they need to?"
+> "A friend wants a brand-new high-end PC for 1440p and could spend up to **$4,000**. Do they need to?"
 
 ## Before you present
 
@@ -65,7 +65,7 @@ Then, in Act 7:
    budget buttons can show frame rates at your resolution.)
 4. **What's your budget?** → type `400` in **Maximum budget (USD)** → **Next**.
    - **Say:** "$400 is a deliberately small budget; watch what happens."
-   - (The $1,000 to $5,000 preset buttons show what each budget buys *for new builds*. For upgrades they
+   - (The $1,000 to $4,000 preset buttons show what each budget buys *for new builds*. For upgrades they
      can't, because the site doesn't know your parts yet.)
 5. **How big should the PC be?** → **No preference** → **Next**.
 6. **Any style preference?** → **Maximum price-to-performance** → **Next**.
@@ -189,12 +189,12 @@ Click **Saved** in the header.
 3. Click **Budget** on the step bar. **Point out the preset buttons**: now that it's a new build, each
    one says what that budget buys at 1440p (in Act 2, for the upgrade, they had no estimates):
 
-   | $1,000 | $1,500 | $2,000 | $5,000 |
+   | $1,000 | $1,500 | $2,000 | $4,000 |
    |---|---|---|---|
    | About 50 FPS | About 100 FPS | About 130 FPS | About 150 FPS |
 
-   **Say:** "$2,000 to $5,000 adds about 20 FPS. Let's see what that money actually buys." Click **$5,000**.
-4. Click **Review** on the step bar: *New build · Gaming · 1440p · Up to $5,000 · No preference · Maximum
+   **Say:** "$2,000 to $4,000 adds about 20 FPS. Let's see what that money actually buys." Click **$4,000**.
+4. Click **Review** on the step bar: *New build · Gaming · 1440p · Up to $4,000 · No preference · Maximum
    price-to-performance* → **Finish**.
 
 **Two cards:**
@@ -212,15 +212,15 @@ Both cards also have a 2 TB drive, a power supply, the **NZXT H5 Flow RGB (2024)
 
 **Talking points:**
 
-1. **It doesn't spend money for nothing.** Card 1's reasons say "Uses $3,735.68 of your $5,000 budget",
-   and it's also the top performance pick: nothing that fits in $5,000 is faster. **Say:** the budget is
+1. **It doesn't spend money for nothing.** Card 1's reasons say "Uses $3,735.68 of your $4,000 budget",
+   and it's also the top performance pick: nothing that fits in $4,000 is faster. **Say:** the budget is
    a limit, not a target.
 2. **Best value at a big budget is still a high-end PC.** It gets 86% of the frame rate (128 vs 148 FPS)
    for 58% of the price, $1,565 less. It doesn't drop to the cheapest PC in the catalog: best value only
    looks at builds close to the fastest your budget allows.
 3. **The CPUs fit the graphics cards.** Both are X3D gaming CPUs with plenty of headroom (the 7800X3D can
    drive about 205 FPS, well above the card's 148). The site leaves room for CPU-heavy games and a future
-   graphics card upgrade, and both cards say so: "At a $5,000 budget, the AMD Ryzen 7 7800X3D is faster in
+   graphics card upgrade, and both cards say so: "At a $4,000 budget, the AMD Ryzen 7 7800X3D is faster in
    games than this graphics card needs today…". Big gaming budgets always get a fast gaming CPU, even at 4K,
    where the graphics card sets the frame rate.
 4. **Today's savings vs. tomorrow's upgrade.** One of card 1's reasons: "AM5 will get new CPUs, so you can

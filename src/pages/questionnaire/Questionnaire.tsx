@@ -171,7 +171,7 @@ function BudgetFields({ request, update }: { request: UserRequest; update: (p: P
 
 // Common budgets as one-click choices. For new builds, each shows what it buys at today's prices
 // (worked out by the engine from the published catalog), so people new to PC prices can pick sensibly.
-const PRESETS = [1000, 1500, 2000, 5000];
+const PRESETS = [1000, 1500, 2000, 4000];
 
 function BudgetPresets({ request, pick }: { request: UserRequest; pick: (n: number) => void }) {
   const [catalog, setCatalog] = useState<Snapshot | null>(null);
