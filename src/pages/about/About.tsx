@@ -15,8 +15,8 @@ export function About() {
             <div>
               <strong>Paul Lintzen</strong><span>M.S. Data Science</span>
               <p className="bio">
-                Has been building PCs since 2018: more than 20 by hand, for himself and others, and many more he picked the
-                parts for so people could build their own.
+                Building PCs since 2018, he has personally assembled over 20 custom systems, and has helped many others
+                build their own PCs by selecting components tailored to their needs and budgets.
               </p>
               <a href="https://paullintzen.github.io/" target="_blank" rel="noopener">Personal site ↗</a>
             </div>
