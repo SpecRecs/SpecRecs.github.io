@@ -7,7 +7,7 @@ export type Id = string;
 // ISO 8601 date ("2026-11-25") or timestamp.
 export type IsoDate = string;
 
-export const PART_CATEGORIES = ["cpu", "gpu", "motherboard", "memory", "psu", "case", "cooler", "storage"] as const;
+export const PART_CATEGORIES = ["cpu", "gpu", "motherboard", "memory", "storage", "psu", "case", "cooler"] as const;
 export type PartCategory = (typeof PART_CATEGORIES)[number];
 
 export const SOCKETS = ["AM4", "AM5", "LGA1200", "LGA1700", "LGA1851"] as const;

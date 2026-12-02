@@ -32,7 +32,9 @@ export interface Scored {
   unknowns: number;
 }
 
-const ORDER: PartCategory[] = ["cpu", "gpu", "motherboard", "memory", "psu", "case", "cooler", "storage"];
+// Display order: performance first (CPU, GPU), then the platform (board, memory), storage, and the parts
+// sized to the rest (PSU, case, cooler). My PC (src/build/sources.ts) uses the same order.
+const ORDER: PartCategory[] = ["cpu", "gpu", "motherboard", "memory", "storage", "psu", "case", "cooler"];
 
 // Whether new CPUs are coming for this socket (config/platforms.json).
 const upgradeable = (ctx: Context, socket: string | undefined) =>
