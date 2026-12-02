@@ -5,7 +5,7 @@ A scripted walkthrough of an **upgrade** on the live site, <https://specrecs.git
 parts, the results (including what happens when the budget is too small), the per-game breakdown,
 saving, sharing, a new build, and a second purpose. About **12 minutes**; the optional parts add 3.
 
-Every number below was checked against the published catalog (version `2f0ab7a3f226`, prices checked
+Every number below was checked against the published catalog (version `012e668f2f40`, prices checked
 **December 1, 2026**). If prices are refreshed (`npm run snapshot` after new rows in
 `prices_manual.csv`), re-run the walkthrough before presenting: totals and picks can change.
 
@@ -32,10 +32,8 @@ Then, in Act 7:
    | Part | Price on the site | Regular price | Discount | Ends |
    |---|---|---|---|---|
    | AMD Ryzen 5 9600X | $169.00 at Newegg | $219.00 | $50 off, code `BFF34` | Dec 5 |
-   | TeamGroup T-Force Delta RGB 32GB DDR4 (Act 7, card 2) | $209.99 at Newegg | $229.99 | $20 off, code `BFF428` | Dec 1 |
-
-   The site drops a discount the day after it ends and goes back to the regular price, so from Dec 2,
-   Act 7's card 2 costs $20 more (and its picks may change). Present on Dec 1, or re-run the walkthrough.
+   The site drops a discount the day after it ends and goes back to the regular price, so after Dec 5
+   the 9600X costs $50 more (Act 8's card 2 and some other picks may change). Re-run the walkthrough then.
 
 ---
 
@@ -46,9 +44,9 @@ Then, in Act 7:
 - **The "Before you start" note** pops up on a first visit (so always, in a private window): SpecRecs is a class
   project, use it as a starting point, and how to get help. Read it out or click **Got it**; it doesn't come back.
 
-- **Point out the stats under the Start button:** "Builds use **30 graphics cards and 16 CPUs in stock
-  at US stores**, with prices checked Dec 1, 2026. Recognizes 960+ CPUs and 2,400+ GPUs, with
-  up-to-date performance data for 24 CPUs and 65 GPU models."
+- **Point out the four facts under the Start button:** **30 graphics cards** and **19 CPUs** in stock at US
+  stores · prices checked **Dec 1, 2026** · benchmarks for **28 CPUs** and **65 GPU models** · recognizes
+  **960+ CPUs** and **2,400+ GPUs** for upgrades.
   - **Say:** it only recommends parts you can actually buy today, but it recognizes far more parts, so
     it can work with whatever is in your PC now.
 - **Point out "How it works"** (three steps), then click **Start**.
@@ -191,7 +189,7 @@ Click **Saved** in the header.
 
    | $1,000 | $1,500 | $2,000 | $4,000 |
    |---|---|---|---|
-   | About 50 FPS | About 100 FPS | About 130 FPS | About 150 FPS |
+   | About 50 FPS | About 80 FPS | About 130 FPS | About 150 FPS |
 
    **Say:** "$2,000 to $4,000 adds about 20 FPS. Let's see what that money actually buys." Click **$4,000**.
 4. Click **Review** on the step bar: *New build · Gaming · 1440p · Up to $4,000 · No preference · Maximum
@@ -201,14 +199,14 @@ Click **Saved** in the header.
 
 | | Card 1: Best fit · Top performance | Card 2: Best value |
 |---|---|---|
-| Total | **$3,735.68** | **$2,170.88** |
+| Total | **$3,735.68** | **$2,190.88** |
 | CPU | AMD Ryzen 7 7800X3D, $339 | AMD Ryzen 7 5800X3D, $369.99 |
 | GPU | Gigabyte GeForce RTX 5080 WINDFORCE OC SFF, $2,199.99 | ASRock Radeon RX 9070 XT Steel Legend, $999.99 |
-| Board and memory | MSI PRO B650M-A WiFi ($167.68), Crucial Pro 32GB DDR5-5600 ($553.09) | ASUS TUF Gaming B550-PLUS WiFi II, TeamGroup T-Force Delta RGB 32GB DDR4-3200 ($209.99 with code `BFF428`) |
+| Board and memory | MSI PRO B650M-A WiFi ($167.68), Crucial Pro 32GB DDR5-5600 ($553.09) | ASUS TUF Gaming B550-PLUS WiFi II, TeamGroup T-Force Delta RGB 32GB DDR4-3200 ($229.99) |
 | FPS at 1440p | About 148, limited by the GPU | About 128, limited by the GPU |
 
 Both cards also have a 2 TB drive, a power supply, the **NZXT H5 Flow RGB (2024)** case ($69.98) and an
-**ID-Cooling FX360 Pro** 360 mm liquid cooler ($64.98). Card 2 also says "Includes $20 in limited-time discounts" (the memory).
+**ID-Cooling FX360 Pro** 360 mm liquid cooler ($64.98).
 
 **Talking points:**
 
@@ -216,7 +214,7 @@ Both cards also have a 2 TB drive, a power supply, the **NZXT H5 Flow RGB (2024)
    and it's also the top performance pick: nothing that fits in $4,000 is faster. **Say:** the budget is
    a limit, not a target.
 2. **Best value at a big budget is still a high-end PC.** It gets 86% of the frame rate (128 vs 148 FPS)
-   for 58% of the price, $1,565 less. It doesn't drop to the cheapest PC in the catalog: best value only
+   for 59% of the price, $1,545 less. It doesn't drop to the cheapest PC in the catalog: best value only
    looks at builds close to the fastest your budget allows.
 3. **The CPUs fit the graphics cards.** Both are X3D gaming CPUs with plenty of headroom (the 7800X3D can
    drive about 205 FPS, well above the card's 148). The site leaves room for CPU-heavy games and a future
@@ -226,7 +224,7 @@ Both cards also have a 2 TB drive, a power supply, the **NZXT H5 Flow RGB (2024)
 4. **Today's savings vs. tomorrow's upgrade.** One of card 1's reasons: "AM5 will get new CPUs, so you can
    upgrade the CPU later without a new motherboard or memory." Card 2's note: "No new CPUs are planned for
    AM4, so a future CPU upgrade would also need a new motherboard and memory." Part of the price gap is
-   memory: DDR5 costs $553.09 here, DDR4 $209.99. **Say:** the site doesn't hide the trade-off; it shows
+   memory: DDR5 costs $553.09 here, DDR4 $229.99. **Say:** the site doesn't hide the trade-off; it shows
    both sides and lets you choose.
 5. **Even the case and cooler are chosen on data.** Both cards' reasons include: "The NZXT H5 Flow RGB
    (2024) keeps parts cool: #20 of 61 cases in GamersNexus's thermal tests at the same noise level", and

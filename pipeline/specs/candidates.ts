@@ -115,12 +115,16 @@ const curated = (row: PartRow) => row.source ?? `curated: ${SOURCE_DIR} (${CURAT
 
 // A CPU GN didn't chart gets its gaming FPS from the measured CPU closest to it in PassMark single-thread
 // speed, scaled by the single-thread ratio. Only like is compared with like: the same maker, and X3D
-// (extra cache, which single-thread scores don't show) only with X3D. Changes cpus in place.
+// (extra cache, which single-thread scores don't show) only with X3D. APUs are skipped. Changes cpus in place.
 export function estimateGamingFps(cpus: Cpu[]) {
   const x3d = (c: Cpu) => /x3d/i.test(c.id);
   const measured = cpus.filter((c) => c.perf.gaming_fps !== null && c.perf.single !== null);
   for (const c of cpus) {
     if (c.perf.gaming_fps !== null || c.perf.single === null) continue;
+    // APUs (Ryzen "G" chips) aren't estimated: half the L3 cache of their non-G siblings (and PCIe 3.0 x8 on
+    // the 5000G), so single-thread speed overstates their gaming. Without gaming_fps they stay out of
+    // gaming builds and serve general use and productivity, where their graphics replace a card.
+    if (/^ryzen-\d-\d{4}g$/.test(c.id)) continue;
     const single = c.perf.single;
     const near = measured
       .filter((m) => m.manufacturer === c.manufacturer && x3d(m) === x3d(c))
