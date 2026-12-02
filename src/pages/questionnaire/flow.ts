@@ -56,8 +56,9 @@ export const STEPS: Step[] = [
       { value: "rgb", label: "RGB", hint: "Lit fans in the case, and RGB memory when it fits." },
       { value: "showcase", label: "Showcase", hint: "A glass front and side to show off the parts; a bigger case as the budget grows." },
       { value: "minimal", label: "Minimal", hint: "A plain, understated case." },
-      { value: "value", label: "Maximum price-to-performance" },
-      { value: "none", label: "No preference" },
+      // No style limit: the cheapest case that cools well, so the most budget goes to performance. (The
+      // separate "value" style, and "No preference", were merged into this, 2026-12-02.)
+      { value: "none", label: "Maximum price-to-performance", hint: "The cheapest case that keeps the parts cool, so more of the budget goes to performance." },
     ],
   },
   { id: "review", kind: "review", title: "Check your answers", short: "Review" },
@@ -73,6 +74,7 @@ export function clean(r: UserRequest): UserRequest {
   const out = { ...r };
   if (!isGaming(out)) delete out.resolution;
   if ((out.style_pref as string) === "clean") out.style_pref = "minimal"; // merged into Minimal (2026-12-01)
+  if (out.style_pref === "value") out.style_pref = "none"; // merged into Maximum price-to-performance (2026-12-02)
   return out;
 }
 

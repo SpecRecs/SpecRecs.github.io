@@ -165,7 +165,7 @@ export const atLeast = (n: number) => {
 export function answerChips(request: UserRequest): string[] {
   return visibleSteps(request)
     .filter((s) => s.kind !== "review")
-    .filter((s) => !(s.kind === "choice" && request[s.field] === "none"))
+    .filter((s) => !(s.kind === "choice" && labelFor(s, request) === "No preference"))
     .map((s) => labelFor(s, request))
     .filter((l) => l && l !== "—");
 }

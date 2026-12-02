@@ -67,7 +67,7 @@ Then, in Act 7:
      can't, because the site doesn't know your parts yet.)
 4. **What resolution do you game at?** → **1440p** → **Next**.
 5. **How big should the PC be?** → **No preference** → **Next**.
-6. **Any style preference?** → **No preference** → **Next**.
+6. **Any style preference?** → **Maximum price-to-performance** → **Next**.
 7. **Check your answers** → point out that every answer has **Edit** → **Next: enter your current parts**.
 
 ## Act 3: My PC (2 minutes)
@@ -193,8 +193,8 @@ Click **Saved** in the header.
    | About 50 FPS | About 100 FPS | About 130 FPS | About 150 FPS |
 
    **Say:** "$2,000 to $5,000 adds about 20 FPS. Let's see what that money actually buys." Click **$5,000**.
-4. Click **Review** on the step bar: *New build · Gaming · Up to $5,000 · 1440p · No preference · No
-   preference* → **Finish**.
+4. Click **Review** on the step bar: *New build · Gaming · Up to $5,000 · 1440p · No preference · Maximum
+   price-to-performance* → **Finish**.
 
 **Two cards:**
 

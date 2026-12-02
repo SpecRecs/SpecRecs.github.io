@@ -26,10 +26,12 @@ describe("survey progress bar", () => {
     assert.ok(!ids({ purpose: "general" }).includes("resolution"));
   });
 
-  it("offers the five style choices, and reads an old \"clean\" answer as Minimal", () => {
+  it("offers four style choices, and reads old \"clean\" and \"value\" answers as Minimal and price-to-performance", () => {
     const style = visibleSteps({}).find((s) => s.id === "style")!;
-    assert.deepEqual(style.kind === "choice" && style.choices.map((c) => c.value), ["rgb", "showcase", "minimal", "value", "none"]);
+    assert.ok(style.kind === "choice");
+    assert.deepEqual(style.choices.map((c) => [c.value, c.label]), [["rgb", "RGB"], ["showcase", "Showcase"], ["minimal", "Minimal"], ["none", "Maximum price-to-performance"]]);
     assert.equal(clean({ style_pref: "clean" as never }).style_pref, "minimal");
+    assert.equal(clean({ style_pref: "value" }).style_pref, "none");
   });
 
   it("gives every step a short name for the bar", () => {
