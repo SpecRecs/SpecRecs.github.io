@@ -358,6 +358,7 @@ Not planned. Recorded so the research isn't lost.
   - **License:** CC BY-NC-SA 4.0 (attribution, non-commercial only, share-alike). Ruled out if SpecRecs ever earns money.
   - **Format:** tiers list product lines in free text (e.g. "Corsair | RMe 750/850W"), not models, so each catalog PSU would be matched by hand.
   - **Current catalog:** the Corsair RM750e, RM850e, RM1000e and SF750 are Tier A, and the MSI MAG A650BN ("MAG A-BN") is Tier C.
+- **Ray tracing in gaming scores (dropped 2026-12-01).** Gaming best fit used to weigh a GPU ray-tracing index (`rt`) at 10%, but `rt` is null for all 65 GPU models, so every card scored 0 and the weight did nothing; it was removed from `config/workload_weights.json` (the other weights unchanged, so no pick changed) rather than shown on the About page's weights table as a factor that isn't used. The `rt` term, `GpuPerf.rt` (RTX 3060 12GB = 100) and the "ray-tracing score" wording are still in the code. To bring it back: find a source with RT results across most current cards (GamersNexus and TechPowerUp both chart RT in their GPU reviews; it would need the same per-game averaging as raster FPS), fill `rt` in the pipeline, then re-add the weight (and probably a survey question, since many players never turn RT on). The About page table picks it up from the config.
 
 ### Remaining from plan.md (logged 2026-12-01)
 
@@ -371,8 +372,6 @@ What the original plan (`docs/plan.md`) calls for that isn't built yet, roughly 
 
 **Data quality**
 
-- **GPU ray-tracing scores.** `rt` is null for all 65 GPU models, though gaming scoring weighs it 10% and top-performance ties use it.
-- **CPU gaming estimates** for the 7600X3D, 7700X, 12400F, 13600K and 14400F (not on GN's charts).
 - **GPU card lengths** for 12 of 43 cards (case fit reports "unknown").
 - **Verify hand-entered specs** against product pages: PSU connectors, case limits, board M.2 counts, and the parts added on 2026-12-01.
 - **Wider performance coverage for current parts.** Add older GPUs that GN already charts (GTX 1060/1070/1080 Ti, RTX 2060) as comparison-only models, so more My PC parts get upgrade estimates.
@@ -388,5 +387,4 @@ What the original plan (`docs/plan.md`) calls for that isn't built yet, roughly 
 
 **UI follow-ups**
 
-- **Memory warning wording for non-gaming builds.** The `memory_below_preferred` text says "16 GB of memory runs most games well" for every purpose; productivity and general-use builds need their own sentence. (Productivity at $1,100 hits it: 32 GB DDR5 at $553.09 is $3 over its 50% share.)
 - **Ask for the GPU when it's missing.** An upgrade without a current GPU can't estimate gains; the results page could prompt for it up front instead of a warning on every card.

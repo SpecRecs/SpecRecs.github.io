@@ -10,6 +10,14 @@ import type { Catalog } from "../../src/types/catalog.ts";
 import type { Reason, Recommendation } from "../../src/types/recommendation.ts";
 import type { UserRequest } from "../../src/types/request.ts";
 
+// The shipped config doesn't weigh ray tracing (no RT data in the real catalog yet); the fixture has RT
+// scores, so tie-break tests weigh it the way gaming used to (10%).
+const withRt = () => {
+  const c = structuredClone(DEFAULT_ENGINE_CONFIG);
+  c.workloads.gaming.weights.rt = 0.1;
+  return c;
+};
+
 const catalog = (): Catalog => structuredClone(fixtureCatalog);
 const partId = (r: Recommendation, component: string) => r.parts.find((p) => p.component === component)?.part_id;
 const memoryGb = (r: Recommendation) => fixtureCatalog.memory.find((m) => m.id === partId(r, "memory"))!.capacity_gb;
@@ -380,9 +388,10 @@ describe("recommend", () => {
   });
 
   it("top performance breaks FPS ties only on terms the purpose weighs", () => {
-    // The RX 9070 XT and RTX 5070 Ti both reach the 5600X's cap here; the 5070 Ti wins on ray tracing (a
-    // gaming term). No CPU is bought: a faster CPU's benchmark scores aren't gaming terms.
-    const perf = recommend({ ...upgrade5600x3060, budget_max_usd: 1500 }, fixtureCatalog).find((r) => r.categories.includes("performance"))!;
+    // The RX 9070 XT and RTX 5070 Ti both reach the 5600X's cap here; with ray tracing weighed (the fixture
+    // has RT scores; the real catalog doesn't yet, so the shipped config leaves it out), the 5070 Ti wins on
+    // it. No CPU is bought: a faster CPU's benchmark scores aren't gaming terms.
+    const perf = recommend({ ...upgrade5600x3060, budget_max_usd: 1500 }, fixtureCatalog, withRt()).find((r) => r.categories.includes("performance"))!;
     assert.deepEqual(perf.parts.map((p) => p.component), ["gpu"]);
     assert.equal(perf.parts[0].part_id, "rtx-5070-ti--asus-prime-oc");
   });
@@ -427,8 +436,8 @@ describe("recommend", () => {
   });
 
   it("performance breaks FPS ties upward instead of by price", () => {
-    // At 4K the RX 9070 XT and RTX 5070 Ti tie on FPS; performance takes the faster RT card.
-    const recs = recommend({ mode: "new", purpose: "gaming", budget_max_usd: 2500, resolution: "4k" }, fixtureCatalog);
+    // At 4K the RX 9070 XT and RTX 5070 Ti tie on FPS; with ray tracing weighed, performance takes the faster RT card.
+    const recs = recommend({ mode: "new", purpose: "gaming", budget_max_usd: 2500, resolution: "4k" }, fixtureCatalog, withRt());
     const perf = recs.find((r) => r.categories.includes("performance"))!;
     assert.deepEqual(perf.categories, ["performance"]);
     assert.equal(partId(perf, "gpu"), "rtx-5070-ti--asus-prime-oc");

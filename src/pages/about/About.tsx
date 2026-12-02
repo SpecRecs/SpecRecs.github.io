@@ -1,3 +1,5 @@
+import { ScoreTables } from "./ScoreTables.tsx";
+
 export function About() {
   return (
     <main className="page page-narrow about">
@@ -81,6 +83,7 @@ export function About() {
             replacing the motherboard and memory. Each card says whether its CPU has that upgrade path.
           </li>
         </ol>
+        <ScoreTables />
         <p>
           The same answers always give the same builds: there's no AI and no sponsored placement in the
           recommendations, just the rules above.
