@@ -13,25 +13,25 @@ export function About() {
         <h2 id="authors">Who made it</h2>
         <ul className="authors">
           <li>
-            <span className="avatar" aria-hidden="true">PL</span>
-            <div>
-              <strong>Paul Lintzen</strong><span>M.S. Data Science</span>
-              <p className="bio">
-                Building PCs since 2018, he has personally assembled over 20 custom systems, and has helped many others
-                build their own PCs by selecting components tailored to their needs and budgets.
-              </p>
-              <a href="https://paullintzen.github.io/" target="_blank" rel="noopener">Personal site ↗</a>
+            <div className="author-head">
+              <span className="avatar" aria-hidden="true">PL</span>
+              <div><strong>Paul Lintzen</strong><span>M.S. Data Science</span></div>
             </div>
+            <p className="bio">
+              Building PCs since 2018, he has personally assembled over 20 custom systems, and has helped many others
+              build their own PCs by selecting components tailored to their needs and budgets.
+            </p>
+            <a href="https://paullintzen.github.io/" target="_blank" rel="noopener">Personal site ↗</a>
           </li>
           <li>
-            <span className="avatar" aria-hidden="true">AM</span>
-            <div>
-              <strong>Alex McDonald</strong><span>M.S. Computer Science</span>
-              <p className="bio">
-                Brings software engineering experience, with a focus on test-driven development, and a passion for gaming.
-              </p>
-              <a href="https://alex-mines.github.io/" target="_blank" rel="noopener">Personal site ↗</a>
+            <div className="author-head">
+              <span className="avatar" aria-hidden="true">AM</span>
+              <div><strong>Alex McDonald</strong><span>M.S. Computer Science</span></div>
             </div>
+            <p className="bio">
+              Brings software engineering experience, with a focus on test-driven development, and a passion for gaming.
+            </p>
+            <a href="https://alex-mines.github.io/" target="_blank" rel="noopener">Personal site ↗</a>
           </li>
         </ul>
         <p>
