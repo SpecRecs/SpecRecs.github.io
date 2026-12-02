@@ -204,3 +204,11 @@ export function presetHint(request: UserRequest, catalog: Catalog, budget: numbe
   const cpu = part("cpu");
   return cpu ? nameOf(cpu).replace(/^(AMD|Intel) /, "") : null;
 }
+
+// The "check bundles" note above the cards: Micro Center and Newegg bundle a CPU, motherboard and memory,
+// which the engine doesn't price yet (a logged future feature). New builds always buy all three; an upgrade
+// only when a card changes platform (buys a motherboard). Not when nothing fits.
+export function showBundleNote(request: UserRequest, recs: Recommendation[]): boolean {
+  if (!recs.length) return false;
+  return request.mode === "new" || recs.some((r) => r.parts.some((p) => p.component === "motherboard"));
+}

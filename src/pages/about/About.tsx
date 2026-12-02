@@ -141,6 +141,7 @@ export function About() {
           <li><strong>Frame rates are estimates</strong> from published benchmarks, not measurements of your exact build, settings or games.</li>
           <li><strong>Our catalog is curated,</strong> not every part on sale. Parts we haven't verified won't be recommended.</li>
           <li><strong>Some specs are unknown</strong> (for example a card's exact length). We say so on the card instead of guessing.</li>
+          <li><strong>Bundle deals aren't included.</strong> We only consider individual parts, but Micro Center and Newegg often have CPU, motherboard and memory bundles that offer significant savings, especially with current memory prices. Check these for yourself!</li>
           <li><strong>US prices only</strong> for now.</li>
         </ul>
       </section>

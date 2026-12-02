@@ -6,7 +6,7 @@ import { fixtureCatalog } from "../../fixtures/catalog.ts";
 import { newBuild1080p, upgrade5600x3060 } from "../../fixtures/requests.ts";
 import type { Build, Part } from "../../src/build/types.ts";
 import { hasPerformanceData, matchCurrent } from "../../src/pages/results/current.ts";
-import { answerChips, atLeast, catalogStats, cheapestBudget, fpsTier, presetHint, roundBudgetUp, discounts, emptyMessage, offerLinks, partNames, perGameFps, systemParts } from "../../src/pages/results/view.ts";
+import { answerChips, atLeast, catalogStats, cheapestBudget, fpsTier, presetHint, roundBudgetUp, discounts, emptyMessage, offerLinks, partNames, perGameFps, showBundleNote, systemParts } from "../../src/pages/results/view.ts";
 import type { GameFps } from "../../src/types/catalog.ts";
 import { readFileSync } from "node:fs";
 import { validate } from "../../src/types/validate.ts";
@@ -261,5 +261,19 @@ describe("FPS bands", () => {
       "Choppy (under 30)", "Playable (30+)", "Playable (30+)", "Smooth (60+)", "Smooth (60+)",
       "High refresh (120+)", "High refresh (120+)", "Competitive (165+)", "Competitive (165+)",
     ]);
+  });
+});
+
+describe("bundle note", () => {
+  it("shows for new builds, and for upgrades only when a card changes platform", () => {
+    const newRecs = recommend({ ...newBuild1080p, budget_max_usd: 1500 }, fixtureCatalog);
+    assert.ok(newRecs.length && showBundleNote(newBuild1080p, newRecs));
+    assert.equal(showBundleNote(newBuild1080p, []), false, "nothing fits: no note");
+    const gpuOnly = recommend({ ...upgrade5600x3060, budget_max_usd: 600 }, fixtureCatalog).filter((r) => !r.parts.some((p) => p.component === "motherboard"));
+    assert.ok(gpuOnly.length);
+    assert.equal(showBundleNote(upgrade5600x3060, gpuOnly), false, "GPU-only upgrades have nothing to bundle");
+    const platform = recommend({ ...upgrade5600x3060, purpose: "general", budget_max_usd: 1000 }, fixtureCatalog);
+    assert.ok(platform.some((r) => r.parts.some((p) => p.component === "motherboard")));
+    assert.equal(showBundleNote(upgrade5600x3060, platform), true);
   });
 });

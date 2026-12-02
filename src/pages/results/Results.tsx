@@ -13,8 +13,7 @@ import { matchCurrent } from "./current.ts";
 import { HelpPanel } from "./HelpPanel.tsx";
 import {
   CATEGORY_LABEL, COMPONENT_LABEL, RESOLUTION_LABEL, answerChips, cheapestBudget, discounts, emptyMessage, isGaming, offerLinks, partNames, perGameFps,
-  fpsTier, roundBudgetUp, systemParts, type Discount,
-} from "./view.ts";
+  fpsTier, roundBudgetUp, systemParts, type Discount, showBundleNote } from "./view.ts";
 
 const MY_PC_PAGE = "build.html";
 
@@ -111,9 +110,15 @@ function Picks({ snapshot, request, title, heading, actions, onChangeBudget }: {
     <section className="recs-page">
       <h1 ref={heading} tabIndex={-1}>{title}</h1>
       {actions}
-      <p className="notice">
-        Prices were checked at US retailers on {date(checked)} and may have changed. Check the store before buying.
-      </p>
+      <div className="notice">
+        <p>Prices were checked at US retailers on <strong>{date(checked)}</strong> and may have changed. Check the store before buying.</p>
+        {showBundleNote(request, recs) && (
+          <p>
+            <strong>Bundle deals:</strong> Micro Center and Newegg often offer CPU, motherboard, and memory bundles at
+            significant savings. Our recommendations only consider individual parts, so be sure to check for bundle deals!
+          </p>
+        )}
+      </div>
       {current && <CurrentParts matched={current.matched} unmatched={current.unmatched} />}
 
       {recs.length === 0
