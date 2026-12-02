@@ -48,12 +48,16 @@ export function About() {
             budget, and for gaming, the resolution you play at. Upgraders add their current parts on the My PC page.
           </li>
           <li>
-            <strong>We try every CPU and graphics card pairing</strong> in our catalog of current parts. For each,
-            we add the cheapest motherboard, memory, storage, power supply, case and cooler that fit together:
+            <strong>We try every CPU and graphics card pairing</strong> in our catalog of current parts. For general
+            use, smaller budgets skip the graphics card and use the CPU's built-in graphics; from $1,300 a card is
+            added, getting faster as the budget grows (up to 30% of it). For each pairing, we add the cheapest
+            motherboard, memory, storage, power supply, case and cooler that fit together:
             matching socket and memory type, enough slots, a case the card and cooler fit in, and a power
             supply with the wattage and connectors the card needs. For the case, we pick the cheapest one that
             cooled well in GamersNexus's thermal tests, when one fits, in the style you asked for; for a showcase
-            style, a case with a glass front and side, bigger as your budget grows. Anything we can't confirm is flagged,
+            style, a case with a glass front and side, bigger as your budget grows. Bigger budgets also get a
+            better cooler: the best performer in GamersNexus's cooler tests that costs a small share of the budget
+            (2–5%, more for hot CPUs and for rendering or streaming). CPUs that come with a cooler keep it. Anything we can't confirm is flagged,
             never assumed.
           </li>
           <li>
