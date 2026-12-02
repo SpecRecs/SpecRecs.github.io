@@ -91,10 +91,30 @@ export function About() {
       <section aria-labelledby="sources">
         <h2 id="sources">Where the data comes from</h2>
         <ul className="sources">
-          <li><strong>Prices:</strong> US retailers, gathered through <a href="https://pangoly.com/" target="_blank" rel="noopener">Pangoly</a>'s price comparison and checked by hand. Only in-stock offers are used.</li>
-          <li><strong>Graphics card frame rates:</strong> our own gaming score sheet, blended with <a href="https://gamersnexus.net/" target="_blank" rel="noopener">GamersNexus</a> GPU benchmarks, which also supply the per-game figures.</li>
+          <li>
+            <strong>Prices:</strong> US retailers, gathered through the price comparisons on{" "}
+            <a href="https://pcpartpicker.com/" target="_blank" rel="noopener">PCPartPicker</a> and{" "}
+            <a href="https://pangoly.com/" target="_blank" rel="noopener">Pangoly</a> and checked by hand, including
+            limited-time discounts and their end dates. Only in-stock offers are used.
+          </li>
+          <li>
+            <strong>Part specs:</strong> manufacturers' product pages (sockets, sizes, clearances, wattage and
+            connectors), with <a href="https://pcpartpicker.com/" target="_blank" rel="noopener">PCPartPicker</a>'s spec
+            tables where a manufacturer page leaves something out.
+          </li>
+          <li>
+            <strong>Graphics card frame rates:</strong> the GPU spreadsheet by{" "}
+            <a href="https://www.youtube.com/@PCBuilderChannel" target="_blank" rel="noopener">PC Builder</a>, which
+            aggregates results from TechPowerUp, TechSpot, Tom's Hardware and{" "}
+            <a href="https://www.youtube.com/@Hardwareunboxed" target="_blank" rel="noopener">Hardware Unboxed</a>. Some of
+            its figures are estimates: a card's frame rate from an RTX 5060 Ti 16GB review, scaled by TechPowerUp's
+            relative performance, so older cards vary more. We blend it with{" "}
+            <a href="https://gamersnexus.net/" target="_blank" rel="noopener">GamersNexus</a> GPU benchmarks, which also
+            supply the per-game figures.
+          </li>
           <li><strong>Case cooling:</strong> <a href="https://gamersnexus.net/" target="_blank" rel="noopener">GamersNexus</a> case thermal benchmarks.</li>
-          <li><strong>CPU gaming limits:</strong> <a href="https://gamersnexus.net/" target="_blank" rel="noopener">GamersNexus</a> CPU benchmarks.</li>
+          <li><strong>CPU cooler performance:</strong> <a href="https://gamersnexus.net/" target="_blank" rel="noopener">GamersNexus</a> CPU cooler benchmarks.</li>
+          <li><strong>CPU gaming limits:</strong> <a href="https://gamersnexus.net/" target="_blank" rel="noopener">GamersNexus</a> CPU benchmarks. For the few CPUs GamersNexus hasn't tested, an estimate from the most similar tested CPU, scaled by PassMark single-thread scores.</li>
           <li><strong>CPU single-thread scores:</strong> <a href="https://www.cpubenchmark.net/single-thread/" target="_blank" rel="noopener">PassMark</a>.</li>
           <li><strong>CPU multi-thread scores:</strong> <a href="https://opendata.blender.org/" target="_blank" rel="noopener">Blender Open Data</a> (public domain).</li>
           <li>
@@ -122,7 +142,7 @@ export function About() {
         <h2 id="privacy">Your data</h2>
         <p>
           Your answers, your current parts and your saved builds stay in this browser. Nothing is sent to us
-          unless you use <strong>Get personalized help</strong> on the results page: then your message, the contact you
+          unless you use <strong>Get personalized help</strong> (on the results page or the <a href="/help.html">help page</a>): then your message, the contact you
           give and (if you choose) your answers and builds come to us on Discord, only so we can reply. The site
           loads no trackers or third-party fonts. Searching for parts on the My PC page asks
           TechPowerUp's parts database directly.

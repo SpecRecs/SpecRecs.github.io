@@ -88,6 +88,7 @@ export function SiteFooter() {
         <nav aria-label="Footer">
           <a href="/about.html">About</a>
           <a href="/about.html#sources">Data sources</a>
+          <a href="/help.html">Get help</a>
           <a href="https://github.com/SpecRecs/SpecRecs.github.io" target="_blank" rel="noopener">GitHub</a>
         </nav>
       </div>
