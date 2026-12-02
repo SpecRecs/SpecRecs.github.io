@@ -149,7 +149,7 @@ function CurrentParts({ matched, unmatched }: { matched: string[]; unmatched: st
     <div className="notice">
       {matched.length > 0 && <p>Comparing against your {matched.join(", ")}.</p>}
       {unmatched.length > 0 && (
-        <p>Not in our catalog yet: {unmatched.join(", ")}. We assume they work and list what to check.</p>
+        <p>Not in our catalog yet: {unmatched.join(", ")}. We check what we can from their specs (socket, memory type, wattage) and list anything we couldn't confirm.</p>
       )}
     </div>
   );

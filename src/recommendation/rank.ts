@@ -263,10 +263,18 @@ function warnings(ctx: Context, s: Scored, has: (k: PartCategory) => boolean): W
     if (!cur.cpu) out.push({ type: "missing_info", component: "cpu", field: "model" });
     if (!cur.gpu) out.push({ type: "missing_info", component: "gpu", field: "model" });
     if (!cur.motherboard && cpuChanged) out.push({ type: "missing_info", component: "motherboard", field: "socket" });
-    if (!cur.memory && (cpuChanged || has("motherboard"))) out.push({ type: "missing_info", component: "memory", field: "memory_type" });
-    // A new CPU with a box cooler brings its own, so the old cooler's socket support doesn't matter.
+    // The old memory only matters when it's kept, and its type is only unknown when the board it sits in is
+    // unknown or replaced: a kept board's memory type is the memory's (a B550 board means DDR4).
+    const boardKnownAndKept = !!cur.motherboard && !has("motherboard");
+    if (!cur.memory && !has("memory") && (has("motherboard") || (cpuChanged && !boardKnownAndKept))) {
+      out.push({ type: "missing_info", component: "memory", field: "memory_type" });
+    }
+    // The old cooler only needs checking when the socket changes (a new board): on the same board it's
+    // already mounted on that socket. A new CPU with a box cooler brings its own.
     const boxed = cpuChanged && c.cpu?.part.bundled_cooler === true;
-    if (!cur.cooler && cpuChanged && !boxed) out.push({ type: "missing_info", component: "cooler", field: "supported_sockets" });
+    if (!cur.cooler && cpuChanged && has("motherboard") && !boxed && !has("cooler")) {
+      out.push({ type: "missing_info", component: "cooler", field: "supported_sockets" });
+    }
     if (!cur.psu && (cpuChanged || has("gpu"))) out.push({ type: "missing_info", component: "psu", field: "wattage_w" });
     if (!cur.case && (has("gpu") || has("motherboard"))) out.push({ type: "missing_info", component: "case", field: "max_gpu_length_mm" });
   }

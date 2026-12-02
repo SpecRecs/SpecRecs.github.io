@@ -123,20 +123,35 @@ export function sizeTarget(parts: { id: Id; capacity_gb: number }[], prices: Map
   return { gb, preferred_price_usd: cheapest(rule.tiers[0].gb) };
 }
 
-// A current part is usable when it maps to a candidate; its specs fill or override that record.
+// A current part is usable when it maps to a candidate (its specs fill or override that record), or, for
+// a board, memory kit or PSU without one, when its specs (from the My PC search: lookupSpecs) give the
+// fields the compatibility rules need. Such a stand-in leaves the rest unknown (null), so the rules report
+// those as unknown rather than passing them. Without either, the part is unknown and assumed adequate.
 function resolveCurrent(request: UserRequest, catalog: Catalog, families: Map<Id, GpuFamily>): Current {
   const cs = request.current_system ?? {};
-  const resolve = <T extends { id: Id }>(list: T[], p: CurrentPart<T> | undefined): T | undefined => {
+  const resolve = <T extends { id: Id }>(list: T[], p: CurrentPart<T> | undefined, standIn?: (p: CurrentPart<T>) => T | undefined): T | undefined => {
     const base = p?.candidate_id ? list.find((x) => x.id === p.candidate_id) : undefined;
-    return base && { ...base, ...p!.specs, id: base.id };
+    if (base) return { ...base, ...p!.specs, id: base.id };
+    return p && standIn?.(p);
   };
+  const named = (p: CurrentPart<unknown>, kind: string) => ({ id: `current-${kind}`, name: p.name, manufacturer: "", source: "My PC search" });
+  const board = (p: CurrentPart<Motherboard>): Motherboard | undefined =>
+    p.specs.socket && p.specs.memory_type
+      ? { ...named(p, "motherboard"), chipset: "", form_factor: "ATX", memory_slots: 4, max_memory_gb: null, m2_slots: null, wifi: null, supported_cpu_ids: "socket", ...p.specs, socket: p.specs.socket, memory_type: p.specs.memory_type }
+      : undefined;
+  const kit = (p: CurrentPart<Memory>): Memory | undefined =>
+    p.specs.memory_type
+      ? { ...named(p, "memory"), capacity_gb: 0, module_count: 2, speed_mt_s: 0, cas_latency: null, rgb: null, ...p.specs, memory_type: p.specs.memory_type }
+      : undefined;
+  const psu = (p: CurrentPart<Psu>): Psu | undefined =>
+    p.specs.wattage_w ? { ...named(p, "psu"), form_factor: "ATX", efficiency: null, modular: null, connectors: null, ...p.specs, wattage_w: p.specs.wattage_w } : undefined;
   const gpu = cs.gpu?.candidate_id ? families.get(cs.gpu.candidate_id) : undefined;
   return {
     cpu: resolve(catalog.cpus, cs.cpu),
     gpu,
-    motherboard: resolve(catalog.motherboards, cs.motherboard),
-    memory: resolve(catalog.memory, cs.memory),
-    psu: resolve(catalog.psus, cs.psu),
+    motherboard: resolve(catalog.motherboards, cs.motherboard, board),
+    memory: resolve(catalog.memory, cs.memory, kit),
+    psu: resolve(catalog.psus, cs.psu, psu),
     case: resolve(catalog.cases, cs.case),
     cooler: resolve(catalog.coolers, cs.cooler as CurrentPart<Cooler> | undefined),
     storage: (cs.storage ?? []).map((s) => resolve(catalog.storage, s)).filter((s): s is Storage => !!s),

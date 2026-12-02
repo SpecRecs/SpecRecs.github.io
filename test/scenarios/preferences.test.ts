@@ -330,3 +330,42 @@ describe("preference sweep: upgrades", () => {
     for (const [key, ps] of series) for (let i = 1; i < ps.length; i++) assert.ok(ps[i] >= ps[i - 1], `${key}: ${ps}`);
   });
 });
+
+// Current parts My PC couldn't match to the catalog: a board, RAM kit or PSU from the search still carries
+// its specs (socket, memory type, capacity, wattage), so the engine checks it like a catalog part, and only
+// warns about what could actually change. My PC has no cooler card, so the cooler is always unknown.
+describe("upgrades with current parts outside the catalog", () => {
+  const cur = (id: string) => ({ name: id, lookup_id: null, candidate_id: id, specs: {} });
+  // As matchCurrent passes on an unmatched search result (lookupSpecs).
+  const ram = { name: "G.Skill Ripjaws V 16 GB", lookup_id: "x", candidate_id: null, specs: { memory_type: "DDR4" as const, capacity_gb: 16, speed_mt_s: 3600, module_count: 2 } };
+  const board = { name: "Asus ROG STRIX B550-F GAMING", lookup_id: "x", candidate_id: null, specs: { socket: "AM4" as const, memory_type: "DDR4" as const, form_factor: "ATX" as const } };
+  const missing = (r: Recommendation, component: string) => r.warnings.some((w) => w.type === "missing_info" && w.component === component);
+  const run = (current_system: CurrentSystem) =>
+    [700, 1000].flatMap((budget_max_usd) => recommend({ mode: "upgrade", purpose: "productivity", budget_max_usd, current_system }, cat));
+
+  for (const [label, motherboard] of [["a catalog B550 board", cur("msi-mag-b550-tomahawk")], ["a B550 board outside the catalog", board]] as const) {
+    it(`never keeps DDR4 in a DDR5 board, and keeps the drop-in CPU upgrade (${label}, RAM outside the catalog)`, () => {
+      const recs = run({ cpu: cur("ryzen-5-3600"), gpu: cur("rtx-3060-12gb"), motherboard, memory: ram, psu: cur("corsair-rm750e") });
+      const newBoard = recs.filter((r) => part(r, "motherboard"));
+      assert.ok(newBoard.length > 0);
+      for (const r of newBoard) {
+        assert.ok(part(r, "memory"), `${part(r, "cpu")}: a DDR5 board needs new memory`);
+        const boxed = cat.cpus.find((c) => c.id === part(r, "cpu"))?.bundled_cooler === true;
+        assert.equal(missing(r, "cooler"), !boxed && !part(r, "cooler"), `${part(r, "cpu")}: a new socket needs the old cooler checked`);
+      }
+      const sameBoard = recs.filter((r) => part(r, "cpu") && !part(r, "motherboard"));
+      assert.ok(sameBoard.length > 0, "a drop-in CPU upgrade");
+      for (const r of sameBoard) {
+        assert.ok(!missing(r, "memory") && !missing(r, "motherboard"), `${part(r, "cpu")}: board and memory are known`);
+        assert.ok(!missing(r, "cooler"), `${part(r, "cpu")}: same socket, the cooler is already on it`);
+      }
+    });
+  }
+
+  it("still asks about the memory and board when neither is known", () => {
+    const recs = run({ cpu: cur("ryzen-5-3600"), gpu: cur("rtx-3060-12gb") });
+    const cpuOnly = recs.filter((r) => part(r, "cpu") && !part(r, "memory"));
+    assert.ok(cpuOnly.length > 0);
+    for (const r of cpuOnly) assert.ok(missing(r, "memory") && missing(r, "motherboard"), `${part(r, "cpu")}`);
+  });
+});

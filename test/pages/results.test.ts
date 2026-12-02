@@ -5,7 +5,7 @@ import { describe, it } from "node:test";
 import { fixtureCatalog } from "../../fixtures/catalog.ts";
 import { newBuild1080p, upgrade5600x3060 } from "../../fixtures/requests.ts";
 import type { Build, Part } from "../../src/build/types.ts";
-import { hasPerformanceData, matchCurrent } from "../../src/pages/results/current.ts";
+import { hasPerformanceData, lookupSpecs, matchCurrent } from "../../src/pages/results/current.ts";
 import { answerChips, atLeast, catalogStats, cheapestBudget, fpsTier, presetHint, roundBudgetUp, discounts, emptyMessage, offerLinks, partNames, perGameFps, showBundleNote, systemParts } from "../../src/pages/results/view.ts";
 import type { GameFps } from "../../src/types/catalog.ts";
 import { readFileSync } from "node:fs";
@@ -275,5 +275,28 @@ describe("bundle note", () => {
     const platform = recommend({ ...upgrade5600x3060, purpose: "general", budget_max_usd: 1000 }, fixtureCatalog);
     assert.ok(platform.some((r) => r.parts.some((p) => p.component === "motherboard")));
     assert.equal(showBundleNote(upgrade5600x3060, platform), true);
+  });
+});
+
+describe("specs for current parts outside the catalog", () => {
+  const p = (name: string, specs: [string, string][]): Part => ({ id: "x", name, subtitle: "", specs });
+  it("reads a board's socket and form factor, and works out its memory type", () => {
+    assert.deepEqual(lookupSpecs("motherboard", p("Asus ROG STRIX B550-F GAMING", [["Socket", "AM4"], ["Form factor", "ATX"], ["Memory slots", "4"], ["Max memory", "128 GB"]])),
+      { socket: "AM4", memory_type: "DDR4", form_factor: "ATX", memory_slots: 4, max_memory_gb: 128 });
+    assert.equal(lookupSpecs("motherboard", p("MSI PRO B760M-A DDR4", [["Socket", "LGA1700"], ["Form factor", "Micro ATX"]])).memory_type, "DDR4");
+    assert.equal(lookupSpecs("motherboard", p("MSI PRO B760M-A WIFI", [["Socket", "LGA1700"], ["Form factor", "Micro ATX"]])).form_factor, "Micro-ATX");
+    assert.deepEqual(lookupSpecs("motherboard", p("Asus Z390-A", [["Socket", "LGA1151"]])), {}, "a socket the engine doesn't know");
+  });
+  it("reads a RAM kit's type and size (search results and manual entries), and a PSU's wattage", () => {
+    assert.deepEqual(lookupSpecs("memory", p("G.Skill Ripjaws V 16 GB", [["Type", "DDR4"], ["Speed", "3,600 MT/s"], ["Kit", "2x8 GB"], ["Total", "16 GB"]])),
+      { memory_type: "DDR4", capacity_gb: 16, speed_mt_s: 3600, module_count: 2 });
+    assert.equal(lookupSpecs("memory", p("My RAM", [["Type", "DDR5"], ["Capacity", "32 GB"]])).capacity_gb, 32);
+    assert.deepEqual(lookupSpecs("memory", p("Old kit", [["Type", "DDR3"]])), {});
+    assert.deepEqual(lookupSpecs("psu", p("EVGA SuperNOVA 650 G5", [["Wattage", "650 W"]])), { wattage_w: 650 });
+  });
+  it("only fills specs for parts that didn't match the catalog", () => {
+    const m = matchCurrent({ ram: [p("G.Skill Ripjaws V 16 GB", [["Type", "DDR4"], ["Total", "16 GB"]])] }, fixtureCatalog);
+    assert.equal(m.system.memory?.candidate_id, null);
+    assert.equal(m.system.memory?.specs.memory_type, "DDR4");
   });
 });
