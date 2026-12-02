@@ -36,6 +36,14 @@ describe("help form (site)", () => {
   });
 
   it("is accepted by the relay as is", () => assert.equal(validate(JSON.parse(JSON.stringify(make()))).ok, true));
+
+  it("sends just the message from the help page, where there are no answers or builds", () => {
+    const req = helpRequest(form, null, [], [], nameOf, "https://specrecs.github.io");
+    assert.deepEqual([req.answers, req.current_parts, req.builds], [[], [], []]);
+    assert.equal(req.page, "https://specrecs.github.io/help.html");
+    assert.equal(validate(JSON.parse(JSON.stringify(req))).ok, true);
+    assert.match(summary(req), /\*\*Answers:\*\* none[\s\S]*No builds included\./);
+  });
 });
 
 describe("help relay (worker)", () => {

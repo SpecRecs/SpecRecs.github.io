@@ -117,26 +117,3 @@
 .fps-badge.great, .fps-badge.good { color: var(--sale); }
 .fps-badge.ok { color: var(--accent); }
 .fps-badge.low { color: var(--muted); }
-
-/* "Get personalized help" (HelpPanel.tsx) */
-.help-panel { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 24px; }
-.help-panel h2, .help-form h2 { margin: 0 0 6px; font-size: 1.15rem; }
-.help-panel p { margin: 0; color: var(--muted); }
-.help-panel button { flex-shrink: 0; }
-.help-form { margin-top: 24px; max-width: 640px; margin-left: auto; margin-right: auto; }
-.help-form label { display: grid; gap: 6px; margin-top: 12px; font-size: 0.95rem; }
-.help-form label > span { font-weight: 600; }
-.help-form textarea {
-  font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 6px;
-  padding: 8px 10px; resize: vertical; width: 100%; box-sizing: border-box;
-}
-.help-form textarea:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
-.help-form input[type="text"] { width: 100%; box-sizing: border-box; }
-.help-form .help-check { display: flex; align-items: baseline; gap: 8px; }
-.help-form .help-check span { font-weight: 400; }
-.help-form .help-check input { accent-color: var(--accent); }
-.help-privacy { margin: 10px 0 0; font-size: 0.85rem; color: var(--muted); }
-.help-form .error { color: var(--accent); font-size: 0.9rem; margin: 10px 0 0; }
-/* The spam trap: off-screen, not display:none (some bots skip hidden fields). */
-.help-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-@media (max-width: 600px) { .help-panel { flex-direction: column; align-items: stretch; } }

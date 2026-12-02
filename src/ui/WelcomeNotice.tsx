@@ -23,8 +23,8 @@ export function WelcomeNotice() {
         and double-check prices and compatibility before you buy.
       </p>
       <p>
-        Want a hand? I'm happy to help people pick out parts. Use <strong>Get personalized help</strong> on the
-        results page, or reach me through <a href="https://paullintzen.github.io/" target="_blank" rel="noopener">my site</a>.
+        Want a hand? I'm happy to help people pick out parts: <a href="/help.html" onClick={markNoticeSeen}>send me a message</a>, or use{" "}
+        <strong>Get personalized help</strong> on the results page to include your builds.
       </p>
       <p className="welcome-sign">Paul Lintzen</p>
       <div className="welcome-actions">

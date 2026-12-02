@@ -1,16 +1,20 @@
-// "Get personalized help" under the results: a short form sent to the SpecRecs team (src/help/).
+// "Get personalized help": a short form sent to the SpecRecs team (src/help/). Under the results it
+// starts as a button and can include the builds; on the help page (help.html) it's open from the start,
+// with no request or builds.
 import { useState } from "react";
 import { HELP_ENDPOINT } from "../../help/endpoint.ts";
 import { HELP_LIMITS, helpFormError, helpRequest, type HelpForm } from "../../help/request.ts";
 import type { Recommendation } from "../../types/recommendation.ts";
 import type { UserRequest } from "../../types/request.ts";
+import "./help.css";
 
 type Status = "closed" | "open" | "sending" | "sent" | "failed";
 
-export function HelpPanel({ request, recs, currentParts, nameOf, endpoint = HELP_ENDPOINT }: {
-  request: UserRequest; recs: Recommendation[]; currentParts: string[]; nameOf: (id: string) => string; endpoint?: string;
+export function HelpPanel({ request = null, recs = [], currentParts = [], nameOf = (id) => id, endpoint = HELP_ENDPOINT, standalone = false }: {
+  request?: UserRequest | null; recs?: Recommendation[]; currentParts?: string[]; nameOf?: (id: string) => string; endpoint?: string;
+  standalone?: boolean; // the help page: open from the start, nothing to cancel back to
 }) {
-  const [status, setStatus] = useState<Status>("closed");
+  const [status, setStatus] = useState<Status>(standalone ? "open" : "closed");
   const [form, setForm] = useState<HelpForm>({ contact: "", message: "", includeBuilds: true, website: "" });
   const [error, setError] = useState("");
   if (!endpoint) return null;
@@ -52,7 +56,7 @@ export function HelpPanel({ request, recs, currentParts, nameOf, endpoint = HELP
   }
   return (
     <section className="panel help-form" aria-labelledby="help-title">
-      <h2 id="help-title">Get personalized help</h2>
+      {!standalone && <h2 id="help-title">Get personalized help</h2>}
       <label>
         <span>How can we reach you?</span>
         <input type="text" autoComplete="email" placeholder="Email address or Discord name" maxLength={HELP_LIMITS.contact}
@@ -67,18 +71,20 @@ export function HelpPanel({ request, recs, currentParts, nameOf, endpoint = HELP
       <label className="help-trap" aria-hidden="true">
         Website <input type="text" tabIndex={-1} autoComplete="off" value={form.website} onChange={(e) => set({ website: e.target.value })} />
       </label>
-      <label className="help-check">
-        <input type="checkbox" checked={form.includeBuilds} onChange={(e) => set({ includeBuilds: e.target.checked })} />
-        <span>Include my answers{request.mode === "upgrade" ? ", my current parts" : ""} and links to these {recs.length || ""} builds</span>
-      </label>
+      {request && (
+        <label className="help-check">
+          <input type="checkbox" checked={form.includeBuilds} onChange={(e) => set({ includeBuilds: e.target.checked })} />
+          <span>Include my answers{request.mode === "upgrade" ? ", my current parts" : ""} and links to these {recs.length || ""} builds</span>
+        </label>
+      )}
       <p className="help-privacy">
-        This sends your message{form.includeBuilds ? " and the builds above" : ""} to the SpecRecs team on Discord. We only use it
+        This sends your message{request && form.includeBuilds ? " and the builds above" : ""} to the SpecRecs team on Discord. We only use it
         to reply to you.
       </p>
       {error && <p className="error" role="alert">{error}</p>}
       {status === "failed" && <p className="error" role="alert">Sorry, that didn't go through. Please try again in a minute.</p>}
       <div className="actions">
-        <button type="button" onClick={() => setStatus("closed")}>Cancel</button>
+        {!standalone && <button type="button" onClick={() => setStatus("closed")}>Cancel</button>}
         <button type="button" className="primary" disabled={status === "sending"} onClick={() => void send()}>
           {status === "sending" ? "Sending…" : "Send"}
         </button>

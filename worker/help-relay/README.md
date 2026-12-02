@@ -1,6 +1,6 @@
 # Help relay
 
-A small Cloudflare Worker between the results page's **Get personalized help** form and the team's
+A small Cloudflare Worker between the **Get personalized help** form (on the results page and help.html) and the team's
 Discord (optionally Google Chat too). The site is static, so it can't hold a webhook URL: anyone who
 reads the page source could post to the channel or delete the webhook. The Worker keeps the URL secret
 and checks each request first (allowed origin, size, field limits, a spam-trap field, a rate limit).

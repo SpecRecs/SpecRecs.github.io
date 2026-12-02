@@ -9,7 +9,7 @@ import { currentTheme, setTheme, type Theme } from "./theme.ts";
 import { WelcomeNotice } from "./WelcomeNotice.tsx";
 import "../styles/base.css";
 
-export type PageId = "home" | "survey" | "results" | "mypc" | "saved" | "about" | "notfound";
+export type PageId = "home" | "survey" | "results" | "mypc" | "saved" | "about" | "help" | "notfound";
 
 const NAV: { id: PageId | "start"; label: string; href: string }[] = [
   { id: "start", label: "Get recommendations", href: "/survey.html" },

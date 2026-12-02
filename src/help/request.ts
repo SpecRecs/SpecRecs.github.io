@@ -1,5 +1,5 @@
-// "Get personalized help": what the results page sends to the help relay (worker/help-relay), which
-// forwards it to the SpecRecs team's Discord. The relay re-checks every limit here; these keep the form
+// "Get personalized help": what the results page and the help page (help.html) send to the help relay
+// (worker/help-relay), which forwards it to the SpecRecs team's Discord. The relay re-checks every limit here; these keep the form
 // honest before sending.
 import { CATEGORY_LABEL, COMPONENT_LABEL, answerChips } from "../pages/results/view.ts";
 import { shareUrl, toSaved } from "../saved/store.ts";
@@ -41,10 +41,14 @@ export function helpFormError(form: HelpForm): string {
   return "";
 }
 
+// request null: sent from the help page, with no survey answers or builds to include.
 export function helpRequest(
-  form: HelpForm, request: UserRequest, recs: Recommendation[], currentParts: string[],
+  form: HelpForm, request: UserRequest | null, recs: Recommendation[], currentParts: string[],
   nameOf: (id: string) => string, origin: string, now = new Date().toISOString(),
 ): HelpRequest {
+  if (!request) {
+    return { contact: form.contact.trim(), message: form.message.trim(), answers: [], current_parts: [], builds: [], page: `${origin}/help.html`, website: form.website };
+  }
   return {
     contact: form.contact.trim(),
     message: form.message.trim(),
