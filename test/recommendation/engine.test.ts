@@ -390,10 +390,16 @@ describe("recommend", () => {
   it("top performance breaks FPS ties only on terms the purpose weighs", () => {
     // The RX 9070 XT and RTX 5070 Ti both reach the 5600X's cap here; with ray tracing weighed (the fixture
     // has RT scores; the real catalog doesn't yet, so the shipped config leaves it out), the 5070 Ti wins on
-    // it. No CPU is bought: a faster CPU's benchmark scores aren't gaming terms.
-    const perf = recommend({ ...upgrade5600x3060, budget_max_usd: 1500 }, fixtureCatalog, withRt()).find((r) => r.categories.includes("performance"))!;
+    // it. Without the cpu_gaming term no CPU is bought: single- and multi-thread scores aren't gaming terms.
+    const noCpuTerm = withRt();
+    noCpuTerm.workloads.gaming.weights.cpu_gaming = 0;
+    const perf = recommend({ ...upgrade5600x3060, budget_max_usd: 1500 }, fixtureCatalog, noCpuTerm).find((r) => r.categories.includes("performance"))!;
     assert.deepEqual(perf.parts.map((p) => p.component), ["gpu"]);
     assert.equal(perf.parts[0].part_id, "rtx-5070-ti--asus-prime-oc");
+    // With it (the shipped weight), the tie goes to a faster gaming CPU as well.
+    const withCpu = recommend({ ...upgrade5600x3060, budget_max_usd: 1500 }, fixtureCatalog, withRt()).find((r) => r.categories.includes("performance"))!;
+    const bought = fixtureCatalog.cpus.find((c) => c.id === withCpu.parts.find((p) => p.component === "cpu")?.part_id);
+    assert.ok(bought && bought.perf.gaming_fps! > fixtureCatalog.cpus.find((c) => c.id === "ryzen-5-5600x")!.perf.gaming_fps!, "a faster gaming CPU");
   });
 
   it("works out the memory target per memory type", () => {

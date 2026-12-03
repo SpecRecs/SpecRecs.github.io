@@ -156,10 +156,10 @@ describe("published snapshot (public/data/catalog/)", () => {
     assert.ok(fit.reasons.some((x) => x.type === "platform_upgradeable"));
     assert.equal(cpu(value).socket, "AM4");
     assert.ok(value.warnings.some((x) => x.type === "platform_dead_end"));
-    // docs/demo_script.md Act 7 quotes these builds.
-    assert.equal(fit, top, "best fit is also top performance");
-    assert.deepEqual([cpu(fit).id, cpu(value).id], ["ryzen-7-7800x3d", "ryzen-7-5800x3d"]);
-    assert.deepEqual([fit, value].map((r) => r.perf_estimate.gaming!.fps), [148, 128]);
+    // The CPU's gaming speed (the cpu_gaming term) breaks the RTX 5080's FPS tie: best fit takes the 9800X3D
+    // for $31 more than a 7800X3D, top performance the fastest (9850X3D). Best value stays on AM4.
+    assert.deepEqual([cpu(fit).id, cpu(top).id, cpu(value).id], ["ryzen-7-9800x3d", "ryzen-7-9850x3d", "ryzen-7-5800x3d"]);
+    assert.deepEqual([fit, top, value].map((r) => r.perf_estimate.gaming!.fps), [148, 148, 128]);
     // The cheapest case that cools well in GamersNexus's tests, on both cards.
     for (const r of [fit, value]) assert.ok(r.reasons.some((x) => x.type === "case_airflow" && x.case_name === "NZXT H5 Flow RGB (2024)"));
   });

@@ -1,11 +1,11 @@
 {
   "gaming": {
     "primary": "gaming_fps",
-    "weights": { "primary": 0.6, "value": 0.2, "vram": 0.1, "platform": 0.02 }
+    "weights": { "primary": 0.6, "value": 0.2, "vram": 0.1, "cpu_gaming": 0.05, "platform": 0.02 }
   },
   "gaming_streaming": {
     "primary": "gaming_fps",
-    "weights": { "primary": 0.5, "multi": 0.2, "value": 0.2, "vram": 0.1, "platform": 0.02 }
+    "weights": { "primary": 0.5, "multi": 0.2, "value": 0.2, "vram": 0.1, "cpu_gaming": 0.05, "platform": 0.02 }
   },
   "productivity": {
     "primary": "multi",

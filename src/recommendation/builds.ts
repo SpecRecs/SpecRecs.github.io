@@ -146,11 +146,17 @@ function resolveCurrent(request: UserRequest, catalog: Catalog, families: Map<Id
   const psu = (p: CurrentPart<Psu>): Psu | undefined =>
     p.specs.wattage_w ? { ...named(p, "psu"), form_factor: "ATX", efficiency: null, modular: null, connectors: null, ...p.specs, wattage_w: p.specs.wattage_w } : undefined;
   const gpu = cs.gpu?.candidate_id ? families.get(cs.gpu.candidate_id) : undefined;
+  const currentBoard = resolve(catalog.motherboards, cs.motherboard, board);
+  // Memory not entered (or not recognized) but the board is known: the memory in it is the board's type,
+  // whatever the kit. Without this, unknown memory was kept as-is, so a move to a DDR5 board bought none.
+  const boardMemory = (b: Motherboard): Memory =>
+    ({ id: "current-memory", name: cs.memory?.name ?? "your current memory", manufacturer: "", source: "the motherboard's memory type",
+      memory_type: b.memory_type, capacity_gb: 0, module_count: 2, speed_mt_s: 0, cas_latency: null, rgb: null });
   return {
     cpu: resolve(catalog.cpus, cs.cpu),
     gpu,
-    motherboard: resolve(catalog.motherboards, cs.motherboard, board),
-    memory: resolve(catalog.memory, cs.memory, kit),
+    motherboard: currentBoard,
+    memory: resolve(catalog.memory, cs.memory, kit) ?? (currentBoard ? boardMemory(currentBoard) : undefined),
     psu: resolve(catalog.psus, cs.psu, psu),
     case: resolve(catalog.cases, cs.case),
     cooler: resolve(catalog.coolers, cs.cooler as CurrentPart<Cooler> | undefined),
@@ -328,9 +334,14 @@ function solve(ctx: Context, p: Primary, filter: CaseFilter, memoryCap = Infinit
         cpu, motherboard, memory: memory?.part, gpu, psu: psu?.part, case: c, cooler: cooler?.part,
         storage: storage ? [storage.part] : keptStorage,
       };
-      const report = checkBuild(parts);
-      if (!report.valid) continue; // the pairwise checks should make this unreachable
+      const checked = checkBuild(parts);
+      if (!checked.valid) continue; // the pairwise checks should make this unreachable
       const slots = { cpu: p.cpu ?? undefined, gpu: p.gpu ?? undefined, motherboard: board ?? undefined, memory: memory ?? undefined, psu: psu ?? undefined, case: pcCase ?? undefined, cooler: cooler ?? undefined, storage };
+      // An upgrade's unknowns between parts it keeps (e.g. an old board's memory limit with the memory already
+      // in it) aren't open questions: those parts already work together. Counting them marked down every
+      // build that keeps them, so best fit leaned toward replacing parts with incomplete specs.
+      const kept = (k: PartCategory) => !(slots as Record<string, Slot<unknown> | undefined>)[k]?.price;
+      const report = ctx.mode === "upgrade" ? { ...checked, unknown: checked.unknown.filter((u) => !u.components.every(kept)) } : checked;
       best = { ...slots, gpuFamily: p.gpuFamily, coolerUpgradedFrom: upgradedFrom, cost_usd: total, report, key: keyOf(slots) };
     }
   }
@@ -348,10 +359,11 @@ function fastestCards<T extends { gpu: Slot<GpuVariant> | null; family: GpuFamil
   return cards.filter((c) => top > 0 && fps(c) === top).sort((a, b) => cost(a.gpu) - cost(b.gpu));
 }
 
-// The CPU floor for new builds (config.cpu_floor_share): the fastest-in-games priced CPU costing at most
-// the purpose's share of the budget. null when the purpose has no floor or no CPU is that cheap.
+// The CPU floor (config.cpu_floor_share): the fastest-in-games priced CPU costing at most the purpose's
+// share of the budget. A CPU a build buys must be at least that fast (upgrades may still keep the current
+// one). null when the purpose has no floor or no CPU is that cheap.
 export function cpuFloor(ctx: Context): Cpu | null {
-  const share = ctx.mode === "new" ? ctx.config.cpu_floor_share[ctx.purpose] : undefined;
+  const share = ctx.config.cpu_floor_share[ctx.purpose];
   if (!share) return null;
   return memo(ctx, "cpu-floor", () => {
     const fps = (c: Cpu) => c.perf.gaming_fps ?? 0;
@@ -367,12 +379,13 @@ export function candidates(ctx: Context): Candidate[] {
   const buyGpu = priced(ctx, catalog.gpu_variants);
   const familyOf = (v: GpuVariant) => ctx.families.get(v.family_id);
 
-  // New builds: CPUs at least as fast in games as the CPU floor (cpuFloor), then any CPU if none fits.
+  // CPUs bought must be at least as fast in games as the CPU floor (cpuFloor), then any CPU if none fits.
+  // An upgrade can always keep the current CPU, so a big budget buys a 5800X3D, not a 5600X, for an RTX 5080.
   const floor = cpuFloor(ctx);
-  const cpuLists: (Slot<Cpu> | null)[][] =
-    ctx.mode === "upgrade" ? [[current.cpu ? { part: current.cpu, price: null } : null, ...buyCpu.filter((s) => s.part.id !== current.cpu?.id)]]
-    : floor ? [buyCpu.filter((s) => (s.part.perf.gaming_fps ?? 0) >= floor.perf.gaming_fps!), buyCpu]
-    : [buyCpu];
+  const atFloor = (s: Slot<Cpu>) => !floor || (s.part.perf.gaming_fps ?? 0) >= floor.perf.gaming_fps!;
+  const buyable = (list: Slot<Cpu>[]) =>
+    ctx.mode === "upgrade" ? [current.cpu ? { part: current.cpu, price: null } : null, ...list.filter((s) => s.part.id !== current.cpu?.id)] : list;
+  const cpuLists: (Slot<Cpu> | null)[][] = floor ? [buyable(buyCpu.filter(atFloor)), buyable(buyCpu)] : [buyable(buyCpu)];
   type GpuChoice = { gpu: Slot<GpuVariant> | null; family: GpuFamily | undefined };
   const cards: GpuChoice[] = buyGpu.map((g) => ({ gpu: g, family: familyOf(g.part) }));
   // Upgrades: null = keep the current GPU. New builds: a graphics card, except for purposes with an

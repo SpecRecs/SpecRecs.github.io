@@ -12,11 +12,14 @@ import { arr, assertValid, bool, num, obj, oneOf, record, str, type Shape } from
 //   value    new builds: primary per dollar; upgrades: % gain per dollar
 //   rt, vram GPU ray-tracing index and VRAM
 //   single, multi, gaming  CPU indexes and FPS, as secondary terms
+//   cpu_gaming  the CPU's own gaming FPS limit (Cpu.perf.gaming_fps), whatever the graphics card: once
+//            the card sets the frame rate every CPU ties on FPS, and this still favors the faster gaming
+//            CPU (X3D chips), for CPU-heavy games, 1% lows and a later card upgrade
 //   platform 1 when a new build's CPU socket will get new CPUs (config/platforms.json), so the CPU can be
 //            upgraded later without a new board and memory; 0 otherwise, and always 0 for upgrades (not
 //            worth paying to switch platforms for). Small weight: it tilts Best fit and breaks Top
 //            performance ties; Best value stays pure price/performance.
-export const TERMS = ["primary", "value", "rt", "vram", "single", "multi", "gaming", "platform"] as const;
+export const TERMS = ["primary", "value", "rt", "vram", "single", "multi", "gaming", "cpu_gaming", "platform"] as const;
 export type Term = (typeof TERMS)[number];
 
 export interface Workload {
@@ -69,10 +72,10 @@ export interface EngineConfig {
   // card_from_budget_usd; from there they buy a graphics card costing at most card_budget_share of the
   // budget. Either way, when nothing fits, the other choice is tried. Purposes not listed always buy a card.
   integrated_graphics: Partial<Record<Purpose, { card_from_budget_usd: number; card_budget_share: number }>>;
-  // New builds for these purposes use a CPU at least as fast in games (gaming_fps) as the fastest priced CPU
-  // costing at most this share of the budget, so a big budget gets a fast gaming CPU even when the graphics
-  // card limits today's FPS (at 4K every CPU ties): for 1% lows, CPU-heavy games and a later card upgrade.
-  // When no build fits with such a CPU, any CPU is allowed.
+  // A CPU bought for these purposes (new builds, and upgrades that replace the CPU) is at least as fast in
+  // games (gaming_fps) as the fastest priced CPU costing at most this share of the budget, so a big budget
+  // gets a fast gaming CPU even when the graphics card limits today's FPS (at 4K every CPU ties): for 1%
+  // lows, CPU-heavy games and a later card upgrade. When no build fits with such a CPU, any CPU is allowed.
   cpu_floor_share: Partial<Record<Purpose, number>>;
   cooler: { hot_cpu_tdp_w: number; budget_share: Record<Purpose, number>; hot_budget_share: Record<Purpose, number> };
   // Prices older than this, relative to the newest price in the catalog, get a price_stale warning.

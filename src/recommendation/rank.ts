@@ -83,6 +83,8 @@ export function score(ctx: Context, cands: Candidate[]): Scored[] {
       single: system.cpu?.perf.single ?? 0,
       multi: system.cpu?.perf.multi ?? 0,
       gaming: gamingEstimate(system, ctx.resolution)?.fps ?? 0,
+      // The CPU's own gaming limit (the real one: not the assumed limit of an unbenchmarked current CPU).
+      cpu_gaming: c.cpu?.part.perf.gaming_fps ?? 0,
       // New builds only: in an upgrade, switching platforms just to be upgradeable later isn't worth paying for.
       platform: ctx.mode === "new" && upgradeable(ctx, system.cpu?.socket) ? 1 : 0,
     };

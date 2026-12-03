@@ -12,9 +12,10 @@ export const PURPOSE_NAME: Record<Purpose, string> = {
   general: "General use",
 };
 
-type Factor = "fps" | "single" | "multi" | "value" | "vram" | "rt" | "platform";
+type Factor = "fps" | "cpu_gaming" | "single" | "multi" | "value" | "vram" | "rt" | "platform";
 const FACTORS: { id: Factor; label: string }[] = [
   { id: "fps", label: "Gaming frame rate at your resolution" },
+  { id: "cpu_gaming", label: "CPU speed in games (even when the graphics card sets the frame rate)" },
   { id: "single", label: "CPU single-thread speed" },
   { id: "multi", label: "CPU multi-thread speed" },
   { id: "value", label: "Performance per dollar" },
@@ -24,7 +25,7 @@ const FACTORS: { id: Factor; label: string }[] = [
 ];
 const METRIC_FACTOR: Record<PerfMetric, Factor> = { gaming_fps: "fps", single: "single", multi: "multi", rt: "rt" };
 const TERM_FACTOR: Record<Exclude<Term, "primary">, Factor> = {
-  value: "value", rt: "rt", vram: "vram", single: "single", multi: "multi", gaming: "fps", platform: "platform",
+  value: "value", rt: "rt", vram: "vram", single: "single", multi: "multi", gaming: "fps", cpu_gaming: "cpu_gaming", platform: "platform",
 };
 
 export interface WeightCell { pct: number; main: boolean }

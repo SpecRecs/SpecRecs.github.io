@@ -369,3 +369,28 @@ describe("upgrades with current parts outside the catalog", () => {
     for (const r of cpuOnly) assert.ok(missing(r, "memory") && missing(r, "motherboard"), `${part(r, "cpu")}`);
   });
 });
+
+// A B450 board, no RAM entered (common: people know their board, not their kit). The memory must be the
+// board's type, so a move to AM5 buys DDR5; and a big gaming budget buys a fast gaming CPU (the CPU floor
+// applies to upgrades that replace the CPU), so best fit grows with the budget.
+describe("upgrading a Ryzen 5 3600 + RTX 3060 on a B450 board (RAM not entered)", () => {
+  const cur = (id: string) => ({ name: id, lookup_id: null, candidate_id: id, specs: {} });
+  const b450 = { name: "MSI B450 TOMAHAWK", lookup_id: "x", candidate_id: null, specs: { socket: "AM4" as const, memory_type: "DDR4" as const, form_factor: "ATX" as const } };
+  const run = (budget_max_usd: number) => recommend({ mode: "upgrade", purpose: "gaming", resolution: "1440p", budget_max_usd,
+    current_system: { cpu: cur("ryzen-5-3600"), gpu: cur("rtx-3060-12gb"), motherboard: b450 } }, cat);
+
+  it("never moves to a DDR5 board without buying DDR5", () => {
+    for (const b of [2000, 3000, 4000, 6000]) for (const r of run(b)) {
+      if (part(r, "motherboard")) assert.ok(part(r, "memory"), `$${b}: ${part(r, "cpu")} + ${part(r, "motherboard")} keeps DDR4`);
+    }
+  });
+
+  it("buys a fast gaming CPU with a big budget, and best fit grows with it", () => {
+    const fps = (b: number) => pick(run(b), "best_fit")!.perf_estimate.gaming!.fps;
+    assert.ok(fps(4000) > fps(1500), `${fps(1500)} -> ${fps(4000)}`);
+    for (const r of run(4000)) {
+      const id = part(r, "cpu");
+      if (id) assert.ok((cat.cpus.find((c) => c.id === id)!.perf.gaming_fps ?? 0) >= 181, `${id} is below the $4,000 CPU floor`);
+    }
+  });
+});
