@@ -23,7 +23,7 @@ export function WelcomeNotice() {
         and double-check prices and compatibility before you buy.
       </p>
       <p className="welcome-note">
-        Want a hand? I'm happy to help you pick out parts: <a href="/help.html" onClick={markNoticeSeen}>send me a message</a>, or use{" "}
+        Want a hand? We're happy to help you pick out parts: <a href="/help.html" onClick={markNoticeSeen}>send us a message</a>, or use{" "}
         <strong>Get personalized help</strong> on the results page to include your builds.
       </p>
       <p className="welcome-sign">SpecRecs Team</p>
