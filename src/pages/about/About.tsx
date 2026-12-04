@@ -151,7 +151,7 @@ export function About() {
         <p>
           Your answers, your current parts and your saved builds stay in this browser. Nothing is sent to us
           unless you use <strong>Get personalized help</strong> (on the results page or the <a href="/help.html">help page</a>): then your message, the contact you
-          give and (if you choose) your answers and builds come to us on Discord, only so we can reply. The site
+          give and (if you choose) your answers and builds are sent to the SpecRecs team, only so we can reply. The site
           loads no trackers or third-party fonts. Searching for parts on the My PC page asks
           TechPowerUp's parts database directly.
           A shared build link carries the build itself in the link, so anyone you send it to can open it.

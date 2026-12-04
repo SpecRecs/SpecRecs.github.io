@@ -128,7 +128,7 @@ h1:focus, h2:focus { outline: none; }
 .page-head p { margin: 0; }
 
 /* ---- Controls ---- */
-input[type="text"], input[type="number"], select {
+input[type="text"], input[type="number"], input[type="email"], input[type="tel"], select {
   width: 100%; padding: 8px 10px; font: inherit;
   background: var(--bg); color: var(--text);
   border: 1px solid var(--line); border-radius: 6px;

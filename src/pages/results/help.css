@@ -22,3 +22,16 @@
 @media (max-width: 600px) { .help-panel { flex-direction: column; align-items: stretch; } }
 .help-page .help-lede { color: var(--muted); margin: 0 0 8px; }
 .help-page .help-form { margin-left: 0; }
+
+/* "How should we reply?": a row of choices, then the field for the chosen one. */
+.help-reply { border: 0; padding: 0; margin: 12px 0 0; min-width: 0; }
+.help-reply legend { font-weight: 600; font-size: 0.95rem; padding: 0; margin-bottom: 6px; }
+.help-methods { display: flex; flex-wrap: wrap; gap: 6px; }
+.help-form .help-methods label {
+  display: inline-flex; align-items: center; gap: 6px; margin: 0; padding: 5px 12px; border-radius: 999px;
+  border: 1px solid var(--line); cursor: pointer; font-size: 0.9rem; font-weight: 400;
+}
+.help-form .help-methods label.on { border-color: var(--accent); color: var(--accent); }
+.help-methods input { accent-color: var(--accent); margin: 0; }
+.help-methods label:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.help-form input[type="email"], .help-form input[type="tel"] { width: 100%; box-sizing: border-box; }

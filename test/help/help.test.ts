@@ -9,7 +9,7 @@ import { partNames } from "../../src/pages/results/view.ts";
 import { recommend } from "../../src/recommendation/index.ts";
 import relay, { buildsFile, discordBody, LIMITS, rateLimited, summary, validate, type Env } from "../../worker/help-relay/src/index.ts";
 
-const form: HelpForm = { contact: "paul@example.com", message: "Is the best value build enough for 1440p?", includeBuilds: true, website: "" };
+const form: HelpForm = { contactMethod: "email", contact: "paul@example.com", message: "Is the best value build enough for 1440p?", includeBuilds: true, website: "" };
 const request = { ...newBuild1080p, budget_max_usd: 1500 };
 const recs = recommend(request, fixtureCatalog);
 const nameOf = partNames(fixtureCatalog);
@@ -17,7 +17,8 @@ const make = (f: Partial<HelpForm> = {}) => helpRequest({ ...form, ...f }, reque
 
 describe("help form (site)", () => {
   it("asks for a way to reply and a message", () => {
-    assert.match(helpFormError({ ...form, contact: " " }), /email address or Discord name/);
+    assert.match(helpFormError({ ...form, contact: " " }), /Add your email address/);
+    assert.match(helpFormError({ ...form, contactMethod: "phone", contact: "" }), /Add your phone number/);
     assert.match(helpFormError({ ...form, message: "" }), /what you'd like help with/);
     assert.match(helpFormError({ ...form, message: "x".repeat(2001) }), /under 2000/);
     assert.equal(helpFormError(form), "");
@@ -36,6 +37,20 @@ describe("help form (site)", () => {
   });
 
   it("is accepted by the relay as is", () => assert.equal(validate(JSON.parse(JSON.stringify(make()))).ok, true));
+
+  it("lets the visitor choose how we reply, and checks the value fits the choice", () => {
+    assert.equal(make().contact, "Email: paul@example.com");
+    assert.equal(make({ contactMethod: "phone", contact: " (555) 123-4567 " }).contact, "Phone: (555) 123-4567");
+    assert.equal(make({ contactMethod: "discord", contact: "paul_l" }).contact, "Discord: paul_l");
+    assert.match(helpFormError({ ...form, contact: "paul@" }), /email address doesn't look right/);
+    assert.match(helpFormError({ ...form, contactMethod: "phone", contact: "12345" }), /phone number doesn't look right/);
+    assert.match(helpFormError({ ...form, contactMethod: "phone", contact: "call me maybe" }), /phone number doesn't look right/);
+    assert.equal(helpFormError({ ...form, contactMethod: "phone", contact: "+1 (555) 123-4567" }), "");
+    assert.match(helpFormError({ ...form, contactMethod: "discord", contact: "paul l" }), /don't have spaces/);
+    assert.equal(helpFormError({ ...form, contactMethod: "other", contact: "Reddit u/paul" }), "");
+    // The longest typed contact still fits the relay's 200 characters with its label in front.
+    assert.equal(validate(JSON.parse(JSON.stringify(make({ contactMethod: "other", contact: "x".repeat(150) })))).ok, true);
+  });
 
   it("sends just the message from the help page, where there are no answers or builds", () => {
     const req = helpRequest(form, null, [], [], nameOf, "https://specrecs.github.io");
@@ -64,7 +79,7 @@ describe("help relay (worker)", () => {
     const req = make({ message: "@everyone **look** at this" });
     const text = summary(req);
     assert.ok(text.length <= 2000);
-    assert.match(text, /\*\*Contact:\*\* paul@​example\.com/);
+    assert.match(text, /\*\*Contact:\*\* Email: paul@​example\.com/);
     assert.match(text, /@​everyone \\\*\\\*look\\\*\\\*/, "mentions and markdown are neutralized");
     assert.match(buildsFile(req), /saved\.html#share=/);
     const body = discordBody(req);
