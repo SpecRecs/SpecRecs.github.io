@@ -1,7 +1,7 @@
 """Draws the three architecture diagrams as SVG (1920x1080, slide-sized).
 
-    python3 docs/diagrams/generate.py          # writes docs/diagrams/*.svg
-    node docs/diagrams/render.mjs              # renders *.png from them (needs Google Chrome)
+    python3 docs/archive/diagrams/generate.py          # writes docs/archive/diagrams/*.svg
+    node docs/archive/diagrams/render.mjs              # renders *.png from them (needs Google Chrome)
 
 The numbers below are hand-copied from the project; update them (and AS_OF) when the project changes.
 """

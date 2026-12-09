@@ -2,7 +2,9 @@
 
 Source: PCPartPicker product pages, read in the browser on 2026-12-02 (PCPartPicker said "last updated ~27–28 minutes ago").
 
-**Result: no part met the rules (sold by Newegg or Micro Center, new, in stock), so `apu_prices.csv` has the header only.**
+**Result: no part met the rules (sold by Newegg or Micro Center, new, in stock), so the price file for this check stayed empty.**
+
+*Afterwards the in-stock Amazon and B&H offers below were accepted instead; they are in `data/source/prices_manual.csv`.*
 
 ## What PCPartPicker listed
 

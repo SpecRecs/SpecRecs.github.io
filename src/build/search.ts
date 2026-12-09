@@ -33,8 +33,9 @@ function isLegacy(part: Part): boolean {
   return socket !== null && !CURRENT_SOCKETS.has(socket);
 }
 
-// Data files are served from public/data/. BASE_URL is undefined when this runs under Node.
-const dataUrl = (file: string) => `${import.meta.env?.BASE_URL ?? "/"}data/${file}.json`;
+// Data files are served from public/data/. BASE_URL is undefined when this runs under Node (where the
+// tests type-check it without Vite's types, hence the cast).
+const dataUrl = (file: string) => `${(import.meta as { env?: { BASE_URL?: string } }).env?.BASE_URL ?? "/"}data/${file}.json`;
 
 export const isAbort = (err: unknown) => (err as Error | undefined)?.name === "AbortError";
 

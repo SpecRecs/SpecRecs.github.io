@@ -1,6 +1,6 @@
 // Test: GPU specs from the official TechPowerUp database API (no key needed; attribution appreciated).
 // NOTE: this API returns specs/benchmarks only, not prices. Use it to enrich price data from retailers.
-// Usage: node test/techpowerup_gpus.mjs ["rtx 5070"]
+// Usage: node experiments/techpowerup_gpus.mjs ["rtx 5070"]
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const OUT = new URL("./out/", import.meta.url);

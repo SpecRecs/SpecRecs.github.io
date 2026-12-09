@@ -13,7 +13,7 @@ CLAUDE.local.md
 Thumbs.db
 desktop.ini
 
-# Secrets (e.g. BESTBUY_API_KEY for test/scrape_bestbuy.mjs)
+# Secrets (e.g. BESTBUY_API_KEY for experiments/scrape_bestbuy.mjs)
 .env
 .env.*
 !.env.example
@@ -29,9 +29,9 @@ __pycache__/
 *.log
 npm-debug.log*
 
-# Scratch scraper output and virtualenv for the test scripts
-test/out/
-test/.venv/
+# Scratch output and virtualenv for the scraper experiments
+experiments/out/
+experiments/.venv/
 
 # Vite build output
 dist/
@@ -42,3 +42,6 @@ data/raw/
 *.png
 # Site icons are served from public/
 !public/*.png
+# README screenshot and the archived architecture diagrams
+!docs/*.png
+!docs/archive/diagrams/*.png

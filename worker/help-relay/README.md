@@ -39,7 +39,7 @@ Mentions are disabled, so `@everyone` in a message does nothing.
 ## Testing
 
 `npm test` covers the checks and the message format (`test/help/help.test.ts`). To try it end to end,
-run the site with `npm run preview` (port 5198 is an allowed origin), set `HELP_ENDPOINT` to the Worker's
+run the site with `npm run dev` (http://localhost:5173 is an allowed origin), set `HELP_ENDPOINT` to the Worker's
 URL, and send a request from the results page.
 
 If the webhook is ever leaked or abused: delete it in Discord, make a new one, and run

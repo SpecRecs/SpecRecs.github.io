@@ -1,4 +1,4 @@
-// Turns reason and warning objects into sentences (plan.md §23). Templates only: no LLM, no scoring.
+// Turns reason and warning objects into sentences (docs/archive/plan.md §23). Templates only: no LLM, no scoring.
 import type { PartCategory } from "../types/common.ts";
 import type { RuleId } from "../types/compatibility.ts";
 import type { PerfMetric, Reason, Warning } from "../types/recommendation.ts";

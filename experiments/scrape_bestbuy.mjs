@@ -1,7 +1,7 @@
 // Test scraper: GPU prices from Best Buy. Node 18+, no dependencies.
 // Usage:
-//   node test/scrape_bestbuy.mjs                 # HTML scrape attempt
-//   BESTBUY_API_KEY=xxx node test/scrape_bestbuy.mjs   # official Products API
+//   node experiments/scrape_bestbuy.mjs                 # HTML scrape attempt
+//   BESTBUY_API_KEY=xxx node experiments/scrape_bestbuy.mjs   # official Products API
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const OUT = new URL("./out/", import.meta.url);

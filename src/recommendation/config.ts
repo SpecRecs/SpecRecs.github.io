@@ -43,7 +43,7 @@ export interface EngineConfig {
   platforms: Partial<Record<Socket, PlatformInfo>>;
   default_purpose: Purpose;
   default_resolution: Resolution;
-  // Upgrades below this gain on the primary metric are not recommended (plan.md §19: "negligible").
+  // Upgrades below this gain on the primary metric are not recommended (docs/archive/plan.md §19: "negligible").
   min_gain_pct: number;
   // CPU cap below GPU FPS by this ratio or more gets an imbalance warning.
   imbalance_ratio: number;

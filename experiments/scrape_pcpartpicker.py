@@ -1,7 +1,7 @@
 """Test: GPU prices from PCPartPicker via pypartpicker (unofficial scraper).
 
-Setup (once):   py -3.13 -m venv test/.venv && test/.venv/Scripts/pip install pypartpicker
-Run:            test/.venv/Scripts/python test/scrape_pcpartpicker.py ["rtx 5070" | <product url>]
+Setup (once):   py -3.13 -m venv experiments/.venv && experiments/.venv/Scripts/pip install pypartpicker
+Run:            experiments/.venv/Scripts/python experiments/scrape_pcpartpicker.py ["rtx 5070" | <product url>]
 """
 import json
 import sys

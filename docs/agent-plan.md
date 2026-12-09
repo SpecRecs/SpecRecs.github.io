@@ -1,6 +1,6 @@
 # SpecRecs — Agent Build Plan
 
-This document splits SpecRecs into independently buildable modules for subagents. It replaces the narrative in `plan.md` as the working spec. `plan.md` remains the background and vision document.
+This document splits SpecRecs into independently buildable modules for subagents. It replaces the narrative in `archive/plan.md` as the working spec. `plan.md` remains the background and vision document.
 
 **Context:** SpecRecs is a non-commercial hobby project for a college course. Keep the scope small, the data curated, and the results reproducible.
 
@@ -73,7 +73,7 @@ Specs/performance  !=  Pricing  !=  Compatibility rules  !=  Recommendation logi
 
 ```text
 SpecRecs.github.io/
-├── docs/                     # plans and research (this file, plan.md, datasets.md, coverage.md, user_pc_plan.md)
+├── docs/                     # plans and research (this file; older plans and research in archive/)
 ├── index.html, build.html    # M6: page entry points (Vite)
 ├── src/
 │   ├── types/                # M0: shared types (source of truth; see §2)
@@ -95,7 +95,7 @@ SpecRecs.github.io/
 ├── test/
 │   ├── types/                # M0: validator and fixture tests (npm test)
 │   ├── scenarios/            # M4: end-to-end recommendation scenarios
-│   └── coverage.mjs          # My PC search coverage test (see coverage.md)
+│   └── coverage.mjs          # My PC search coverage test (see archive/coverage.md)
 └── .github/workflows/        # M5 (deploy.yml)
 ```
 
@@ -223,7 +223,7 @@ Other modules must not depend on how prices are collected.
 - The adapter outputs `prices.json` conforming to the `price` type, keyed by canonical `product_id`, for candidate parts only.
 - Every price has `retailer`, `condition` (new only for the MVP), and `last_checked`.
 - The adapter sits behind a single interface so sources can be swapped: `fetchPrices(productIds) → Promise<Price[]>`.
-- Prototype scrapers exist in `test/` (Best Buy, PCPartPicker). They are experiments, not a decision.
+- Prototype scrapers exist in `experiments/` (Best Buy, PCPartPicker). They are experiments, not a decision.
 - A manual `data/source/prices_manual.csv` is always a valid source.
 
 Until this is decided, M4 and M6 use fixture prices, and M5 accepts manual prices.
@@ -362,11 +362,11 @@ Not planned. Recorded so the research isn't lost.
 
 ### Remaining from plan.md (logged 2026-12-01)
 
-What the original plan (`docs/plan.md`) calls for that isn't built yet, roughly in priority order.
+What the original plan (`docs/archive/plan.md`) calls for that isn't built yet, roughly in priority order.
 
 **MVP gaps (plan.md §36)**
 
-- **Automated price collection (§36 item 1).** Prices are copied by hand from Pangoly in a browser (`prices_manual.csv`), because Pangoly's Cloudflare blocks the scraper from GitHub runners and home connections. Needs a source that allows automated access: Best Buy's official Products API (free key; `test/scrape_bestbuy.mjs` is a start) or retailer affiliate APIs. Then re-enable the schedule in `.github/workflows/prices.yml`. 86 parts wait in `data/source/pangoly_slugs_pending.csv` if the scraper becomes usable.
+- **Automated price collection (§36 item 1).** Prices are copied by hand from Pangoly in a browser (`prices_manual.csv`), because Pangoly's Cloudflare blocks the scraper from GitHub runners and home connections. Needs a source that allows automated access: Best Buy's official Products API (free key; `experiments/scrape_bestbuy.mjs` is a start) or retailer affiliate APIs. Then re-enable the schedule in `.github/workflows/prices.yml`. 86 parts wait in `data/source/pangoly_slugs_pending.csv` if the scraper becomes usable.
 - **Price validation (§36 item 2, §10–12, §30).** Only one listing per part, and the only check is the snapshot gate's 60% swing limit. Planned: several retailers per part, outlier detection, a trusted-price calculation, price confidence, and `config/price_validation.json` / `retailer_trust.json`.
 - **Scheduled benchmark imports.** GamersNexus charts (OCR), PassMark and Blender are refreshed by hand.
 

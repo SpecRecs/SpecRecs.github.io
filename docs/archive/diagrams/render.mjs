@@ -1,5 +1,5 @@
-// Renders docs/diagrams/*.svg to PNG (1920x1080) with headless Google Chrome. No dependencies.
-//   node docs/diagrams/render.mjs
+// Renders docs/archive/diagrams/*.svg to PNG (1920x1080) with headless Google Chrome. No dependencies.
+//   node docs/archive/diagrams/render.mjs
 import { spawn } from "node:child_process";
 import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";

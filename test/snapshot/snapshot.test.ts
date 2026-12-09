@@ -140,7 +140,7 @@ describe("published snapshot (public/data/catalog/)", () => {
 
   // A big budget gets big-budget CPUs (config cpu_headroom, value_floor) and both platform notes. Holds at
   // regular prices too, so it doesn't depend on discounts. If this fails after a price refresh, re-run the
-  // budget sweep and update docs/demo_script.md's new-build act.
+  // budget sweep and update docs/archive/demo_script.md's new-build act.
   it("gives a $5,000 1440p build fitting CPUs, with the platform notes", () => {
     const cpu = (r: { parts: { component: string; part_id: string }[] }) => snapshot.cpus.find((c) => c.id === r.parts.find((p) => p.component === "cpu")?.part_id)!;
     const recs = recommend({ mode: "new", purpose: "gaming", budget_max_usd: 5000, resolution: "1440p" }, snapshot);
@@ -218,7 +218,7 @@ describe("published snapshot (public/data/catalog/)", () => {
     assert.ok(am5 > 0, "some budget picks AM5");
   });
 
-  // docs/demo_script.md: the upgrade demo (Ryzen 5 3600 + RTX 3060 12 GB). If this fails after a price
+  // docs/archive/demo_script.md: the upgrade demo (Ryzen 5 3600 + RTX 3060 12 GB). If this fails after a price
   // refresh, re-run the walkthrough and update the script's numbers.
   it("still tells the upgrade demo's story", () => {
     const cur = (candidate_id: string) => ({ name: candidate_id, lookup_id: null, candidate_id, specs: {} });
